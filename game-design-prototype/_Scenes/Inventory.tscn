@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://ojlhhqblgbr5"]
+
+[node name="Inventory" type="Node2D" unique_id=442159021]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1620144696]
+offset_left = 780.0
+offset_top = 208.0
+offset_right = 1111.0
+offset_bottom = 611.0

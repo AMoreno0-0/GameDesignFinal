@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://cmdx5mvhprmqa"]
+
+[ext_resource type="Script" uid="uid://n36dcgdwir7a" path="res://_Scripts/exterior_nav.gd" id="1_cu61t"]
+[ext_resource type="PackedScene" uid="uid://4hy5q5b2dyeo" path="res://_Scenes/SceneExit.tscn" id="2_cu61t"]
+
+[node name="Homestead" type="Node2D" unique_id=1140904905]
+script = ExtResource("1_cu61t")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=25976048]
+offset_left = 12.0
+offset_top = 299.0
+offset_right = 428.0
+offset_bottom = 514.0
+color = Color(0.62, 0.38357332, 0.0744, 1)
+
+[node name="ColorRect" type="ColorRect" parent="ColorRect" unique_id=2103745798]
+layout_mode = 0
+offset_left = 297.0
+offset_top = 119.0
+offset_right = 350.0
+offset_bottom = 215.0
+color = Color(0.4695627, 0.22073445, 1.92523e-07, 1)
+
+[node name="SceneExit" parent="ColorRect/ColorRect" unique_id=36798204 instance=ExtResource("2_cu61t")]
+position = Vector2(-309, -418)
+destination_name = "house interior"
+destination_scene = "uid://hpb6o00a5wkq"
+
+[node name="CollisionShape2D" parent="ColorRect/ColorRect/SceneExit" index="0" unique_id=961688744]
+position = Vector2(335, 466.99997)
+scale = Vector2(2.585, 4.74)
+
+[node name="Enter" parent="ColorRect/ColorRect/SceneExit" index="1" unique_id=178338981]
+offset_left = 204.0
+offset_top = 369.0
+offset_right = 466.0
+offset_bottom = 414.0
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=730430356]
+offset_left = 818.0
+offset_top = 395.0
+offset_right = 1131.0
+offset_bottom = 520.0
+
+[node name="SceneExit" parent="." unique_id=1515147856 instance=ExtResource("2_cu61t")]
+destination_name = "forest"
+destination_scene = "uid://mdcek8e3fvni"
+
+[node name="CollisionShape2D" parent="SceneExit" index="0" unique_id=961688744]
+position = Vector2(1463.9999, 317.99997)
+scale = Vector2(10, 20)
+
+[node name="Enter" parent="SceneExit" index="1" unique_id=178338981]
+offset_left = 1282.0
+offset_top = 203.0
+offset_right = 1649.0
+offset_bottom = 248.0
+text = "Press [E] to Enter Forest"
+
+[node name="ColorRect3" type="ColorRect" parent="SceneExit" unique_id=316027573]
+offset_left = 1358.0
+offset_top = 235.0
+offset_right = 1410.0
+offset_bottom = 519.0
+color = Color(0.7703162, 0.45796525, 0.26358944, 1)
+
+[node name="Polygon2D" type="Polygon2D" parent="SceneExit/ColorRect3" unique_id=1371041183]
+position = Vector2(-60, -51)
+color = Color(0, 0.5372549, 0.14117648, 1)
+polygon = PackedVector2Array(-24, -89, 36, -132, 148, -128, 217, -63, 240, 1, 204, 79, 148, 123, 40, 125, -56, 82, -73, 13)
+
+[node name="ColorRect4" type="ColorRect" parent="SceneExit" unique_id=254523010]
+offset_left = 1519.0
+offset_top = 309.0
+offset_right = 1564.0
+offset_bottom = 517.0
+color = Color(0.7703162, 0.45796525, 0.26358944, 1)
+
+[node name="Polygon2D" type="Polygon2D" parent="SceneExit/ColorRect4" unique_id=1516413238]
+position = Vector2(-60, -51)
+color = Color(0, 0.5372549, 0.14117648, 1)
+polygon = PackedVector2Array(-24, -89, 36, -132, 148, -128, 217, -63, 240, 1, 204, 79, 148, 123, 40, 125, -56, 82, -73, 13)
+
+[editable path="ColorRect/ColorRect/SceneExit"]
+[editable path="SceneExit"]

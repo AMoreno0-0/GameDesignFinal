@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://bxmpp042hw6c8"]
+
+[ext_resource type="PackedScene" uid="uid://4hy5q5b2dyeo" path="res://_Scenes/SceneExit.tscn" id="1_be0i5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
+bg_color = Color(0.17641908, 0.17641911, 0.17641899, 1)
+
+[node name="Town" type="Node2D" unique_id=713615790]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=815345659]
+offset_left = 100.0
+offset_top = 120.0
+offset_right = 439.0
+offset_bottom = 495.0
+color = Color(0.6879711, 0.37431958, 0.019434717, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=225425058]
+offset_left = 500.0
+offset_top = 120.0
+offset_right = 839.0
+offset_bottom = 495.0
+color = Color(0.7221023, 0.6370038, 0.5508382, 1)
+
+[node name="ButcherSign" type="CanvasLayer" parent="." unique_id=483442811]
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ButcherSign" unique_id=197716168]
+offset_left = 135.0
+offset_top = 151.0
+offset_right = 391.0
+offset_bottom = 234.0
+theme_override_font_sizes/normal_font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxFlat_yf5fn")
+text = "Butcher"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SceneExit" parent="ButcherSign" unique_id=36798204 instance=ExtResource("1_be0i5")]
+destination_name = "butcher interior"
+destination_scene = "uid://bndk24m2ud4ik"
+
+[node name="CollisionShape2D" parent="ButcherSign/SceneExit" index="0" unique_id=961688744]
+position = Vector2(259, 446)
+scale = Vector2(2.695, 4.63)
+
+[node name="Enter" parent="ButcherSign/SceneExit" index="1" unique_id=178338981]
+offset_left = 144.0
+offset_top = 341.0
+offset_right = 406.0
+offset_bottom = 386.0
+
+[node name="GeneralStoreSign" type="CanvasLayer" parent="." unique_id=1865938632]
+
+[node name="RichTextLabel" type="RichTextLabel" parent="GeneralStoreSign" unique_id=65240396]
+offset_left = 517.0
+offset_top = 146.0
+offset_right = 811.0
+offset_bottom = 229.0
+theme_override_font_sizes/normal_font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_yf5fn")
+text = "General Store"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SceneExit" parent="GeneralStoreSign" unique_id=497916474 instance=ExtResource("1_be0i5")]
+destination_name = "general store"
+destination_scene = "uid://c3alf0jtf63qo"
+
+[node name="CollisionShape2D" parent="GeneralStoreSign/SceneExit" index="0" unique_id=961688744]
+position = Vector2(674, 449)
+scale = Vector2(2.6, 4.6)
+
+[node name="Enter" parent="GeneralStoreSign/SceneExit" index="1" unique_id=178338981]
+offset_left = 539.0
+offset_top = 344.0
+offset_right = 801.0
+offset_bottom = 389.0
+
+[editable path="ButcherSign/SceneExit"]
+[editable path="GeneralStoreSign/SceneExit"]

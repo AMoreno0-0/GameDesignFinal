@@ -7,7 +7,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	match MoonPhaseHandler.phase:
+	match MoonPhaseHandler.phase[MoonPhaseHandler.moon_index]:
 		"new":
 			hunger = 3
 		"waning crescent":

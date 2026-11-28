@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://mdcek8e3fvni"]
+
+[ext_resource type="Script" uid="uid://dmw1xnv3y8wpd" path="res://_Scripts/hunt_animals.gd" id="1_ekga8"]
+[ext_resource type="PackedScene" uid="uid://4hy5q5b2dyeo" path="res://_Scenes/SceneExit.tscn" id="2_xboel"]
+
+[sub_resource type="TileSet" id="TileSet_xboel"]
+
+[node name="Forest" type="Node2D" unique_id=1841737686]
+script = ExtResource("1_ekga8")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1419415914]
+offset_left = 63.0
+offset_top = 47.0
+offset_right = 1078.0
+offset_bottom = 603.0
+mouse_filter = 2
+color = Color(0, 0.41809574, 0.16388792, 1)
+
+[node name="SceneExit" parent="." unique_id=36798204 instance=ExtResource("2_xboel")]
+destination_name = "town"
+destination_scene = "uid://bxmpp042hw6c8"
+
+[node name="CollisionShape2D" parent="SceneExit" index="0" unique_id=961688744]
+position = Vector2(1100, 327.00003)
+scale = Vector2(2, 30)
+
+[node name="Enter" parent="SceneExit" index="1" unique_id=178338981]
+visible = false
+
+[node name="SceneExit2" parent="." unique_id=517982337 instance=ExtResource("2_xboel")]
+destination_name = "homestead"
+destination_scene = "uid://cmdx5mvhprmqa"
+
+[node name="CollisionShape2D" parent="SceneExit2" index="0" unique_id=961688744]
+position = Vector2(44, 320)
+scale = Vector2(2, 30)
+
+[node name="Enter" parent="SceneExit2" index="1" unique_id=178338981]
+visible = false
+
+[node name="TileMap" type="TileMapLayer" parent="." unique_id=1400047632]
+tile_set = SubResource("TileSet_xboel")
+
+[editable path="SceneExit"]
+[editable path="SceneExit2"]

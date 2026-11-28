@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://4hy5q5b2dyeo"]
+
+[ext_resource type="Script" uid="uid://d2m8wbnle80we" path="res://_Scripts/scene_exit.gd" id="1_g2b7r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_llj4y"]
+
+[node name="SceneExit" type="Area2D" unique_id=36798204]
+script = ExtResource("1_g2b7r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=961688744]
+shape = SubResource("RectangleShape2D_llj4y")
+
+[node name="Enter" type="Label" parent="." unique_id=178338981]
+z_index = 5
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "Press [E] to Enter"
+horizontal_alignment = 1

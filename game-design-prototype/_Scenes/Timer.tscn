@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://d0mcflkr4j85d"]
+
+[ext_resource type="Script" uid="uid://bviavj82kyyjc" path="res://_Scripts/tick_manager.gd" id="1_61k1o"]
+
+[node name="Timer" type="Node2D" unique_id=1709492077]
+script = ExtResource("1_61k1o")
