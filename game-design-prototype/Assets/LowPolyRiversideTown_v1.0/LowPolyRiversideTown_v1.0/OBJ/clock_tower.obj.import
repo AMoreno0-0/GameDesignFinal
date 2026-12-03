@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bofukapvt3mnr"
+path="res://.godot/imported/clock_tower.obj-97e234a1c1baff066d9ebcc351b38abd.mesh"
+
+[deps]
+
+files=["res://.godot/imported/clock_tower.obj-97e234a1c1baff066d9ebcc351b38abd.mesh"]
+
+source_file="res://Assets/LowPolyRiversideTown_v1.0/LowPolyRiversideTown_v1.0/OBJ/clock_tower.obj"
+dest_files=["res://.godot/imported/clock_tower.obj-97e234a1c1baff066d9ebcc351b38abd.mesh", "res://.godot/imported/clock_tower.obj-97e234a1c1baff066d9ebcc351b38abd.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
