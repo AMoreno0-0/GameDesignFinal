@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bxmpp042hw6c8"]
 
 [ext_resource type="PackedScene" uid="uid://4hy5q5b2dyeo" path="res://_Scenes/SceneExit.tscn" id="1_be0i5"]
+[ext_resource type="PackedScene" uid="uid://cvpeusjourp4e" path="res://Assets/blendFiles/town.blend" id="2_h5ur6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
 bg_color = Color(0.17641908, 0.17641911, 0.17641899, 1)
@@ -75,5 +76,14 @@ offset_top = 344.0
 offset_right = 801.0
 offset_bottom = 389.0
 
+[node name="town" parent="." unique_id=2083383934 instance=ExtResource("2_h5ur6")]
+
+[node name="Sun" parent="town" index="0" unique_id=1172752099]
+light_energy = 6.0
+
+[node name="Camera" parent="town" index="31" unique_id=631647089]
+transform = Transform3D(1, 0, 0, 0, 0.99956, 0.029661622, 0, -0.029661622, 0.99956, -2.9181194, 3.407534, 26.462482)
+
 [editable path="ButcherSign/SceneExit"]
 [editable path="GeneralStoreSign/SceneExit"]
+[editable path="town"]

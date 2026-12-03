@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://d2m8wbnle80we" path="res://_Scripts/scene_exit.gd" id="3_kut5r"]
 [ext_resource type="Script" uid="uid://cw8k4iei40kxv" path="res://_Scripts/change_layers.gd" id="4_kut5r"]
 [ext_resource type="PackedScene" uid="uid://chhk23gmxa4aa" path="res://_Scenes/ForestLayer.tscn" id="5_io07b"]
+[ext_resource type="PackedScene" uid="uid://4hy5q5b2dyeo" path="res://_Scenes/SceneExit.tscn" id="2_xboel"]
+[ext_resource type="PackedScene" uid="uid://b4ignwyj0h0p7" path="res://Assets/blendFiles/forest.blend" id="3_hv0hg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_llj4y"]
 
@@ -220,3 +222,14 @@ position = Vector2(595, 456)
 
 [editable path="Node2D/Layers/Layer1/ForestLayer"]
 [editable path="Node2D/Layers/Layer2/ForestLayer"]
+[node name="forest" parent="." unique_id=2103324969 instance=ExtResource("3_hv0hg")]
+
+[node name="Sun" parent="forest" index="0" unique_id=122219452]
+light_energy = 6.0
+
+[node name="Camera" parent="forest" index="45" unique_id=1871030455]
+transform = Transform3D(1, 0, 0, 0, 0.9989372, 0.046094008, 0, -0.046094008, 0.9989372, -4.37535, 2.0410178, 23.713055)
+
+[editable path="SceneExit"]
+[editable path="SceneExit2"]
+[editable path="forest"]
