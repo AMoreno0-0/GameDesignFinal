@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dmw1xnv3y8wpd" path="res://_Scripts/hunt_animals.gd" id="1_ekga8"]
 [ext_resource type="PackedScene" uid="uid://4hy5q5b2dyeo" path="res://_Scenes/SceneExit.tscn" id="2_xboel"]
+[ext_resource type="PackedScene" uid="uid://b4ignwyj0h0p7" path="res://Assets/blendFiles/forest.blend" id="3_hv0hg"]
 
 [sub_resource type="TileSet" id="TileSet_xboel"]
 
@@ -41,5 +42,14 @@ visible = false
 [node name="TileMap" type="TileMapLayer" parent="." unique_id=1400047632]
 tile_set = SubResource("TileSet_xboel")
 
+[node name="forest" parent="." unique_id=2103324969 instance=ExtResource("3_hv0hg")]
+
+[node name="Sun" parent="forest" index="0" unique_id=122219452]
+light_energy = 6.0
+
+[node name="Camera" parent="forest" index="45" unique_id=1871030455]
+transform = Transform3D(1, 0, 0, 0, 0.9989372, 0.046094008, 0, -0.046094008, 0.9989372, -4.37535, 2.0410178, 23.713055)
+
 [editable path="SceneExit"]
 [editable path="SceneExit2"]
+[editable path="forest"]

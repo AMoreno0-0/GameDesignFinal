@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://n36dcgdwir7a" path="res://_Scripts/exterior_nav.gd" id="1_cu61t"]
 [ext_resource type="PackedScene" uid="uid://4hy5q5b2dyeo" path="res://_Scenes/SceneExit.tscn" id="2_cu61t"]
+[ext_resource type="PackedScene" uid="uid://dbrxeubjjps07" path="res://Assets/blendFiles/homestead.blend" id="3_ayqeu"]
 
 [node name="Homestead" type="Node2D" unique_id=1140904905]
 script = ExtResource("1_cu61t")
@@ -81,5 +82,14 @@ position = Vector2(-60, -51)
 color = Color(0, 0.5372549, 0.14117648, 1)
 polygon = PackedVector2Array(-24, -89, 36, -132, 148, -128, 217, -63, 240, 1, 204, 79, 148, 123, 40, 125, -56, 82, -73, 13)
 
+[node name="homestead" parent="." unique_id=1240894968 instance=ExtResource("3_ayqeu")]
+
+[node name="Sun" parent="homestead" index="0" unique_id=144417511]
+light_energy = 6.0
+
+[node name="Camera" parent="homestead" index="12" unique_id=1237784523]
+transform = Transform3D(1, 0, 0, 0, 0.99745345, -0.07132076, 0, 0.07132076, 0.99745345, 0.86127377, 1.0975726, 23.383003)
+
 [editable path="ColorRect/ColorRect/SceneExit"]
 [editable path="SceneExit"]
+[editable path="homestead"]

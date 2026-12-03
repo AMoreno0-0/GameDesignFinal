@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bhy6nyc8tyovx"
+path="res://.godot/imported/rope_bridge.obj-f9ac622604f3898b67fe55c683397cda.mesh"
+
+[deps]
+
+files=["res://.godot/imported/rope_bridge.obj-f9ac622604f3898b67fe55c683397cda.mesh"]
+
+source_file="res://Assets/LowPolyRiversideTown_v1.0/LowPolyRiversideTown_v1.0/OBJ/rope_bridge.obj"
+dest_files=["res://.godot/imported/rope_bridge.obj-f9ac622604f3898b67fe55c683397cda.mesh", "res://.godot/imported/rope_bridge.obj-f9ac622604f3898b67fe55c683397cda.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
