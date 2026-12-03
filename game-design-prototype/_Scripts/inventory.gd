@@ -1,13 +1,22 @@
-extends Node
-var inventory:Array[Item]
+extends CanvasLayer
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	PlayerInventory.inventory_updated.connect(_on_inventory_updated)
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-	
-#func _add_item()
+func _on_inventory_updated(item_name: String, count: int) -> void:
+	var count_str := str(count)
+	match item_name:
+		"raw":
+			$RawMeat.text = "Raw Meat: " + count_str
+		"smoked":
+			$SmokedMeat.text = "Smoked Meat: " + count_str
+		"brined":
+			$BrinedMeat.text = "Brined Meat: " + count_str
+		"salted":
+			$SaltedMeat.text = "Salted Meat: " + count_str
+		"cooked":
+			$CookedMeat.text = "Cooked Meat: " + count_str
+		"salt":
+			$Salt.text = "Salt: " + count_str
+		"brine":
+			$Brine.text = "Brine: " + count_str

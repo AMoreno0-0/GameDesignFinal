@@ -11,7 +11,7 @@ func _ready() -> void:
 	player_instance.add_child(camera)
 	add_child(player_instance)
 	player_instance.global_position = Vector2(50, 470)
-		
+	Player.player = player_instance	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass

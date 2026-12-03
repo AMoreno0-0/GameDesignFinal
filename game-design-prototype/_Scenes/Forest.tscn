@@ -1,47 +1,227 @@
 [gd_scene format=3 uid="uid://mdcek8e3fvni"]
 
 [ext_resource type="Script" uid="uid://dmw1xnv3y8wpd" path="res://_Scripts/hunt_animals.gd" id="1_ekga8"]
+[ext_resource type="Script" uid="uid://n36dcgdwir7a" path="res://_Scripts/exterior_nav.gd" id="2_hv0hg"]
+[ext_resource type="Script" uid="uid://d2m8wbnle80we" path="res://_Scripts/scene_exit.gd" id="3_kut5r"]
+[ext_resource type="Script" uid="uid://cw8k4iei40kxv" path="res://_Scripts/change_layers.gd" id="4_kut5r"]
+[ext_resource type="PackedScene" uid="uid://chhk23gmxa4aa" path="res://_Scenes/ForestLayer.tscn" id="5_io07b"]
 [ext_resource type="PackedScene" uid="uid://4hy5q5b2dyeo" path="res://_Scenes/SceneExit.tscn" id="2_xboel"]
 [ext_resource type="PackedScene" uid="uid://b4ignwyj0h0p7" path="res://Assets/blendFiles/forest.blend" id="3_hv0hg"]
 
-[sub_resource type="TileSet" id="TileSet_xboel"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_llj4y"]
 
 [node name="Forest" type="Node2D" unique_id=1841737686]
 script = ExtResource("1_ekga8")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1419415914]
-offset_left = 63.0
-offset_top = 47.0
-offset_right = 1078.0
-offset_bottom = 603.0
-mouse_filter = 2
-color = Color(0, 0.41809574, 0.16388792, 1)
+[node name="Node2D" type="Node2D" parent="." unique_id=474636654]
+script = ExtResource("2_hv0hg")
 
-[node name="SceneExit" parent="." unique_id=36798204 instance=ExtResource("2_xboel")]
+[node name="Town" type="Area2D" parent="Node2D" unique_id=36798204]
+script = ExtResource("3_kut5r")
 destination_name = "town"
 destination_scene = "uid://bxmpp042hw6c8"
 
-[node name="CollisionShape2D" parent="SceneExit" index="0" unique_id=961688744]
-position = Vector2(1100, 327.00003)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Town" unique_id=961688744]
+position = Vector2(1176, 327.00003)
 scale = Vector2(2, 30)
+shape = SubResource("RectangleShape2D_llj4y")
 
-[node name="Enter" parent="SceneExit" index="1" unique_id=178338981]
+[node name="Enter" type="Label" parent="Node2D/Town" unique_id=178338981]
 visible = false
+z_index = 5
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "Press [E] to Enter"
+horizontal_alignment = 1
 
-[node name="SceneExit2" parent="." unique_id=517982337 instance=ExtResource("2_xboel")]
+[node name="Homestead" type="Area2D" parent="Node2D" unique_id=517982337]
+script = ExtResource("3_kut5r")
 destination_name = "homestead"
 destination_scene = "uid://cmdx5mvhprmqa"
 
-[node name="CollisionShape2D" parent="SceneExit2" index="0" unique_id=961688744]
-position = Vector2(44, 320)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Homestead" unique_id=2093881527]
+position = Vector2(-23, 325)
 scale = Vector2(2, 30)
+shape = SubResource("RectangleShape2D_llj4y")
 
-[node name="Enter" parent="SceneExit2" index="1" unique_id=178338981]
+[node name="Enter" type="Label" parent="Node2D/Homestead" unique_id=59183513]
 visible = false
+z_index = 5
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "Press [E] to Enter"
+horizontal_alignment = 1
 
-[node name="TileMap" type="TileMapLayer" parent="." unique_id=1400047632]
-tile_set = SubResource("TileSet_xboel")
+[node name="Layers" type="Node2D" parent="Node2D" unique_id=19976790]
+script = ExtResource("4_kut5r")
 
+[node name="Layer1" type="Node2D" parent="Node2D/Layers" unique_id=218381581]
+
+[node name="ColorRect3" type="ColorRect" parent="Node2D/Layers/Layer1" unique_id=1797621533]
+offset_left = 227.0
+offset_top = 229.0
+offset_right = 279.0
+offset_bottom = 513.0
+color = Color(0.7703162, 0.45796525, 0.26358944, 1)
+
+[node name="Polygon2D" type="Polygon2D" parent="Node2D/Layers/Layer1/ColorRect3" unique_id=131590081]
+position = Vector2(-60, -51)
+color = Color(0, 0.5372549, 0.14117648, 1)
+polygon = PackedVector2Array(-24, -89, 36, -132, 148, -128, 217, -63, 240, 1, 204, 79, 148, 123, 40, 125, -56, 82, -73, 13)
+
+[node name="ColorRect6" type="ColorRect" parent="Node2D/Layers/Layer1" unique_id=657091956]
+offset_left = 906.0
+offset_top = 238.0
+offset_right = 958.0
+offset_bottom = 522.0
+color = Color(0.7703162, 0.45796525, 0.26358944, 1)
+
+[node name="Polygon2D" type="Polygon2D" parent="Node2D/Layers/Layer1/ColorRect6" unique_id=588004620]
+position = Vector2(-60, -51)
+color = Color(0, 0.5372549, 0.14117648, 1)
+polygon = PackedVector2Array(-24, -89, 36, -132, 148, -128, 217, -63, 240, 1, 204, 79, 148, 123, 40, 125, -56, 82, -73, 13)
+
+[node name="ColorRect4" type="ColorRect" parent="Node2D/Layers/Layer1" unique_id=1666005787]
+offset_left = 73.0
+offset_top = 224.0
+offset_right = 125.0
+offset_bottom = 508.0
+color = Color(0.7703162, 0.45796525, 0.26358944, 1)
+
+[node name="Polygon2D" type="Polygon2D" parent="Node2D/Layers/Layer1/ColorRect4" unique_id=1273591197]
+position = Vector2(-60, -51)
+color = Color(0, 0.5372549, 0.14117648, 1)
+polygon = PackedVector2Array(-24, -89, 36, -132, 148, -128, 217, -63, 240, 1, 204, 79, 148, 123, 40, 125, -56, 82, -73, 13)
+
+[node name="ColorRect5" type="ColorRect" parent="Node2D/Layers/Layer1" unique_id=64414079]
+offset_left = 1005.00006
+offset_top = 272.0
+offset_right = 1057.0
+offset_bottom = 556.0
+scale = Vector2(0.8799976, 0.86793953)
+color = Color(0.7703162, 0.45796525, 0.26358944, 1)
+
+[node name="Polygon2D" type="Polygon2D" parent="Node2D/Layers/Layer1/ColorRect5" unique_id=1354875974]
+position = Vector2(-60, -51)
+color = Color(0, 0.5372549, 0.14117648, 1)
+polygon = PackedVector2Array(-24, -89, 36, -132, 148, -128, 217, -63, 240, 1, 204, 79, 148, 123, 40, 125, -56, 82, -73, 13)
+
+[node name="ForestLayer" parent="Node2D/Layers/Layer1" unique_id=470140073 instance=ExtResource("5_io07b")]
+position = Vector2(593, 455)
+
+[node name="ColorRect7" type="ColorRect" parent="Node2D/Layers/Layer1" unique_id=219275440]
+offset_left = 302.0
+offset_top = 249.0
+offset_right = 354.0
+offset_bottom = 533.0
+scale = Vector2(0.915244, 0.9249174)
+color = Color(0.7703162, 0.45796525, 0.26358944, 1)
+
+[node name="Polygon2D" type="Polygon2D" parent="Node2D/Layers/Layer1/ColorRect7" unique_id=1840455726]
+position = Vector2(-60, -51)
+color = Color(0, 0.5372549, 0.14117648, 1)
+polygon = PackedVector2Array(-24, -89, 36, -132, 148, -128, 217, -63, 240, 1, 204, 79, 148, 123, 40, 125, -56, 82, -73, 13)
+
+[node name="ColorRect8" type="ColorRect" parent="Node2D/Layers/Layer1" unique_id=1582807907]
+offset_left = 1080.0
+offset_top = 292.0
+offset_right = 1132.0
+offset_bottom = 576.0
+scale = Vector2(0.8054125, 0.80277234)
+color = Color(0.7703162, 0.45796525, 0.26358944, 1)
+
+[node name="Polygon2D" type="Polygon2D" parent="Node2D/Layers/Layer1/ColorRect8" unique_id=4653801]
+position = Vector2(-60, -51)
+color = Color(0, 0.5372549, 0.14117648, 1)
+polygon = PackedVector2Array(-24, -89, 36, -132, 148, -128, 217, -63, 240, 1, 204, 79, 148, 123, 40, 125, -56, 82, -73, 13)
+
+[node name="ColorRect9" type="ColorRect" parent="Node2D/Layers/Layer1" unique_id=1118634931]
+offset_left = 981.0
+offset_top = 258.0
+offset_right = 1033.0
+offset_bottom = 542.0
+scale = Vector2(0.915244, 0.9249174)
+color = Color(0.7703162, 0.45796525, 0.26358944, 1)
+
+[node name="Polygon2D" type="Polygon2D" parent="Node2D/Layers/Layer1/ColorRect9" unique_id=80111708]
+position = Vector2(-60, -51)
+color = Color(0, 0.5372549, 0.14117648, 1)
+polygon = PackedVector2Array(-24, -89, 36, -132, 148, -128, 217, -63, 240, 1, 204, 79, 148, 123, 40, 125, -56, 82, -73, 13)
+
+[node name="ColorRect10" type="ColorRect" parent="Node2D/Layers/Layer1" unique_id=2106056630]
+offset_left = 148.0
+offset_top = 244.0
+offset_right = 200.0
+offset_bottom = 528.0
+scale = Vector2(0.915244, 0.9249174)
+color = Color(0.7703162, 0.45796525, 0.26358944, 1)
+
+[node name="Polygon2D" type="Polygon2D" parent="Node2D/Layers/Layer1/ColorRect10" unique_id=1163216616]
+position = Vector2(-60, -51)
+color = Color(0, 0.5372549, 0.14117648, 1)
+polygon = PackedVector2Array(-24, -89, 36, -132, 148, -128, 217, -63, 240, 1, 204, 79, 148, 123, 40, 125, -56, 82, -73, 13)
+
+[node name="Layer2" type="Node2D" parent="Node2D/Layers" unique_id=169457014]
+
+[node name="ColorRect3" type="ColorRect" parent="Node2D/Layers/Layer2" unique_id=1724011444]
+offset_left = 302.0
+offset_top = 249.0
+offset_right = 354.0
+offset_bottom = 533.0
+scale = Vector2(0.915244, 0.9249174)
+color = Color(0.7703162, 0.45796525, 0.26358944, 1)
+
+[node name="Polygon2D" type="Polygon2D" parent="Node2D/Layers/Layer2/ColorRect3" unique_id=1524609563]
+position = Vector2(-60, -51)
+color = Color(0, 0.5372549, 0.14117648, 1)
+polygon = PackedVector2Array(-24, -89, 36, -132, 148, -128, 217, -63, 240, 1, 204, 79, 148, 123, 40, 125, -56, 82, -73, 13)
+
+[node name="ColorRect5" type="ColorRect" parent="Node2D/Layers/Layer2" unique_id=649882339]
+offset_left = 1080.0
+offset_top = 292.0
+offset_right = 1132.0
+offset_bottom = 576.0
+scale = Vector2(0.8054125, 0.80277234)
+color = Color(0.7703162, 0.45796525, 0.26358944, 1)
+
+[node name="Polygon2D" type="Polygon2D" parent="Node2D/Layers/Layer2/ColorRect5" unique_id=1617430187]
+position = Vector2(-60, -51)
+color = Color(0, 0.5372549, 0.14117648, 1)
+polygon = PackedVector2Array(-24, -89, 36, -132, 148, -128, 217, -63, 240, 1, 204, 79, 148, 123, 40, 125, -56, 82, -73, 13)
+
+[node name="ColorRect6" type="ColorRect" parent="Node2D/Layers/Layer2" unique_id=676225930]
+offset_left = 981.0
+offset_top = 258.0
+offset_right = 1033.0
+offset_bottom = 542.0
+scale = Vector2(0.915244, 0.9249174)
+color = Color(0.7703162, 0.45796525, 0.26358944, 1)
+
+[node name="Polygon2D" type="Polygon2D" parent="Node2D/Layers/Layer2/ColorRect6" unique_id=670021199]
+position = Vector2(-60, -51)
+color = Color(0, 0.5372549, 0.14117648, 1)
+polygon = PackedVector2Array(-24, -89, 36, -132, 148, -128, 217, -63, 240, 1, 204, 79, 148, 123, 40, 125, -56, 82, -73, 13)
+
+[node name="ColorRect4" type="ColorRect" parent="Node2D/Layers/Layer2" unique_id=1275272677]
+offset_left = 148.0
+offset_top = 244.0
+offset_right = 200.0
+offset_bottom = 528.0
+scale = Vector2(0.915244, 0.9249174)
+color = Color(0.7703162, 0.45796525, 0.26358944, 1)
+
+[node name="Polygon2D" type="Polygon2D" parent="Node2D/Layers/Layer2/ColorRect4" unique_id=780913467]
+position = Vector2(-60, -51)
+color = Color(0, 0.5372549, 0.14117648, 1)
+polygon = PackedVector2Array(-24, -89, 36, -132, 148, -128, 217, -63, 240, 1, 204, 79, 148, 123, 40, 125, -56, 82, -73, 13)
+
+[node name="ForestLayer" parent="Node2D/Layers/Layer2" unique_id=867497743 instance=ExtResource("5_io07b")]
+position = Vector2(595, 456)
+
+[editable path="Node2D/Layers/Layer1/ForestLayer"]
+[editable path="Node2D/Layers/Layer2/ForestLayer"]
 [node name="forest" parent="." unique_id=2103324969 instance=ExtResource("3_hv0hg")]
 
 [node name="Sun" parent="forest" index="0" unique_id=122219452]

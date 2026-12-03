@@ -1,11 +1,7 @@
 extends Node
-
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+var inventory:Dictionary
+signal inventory_updated(item_name: String, new_count: int)
+	
+func _add_item(item:Item):
+	inventory[item.name] = inventory.get(item.name, 0) + 1
+	inventory_updated.emit(item.name, inventory[item.name])

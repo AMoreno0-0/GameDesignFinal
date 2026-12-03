@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bviavj82kyyjc" path="res://_Scripts/tick_manager.gd" id="1_apbyn"]
 [ext_resource type="Script" uid="uid://dw7ep1jtbqxve" path="res://_Scripts/pause_menu.gd" id="1_ildp1"]
+[ext_resource type="Script" uid="uid://c7q14ierd80y" path="res://_Scripts/inventory.gd" id="4_ildp1"]
 [ext_resource type="Script" uid="uid://b2bb80qdu1fgi" path="res://_Scripts/moonUI.gd" id="4_wuvig"]
 
 [node name="Ui" type="Node2D" unique_id=558917484]
@@ -77,6 +78,7 @@ theme_override_font_sizes/font_size = 50
 text = "Map"
 
 [node name="Inventory" type="CanvasLayer" parent="Node2D" unique_id=841404417]
+script = ExtResource("4_ildp1")
 
 [node name="Gold" type="RichTextLabel" parent="Node2D/Inventory" unique_id=605232833]
 offset_left = 23.915
@@ -122,6 +124,40 @@ offset_bottom = 329.41998
 scale = Vector2(0.7, 0.7)
 theme_override_font_sizes/normal_font_size = 30
 text = "Salted Meat:"
+
+[node name="CookedMeat" type="RichTextLabel" parent="Node2D/Inventory" unique_id=665680983]
+offset_left = 23.915
+offset_top = 290.0
+offset_right = 320.64
+offset_bottom = 369.41998
+theme_override_font_sizes/normal_font_size = 21
+text = "Cooked Meat: "
+
+[node name="Salt" type="RichTextLabel" parent="Node2D/Inventory" unique_id=1438933719]
+offset_left = 24.0
+offset_top = 330.0
+offset_right = 224.0
+offset_bottom = 390.0
+theme_override_font_sizes/normal_font_size = 21
+text = "Salt:"
+
+[node name="Brine" type="RichTextLabel" parent="Node2D/Inventory" unique_id=1542726980]
+offset_left = 24.0
+offset_top = 368.0
+offset_right = 320.725
+offset_bottom = 447.41998
+scale = Vector2(0.7, 0.7)
+theme_override_font_sizes/normal_font_size = 30
+text = "Brine:"
+
+[node name="Firewood" type="RichTextLabel" parent="Node2D/Inventory" unique_id=1803716749]
+offset_left = 24.0
+offset_top = 405.99997
+offset_right = 320.725
+offset_bottom = 485.41995
+scale = Vector2(0.7, 0.7)
+theme_override_font_sizes/normal_font_size = 30
+text = "Firewood:"
 
 [connection signal="button_down" from="Node2D/Pause Menu/Continue" to="Node2D/Pause Menu" method="_on_start_button_button_down"]
 [connection signal="button_down" from="Node2D/Pause Menu/Quit Button" to="Node2D/Pause Menu" method="_on_quit_button_button_down"]

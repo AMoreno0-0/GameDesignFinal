@@ -5,11 +5,13 @@ var hunted:bool
 var size:int
 var freshness:int
 
-func _init(item_name:String, item_price:int = 0) -> void:
+func _init(item_name:String, item_size:int, was_hunted:bool, item_price:int = 0) -> void:
 	var prices:Array[int] = [0, 1, 2, 3, 4, 5]
-	const LARGE:int = 40
-	const SMALL:int = 25
+	const LARGE:int = 120
+	const SMALL:int = 60
 	var modifier = {LARGE: 2, SMALL: 0}
+	size = item_size
+	hunted = was_hunted
 
 	match item_name:
 		"raw":
