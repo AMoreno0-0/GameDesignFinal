@@ -63,19 +63,55 @@ transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70
 mesh = SubResource("BoxMesh_yf5fn")
 surface_material_override/0 = SubResource("StandardMaterial3D_o5pch")
 
-[node name="CookUI" type="CanvasLayer" parent="Stove" unique_id=626449469]
+[node name="CookButton" type="CanvasLayer" parent="Stove" unique_id=626449469]
 
-[node name="Button" type="Button" parent="Stove/CookUI" unique_id=1578347784]
+[node name="Cook" type="Button" parent="Stove/CookButton" unique_id=1578347784]
 offset_left = 382.0
 offset_top = 208.0
 offset_right = 429.0
 offset_bottom = 239.0
 text = "Cook"
 
+[node name="Label3D" type="Label3D" parent="Stove/CookButton" unique_id=469607639]
+
 [node name="Area3D" type="Area3D" parent="Stove" unique_id=1851064913]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Stove/Area3D" unique_id=914022852]
 shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="CookUI" type="CanvasLayer" parent="Stove" unique_id=353018593]
+
+[node name="Raw" type="Button" parent="Stove/CookUI" unique_id=867980387]
+offset_left = 684.0
+offset_top = 336.0
+offset_right = 794.0
+offset_bottom = 403.0
+theme_override_font_sizes/font_size = 43
+text = "Raw"
+
+[node name="Smoked" type="Button" parent="Stove/CookUI" unique_id=1231913687]
+offset_left = 684.0
+offset_top = 410.2
+offset_right = 859.0
+offset_bottom = 477.2
+theme_override_font_sizes/font_size = 43
+text = "Smoked"
+
+[node name="Brined" type="Button" parent="Stove/CookUI" unique_id=1819968689]
+offset_left = 684.0
+offset_top = 485.0
+offset_right = 830.0
+offset_bottom = 552.0
+theme_override_font_sizes/font_size = 43
+text = "Brined"
+
+[node name="Salted" type="Button" parent="Stove/CookUI" unique_id=9500980]
+offset_left = 684.0
+offset_top = 561.0
+offset_right = 821.0
+offset_bottom = 628.0
+theme_override_font_sizes/font_size = 43
+text = "Salted"
 
 [node name="Bed" type="MeshInstance3D" parent="." unique_id=1425280043]
 transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 1.3179626, 0.44197023, 1.4309459)
@@ -101,7 +137,12 @@ shape = SubResource("BoxShape3D_yf5fn")
 [node name="Camera3D" type="Camera3D" parent="." unique_id=122254816]
 transform = Transform3D(1, 0, 0, 0, 0.9039653, 0.42760584, 0, -0.42760584, 0.9039653, 0, 2.4118795, 4.8054633)
 
+[connection signal="button_down" from="Stove/CookButton/Cook" to="." method="_on_cook_button_down"]
 [connection signal="mouse_entered" from="Stove/Area3D" to="." method="_on_stove_mouse_entered"]
 [connection signal="mouse_exited" from="Stove/Area3D" to="." method="_on_stove_mouse_exited"]
+[connection signal="button_down" from="Stove/CookUI/Raw" to="." method="_on_raw_button_down"]
+[connection signal="button_down" from="Stove/CookUI/Smoked" to="." method="_on_smoked_button_down"]
+[connection signal="button_down" from="Stove/CookUI/Brined" to="." method="_on_brined_button_down"]
+[connection signal="button_down" from="Stove/CookUI/Salted" to="." method="_on_salted_button_down"]
 [connection signal="mouse_entered" from="Bed/Area3D" to="." method="_on_bed_mouse_entered"]
 [connection signal="mouse_exited" from="Bed/Area3D" to="." method="_on_bed_mouse_exited"]

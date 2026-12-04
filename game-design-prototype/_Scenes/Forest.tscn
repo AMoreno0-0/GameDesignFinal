@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://mdcek8e3fvni"]
 
-[ext_resource type="Script" uid="uid://dmw1xnv3y8wpd" path="res://_Scripts/hunt_animals.gd" id="1_ekga8"]
+[ext_resource type="Script" uid="uid://dmw1xnv3y8wpd" path="res://_Scripts/forest_traverse.gd" id="1_ekga8"]
 [ext_resource type="Texture2D" uid="uid://c8gejel4m424r" path="res://Assets/blendFiles/textures/Bark.png" id="2_ewr6m"]
 [ext_resource type="Script" uid="uid://n36dcgdwir7a" path="res://_Scripts/exterior_nav.gd" id="2_hv0hg"]
 [ext_resource type="Texture2D" uid="uid://d0hawu2u7g48m" path="res://Assets/blendFiles/textures/Nature_Palette.png" id="2_oe2rd"]
@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://bbbl3fql7yoy0" path="res://_Scenes/ForestLayer.tscn" id="5_io07b"]
 [ext_resource type="Texture2D" uid="uid://bk4iuyr3e1np0" path="res://Assets/blendFiles/textures/Leaf_Atlas_A.png" id="7_n10eo"]
 [ext_resource type="Texture2D" uid="uid://bstdlgu8voyfi" path="res://Assets/blendFiles/textures/Wood_Atlas.png" id="9_0dgot"]
+[ext_resource type="PackedScene" uid="uid://dw3qgksunl558" path="res://_Scenes/TreeTarget.tscn" id="11_0dgot"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hnn8d"]
 resource_name = "Leaf.002"
@@ -3937,6 +3938,20 @@ metadata/extras = {
 "poliigon_props": {}
 }
 
+[node name="Sapling_A_Leaves2" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=1553063837]
+transform = Transform3D(0.87831116, 0, 0, 0, 0.87831116, 0, 0, 0, 0.87831116, 8.888726, 0, 1.0759811)
+mesh = SubResource("ArrayMesh_bnfly")
+metadata/extras = {
+"poliigon_props": {}
+}
+
+[node name="Sapling_A_Trunk2" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=224413384]
+transform = Transform3D(0.87831116, 0, 0, 0, 0.87831116, 0, 0, 0, 0.87831116, 8.888726, 0, 1.0759811)
+mesh = SubResource("ArrayMesh_shopx")
+metadata/extras = {
+"poliigon_props": {}
+}
+
 [node name="Sapling_A_Trunk_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=2134184289]
 transform = Transform3D(0.8556484, 0, 0.19823332, 0, 0.87831116, 0, -0.19823332, 0, 0.8556484, 5.704274, 0, -4.043822)
 mesh = SubResource("ArrayMesh_j4371")
@@ -6867,6 +6882,15 @@ metadata/extras = {
 
 [node name="ForestLayer" parent="Hunting/Layers/Layer2" unique_id=896540419 instance=ExtResource("5_io07b")]
 transform = Transform3D(0.135, 0, 0, 0, 0.135, 0, 0, 0, 0.135, 0, 0, -25.63374)
+
+[node name="TreeTarget" parent="Hunting" unique_id=1471549918 instance=ExtResource("11_0dgot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.093636, 1.1573486, 4.011841)
+
+[node name="TreeTarget2" parent="Hunting" unique_id=402966747 instance=ExtResource("11_0dgot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.960083, 1.1600342, 3.951416)
+
+[node name="TreeTarget3" parent="Hunting" unique_id=1533332038 instance=ExtResource("11_0dgot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.131561, 1.2762451, 4.1523438)
 
 [node name="SceneExit3" parent="." unique_id=2063009956 instance=ExtResource("2_xboel")]
 transform = Transform3D(1.745, 0, 0, 0, 1.745, 0, 0, 0, 1.745, -18.2809, 0.866063, 3.5767374)
