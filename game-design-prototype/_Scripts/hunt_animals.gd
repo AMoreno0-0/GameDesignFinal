@@ -1,4 +1,4 @@
-extends Node2D
+extends Node3D
 
 const sprite_texture = preload("res://icon.svg")
 var player_instance
@@ -16,41 +16,40 @@ func _ready() -> void:
 	add_child(player_instance)
 
 	if LocationHandler.start == "homestead":
-		player_instance.global_position = Vector2(96, 470)
+		player_instance.global_position = Vector3(-16, 1, 3)
 	else:
-		player_instance.global_position = Vector2(1000, 470)
+		player_instance.global_position = Vector3(-2, 1, 3)
 	spawns[player_instance.global_position] = 0
-	spawn_animals()
+	spawn_animals(1)
 
-func spawn_animals() -> void:
+func spawn_animals(z:int) -> void:
 	spawns.clear()
-	for i in range(randi_range(2, 5)):
+	for i in range(randi_range(5, 8)):
 		var rng = RandomNumberGenerator.new()
-		var animal_sizes = [60, 120]
+		var animal_sizes = [1, 2]
 		var weights = PackedFloat32Array([2, 1])
 		var size = animal_sizes[rng.rand_weighted(weights)]
-		var loc:Vector2 = _find_valid_spawn(size)
-		if loc == Vector2.ZERO:
+		var loc:Vector3 = _find_valid_spawn(size, z)
+		if loc == Vector3.ZERO:
 			break
 		
-		var animal:Area2D
-		animal = Area2D.new()
-		animal.input_pickable = true
+		var animal:Area3D
+		animal = Area3D.new()
+		animal.input_ray_pickable = true
 		
-		var sprite:Sprite2D
-		sprite = Sprite2D.new()
+		var sprite:Sprite3D
+		sprite = Sprite3D.new()
 		sprite.texture = sprite_texture
-		var texture_size = sprite_texture.get_size()
-		sprite.scale = Vector2(size/texture_size.x, size/texture_size.y)
+		sprite.scale = Vector3(size, size, 1)
 		
 		animal.position = loc
 		animal.add_child(sprite)
 		
-		var animal_collider:CollisionShape2D
-		animal_collider = CollisionShape2D.new()
+		var animal_collider:CollisionShape3D
+		animal_collider = CollisionShape3D.new()
 		
-		var shape = CircleShape2D.new()
-		shape.radius = size*4
+		var shape = BoxShape3D.new()
+		shape.size = Vector3(4, 4, 4)
 		animal_collider.shape = shape
 		animal.add_child(animal_collider)
 		
@@ -62,38 +61,37 @@ func spawn_animals() -> void:
 		animal.add_to_group("animal")
 		add_child(animal) 
 
-func _on_animal_body_entered(body: Node2D, touched_animal: Area2D) -> void:
+func _on_animal_body_entered(body: Node3D, touched_animal: Area3D) -> void:
 	if body == player_instance:
 		touched_animal.visible = true
 		
-func _on_animal_body_exited(body:Node2D, touched_animal:Area2D) -> void:
+func _on_animal_body_exited(body:Node3D, touched_animal:Area3D) -> void:
 	if body == player_instance:
 		touched_animal.visible = false
 
-func _find_valid_spawn(size:int) -> Vector2:
+func _find_valid_spawn(size:int, z:int) -> Vector3:
 	var attempts:int = 25
 	
 	for i in range(attempts):
-		var loc = Vector2(randf_range(96, 1000), 470)
+		var loc = Vector3(randf_range(-14, 14), 1, z)
 		
 		if not spawns.has(loc):
 			spawns[loc] = size
 			return loc
 			
-	return Vector2.ZERO
+	return Vector3.ZERO
 	
-func _on_animal_input_event(_viewport: Node, event: InputEvent, _shape_idx: int, clicked_animal: Area2D, clicked_sprite: Sprite2D, size:int) -> void:
+func _on_animal_input_event(_camera:Node, event:InputEvent, _event_position:Vector3, _normal:Vector3, _shape_idx:int, clicked_animal:Area3D, clicked_spite:Sprite3D, size:int) -> void:
 	if not clicked_animal.visible:
 		return
 		
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		if clicked_sprite.is_pixel_opaque(clicked_sprite.get_local_mouse_position()):
-			if randf() >= 0.25:
-				print("hit!")
-				PlayerInventory._add_item(Meat.new("raw", size, true))
-			else:
-				print("miss!")
-			clicked_animal.queue_free()
+		if randf() >= 0.25:
+			print("hit!")
+			PlayerInventory._add_item(Meat.new("raw", size, true))
+		else:
+			print("miss!")
+		clicked_animal.queue_free()
 			
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

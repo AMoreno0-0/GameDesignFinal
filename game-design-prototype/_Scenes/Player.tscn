@@ -3,17 +3,21 @@
 [ext_resource type="Script" uid="uid://c2fth4tro58vy" path="res://_Scripts/player_controller.gd" id="1_k40lu"]
 [ext_resource type="Texture2D" uid="uid://2c0xfxkxexj0" path="res://icon.svg" id="1_l4qae"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
-size = Vector2(36, 36)
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 
-[node name="Player" type="CharacterBody2D" unique_id=54929163 groups=["player"]]
+[node name="Player" type="CharacterBody3D" unique_id=1555581463 groups=["player"]]
 script = ExtResource("1_k40lu")
-acceleration = 10000
+speed = 5.0
+acceleration = 25
 deceleration = 100000
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1085370621]
-scale = Vector2(0.293, 0.293)
+[node name="CollisionShape2D" type="CollisionShape3D" parent="." unique_id=1312209386]
+transform = Transform3D(0.34, 0, 0, 0, 0.34, 0, 0, 0, 0.34, 0, -0.03783986, 0)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=311477779]
+transform = Transform3D(0.35, 0, 0, 0, 0.35, 0, 0, 0, 0.35, 0, -0.178529, 0)
 texture = ExtResource("1_l4qae")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=213075823]
-shape = SubResource("RectangleShape2D_g4v7s")
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1616056260]
+transform = Transform3D(1, 0, 0, 0, 0.97329915, 0.2295405, 0, -0.2295405, 0.97329915, 0, 0.35932574, 0.96224093)

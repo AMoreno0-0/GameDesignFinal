@@ -2,67 +2,106 @@
 
 [ext_resource type="Script" uid="uid://cphh1mmje3r2e" path="res://_Scripts/homestead.gd" id="1_ipmjr"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
-size = Vector2(119.5, 90)
+[sub_resource type="BoxMesh" id="BoxMesh_ipmjr"]
+size = Vector3(1, 1.3135376, 4.0112915)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
-size = Vector2(78, 65)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3nypu"]
+albedo_color = Color(0.2185728, 0.04872538, 0, 1)
 
-[node name="HouseInterior" type="Node2D" unique_id=1229902584]
+[sub_resource type="BoxMesh" id="BoxMesh_cx0bs"]
+size = Vector3(0.3320923, 2.7677002, 4.0129395)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+size = Vector3(1, 2.7677002, 1.6275635)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yf5fn"]
+size = Vector3(0.65771484, 0.71435547, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o5pch"]
+albedo_color = Color(0.64466345, 0.64466345, 0.64466345, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ipmjr"]
+albedo_color = Color(0.8476009, 0.2800963, 0.20621866, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_o5pch"]
+size = Vector3(0.73657227, 0.13256836, 1.2813721)
+
+[sub_resource type="BoxMesh" id="BoxMesh_57qmd"]
+size = Vector3(0.8347168, 0.3942871, 0.07745361)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cx0bs"]
+albedo_color = Color(0.4236668, 0.20261598, 0.07065479, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3nypu"]
+size = Vector3(0.8347168, 0.61206055, 0.07745361)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yf5fn"]
+size = Vector3(1, 1, 1.5921631)
+
+[node name="HouseInterior" type="Node3D" unique_id=372684281]
 script = ExtResource("1_ipmjr")
 
-[node name="Polygon2D" type="Polygon2D" parent="." unique_id=713199882]
-position = Vector2(81, 3)
-color = Color(0.36980873, 0.24295369, 0.13971299, 1)
-polygon = PackedVector2Array(358, 109, 360, 413, 814, 413, 810, 106)
+[node name="Room" type="Node3D" parent="." unique_id=1239052187]
 
-[node name="Polygon2D2" type="Polygon2D" parent="." unique_id=547502160]
-color = Color(0.2971451, 0.19349757, 0.10665562, 1)
-polygon = PackedVector2Array(438, 113, 199, 232, 202, 559, 441, 413)
+[node name="Floor" type="MeshInstance3D" parent="Room" unique_id=302159477]
+transform = Transform3D(2.8202505, 0, -0.70710677, 0, 0.09892845, 0, 2.8202505, 0, 0.70710677, 0.1430155, 0.038886726, 0.5818058)
+mesh = SubResource("BoxMesh_ipmjr")
+surface_material_override/0 = SubResource("StandardMaterial3D_3nypu")
 
-[node name="Polygon2D3" type="Polygon2D" parent="." unique_id=1172629916]
-color = Color(0.2525515, 0.16012481, 0.0847728, 1)
-polygon = PackedVector2Array(201, 556, 441, 413, 892, 418, 740, 560)
+[node name="LeftWall" type="MeshInstance3D" parent="Room" unique_id=1724175980]
+transform = Transform3D(0.2906486, 0, -0.7071067, 0, 0.99999994, 0, 0.2906486, 0, 0.7071067, -1.2165332, 1.3838501, -0.7765776)
+mesh = SubResource("BoxMesh_cx0bs")
 
-[node name="Stove" type="Area2D" parent="." unique_id=2061902059]
-position = Vector2(329, 424)
+[node name="BackWall" type="MeshInstance3D" parent="Room" unique_id=1215729561]
+transform = Transform3D(2.828427, 0, -0.061518285, 0, 1.0029999, 0, 2.828427, 0, 0.061518285, 1.5095328, 1.3838501, -0.78471136)
+mesh = SubResource("BoxMesh_g4v7s")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Stove" unique_id=1587405447]
-position = Vector2(16.25, 23)
-shape = SubResource("RectangleShape2D_g4v7s")
-
-[node name="ColorRect" type="ColorRect" parent="Stove" unique_id=1444858964]
-offset_left = -44.0
-offset_top = -23.0
-offset_right = 74.0
-offset_bottom = 70.0
-mouse_filter = 2
-color = Color(0.5449743, 0.54497427, 0.54497427, 1)
+[node name="Stove" type="MeshInstance3D" parent="." unique_id=1818091803]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, -1.5977638, 0.4597826, 0.1924507)
+mesh = SubResource("BoxMesh_yf5fn")
+surface_material_override/0 = SubResource("StandardMaterial3D_o5pch")
 
 [node name="CookUI" type="CanvasLayer" parent="Stove" unique_id=626449469]
-visible = false
 
 [node name="Button" type="Button" parent="Stove/CookUI" unique_id=1578347784]
-offset_left = 432.0
-offset_top = 403.0
-offset_right = 479.0
-offset_bottom = 434.0
+offset_left = 382.0
+offset_top = 208.0
+offset_right = 429.0
+offset_bottom = 239.0
 text = "Cook"
 
-[node name="Bed" type="Area2D" parent="." unique_id=311754086]
+[node name="Area3D" type="Area3D" parent="Stove" unique_id=1851064913]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Bed" unique_id=1346807252]
-position = Vector2(772, 466)
-shape = SubResource("RectangleShape2D_yf5fn")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stove/Area3D" unique_id=914022852]
+shape = SubResource("BoxShape3D_g4v7s")
 
-[node name="ColorRect" type="ColorRect" parent="Bed" unique_id=2058660832]
-offset_left = 733.0
-offset_top = 435.0
-offset_right = 811.0
-offset_bottom = 500.0
-color = Color(1, 0, 0, 1)
+[node name="Bed" type="MeshInstance3D" parent="." unique_id=1425280043]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 1.3179626, 0.44197023, 1.4309459)
+material_override = SubResource("StandardMaterial3D_ipmjr")
+mesh = SubResource("BoxMesh_o5pch")
 
-[connection signal="mouse_entered" from="Stove" to="." method="_on_stove_mouse_entered"]
-[connection signal="mouse_exited" from="Stove" to="." method="_on_stove_mouse_exited"]
-[connection signal="mouse_entered" from="Bed" to="." method="_on_bed_mouse_entered"]
-[connection signal="mouse_exited" from="Bed" to="." method="_on_bed_mouse_exited"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bed" unique_id=1296887007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0029661655, -0.13903809, 0.6835097)
+mesh = SubResource("BoxMesh_57qmd")
+surface_material_override/0 = SubResource("StandardMaterial3D_cx0bs")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Bed" unique_id=1266995295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0070667267, -0.030151367, -0.6850066)
+mesh = SubResource("BoxMesh_3nypu")
+surface_material_override/0 = SubResource("StandardMaterial3D_cx0bs")
+
+[node name="Area3D" type="Area3D" parent="Bed" unique_id=358144752]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bed/Area3D" unique_id=607855820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3841858e-07, 0, 0.006042242)
+shape = SubResource("BoxShape3D_yf5fn")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=122254816]
+transform = Transform3D(1, 0, 0, 0, 0.9039653, 0.42760584, 0, -0.42760584, 0.9039653, 0, 2.4118795, 4.8054633)
+
+[connection signal="mouse_entered" from="Stove/Area3D" to="." method="_on_stove_mouse_entered"]
+[connection signal="mouse_exited" from="Stove/Area3D" to="." method="_on_stove_mouse_exited"]
+[connection signal="mouse_entered" from="Bed/Area3D" to="." method="_on_bed_mouse_entered"]
+[connection signal="mouse_exited" from="Bed/Area3D" to="." method="_on_bed_mouse_exited"]

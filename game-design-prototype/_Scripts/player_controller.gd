@@ -1,4 +1,4 @@
-extends CharacterBody2D
+extends CharacterBody3D
 
 @export var speed = 300.0
 @export var acceleration = 100
@@ -16,6 +16,6 @@ func _physics_process(delta: float) -> void:
 		if Input.is_action_pressed("move_left"):
 			velocity.x = move_toward(velocity.x, -speed, delta*acceleration)
 	else:
-		velocity = velocity.move_toward(Vector2.ZERO, deceleration * delta)
+		velocity = velocity.move_toward(Vector3.ZERO, deceleration * delta)
 	move_and_slide()
 		

@@ -25,6 +25,7 @@ offset_top = -14.600006
 offset_right = 57.599915
 offset_bottom = 25.400024
 grow_horizontal = 0
+mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 62
 text = "Pause Menu"
 horizontal_alignment = 1
@@ -59,6 +60,7 @@ offset_left = 19.0
 offset_top = -9.0
 offset_right = 597.0
 offset_bottom = 98.0
+mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 69
 text = "new"
 metadata/_edit_use_anchors_ = true
@@ -66,6 +68,7 @@ metadata/_edit_use_anchors_ = true
 [node name="Hunger" type="RichTextLabel" parent="Node2D/Moon" unique_id=1218520274]
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 2
 
 [node name="Map" type="CanvasLayer" parent="Node2D" unique_id=2049895931]
 
@@ -86,6 +89,7 @@ offset_top = 90.0
 offset_right = 320.64
 offset_bottom = 169.42
 scale = Vector2(0.7, 0.7)
+mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 30
 text = "Gold:"
 
@@ -95,6 +99,7 @@ offset_top = 130.0
 offset_right = 320.64
 offset_bottom = 209.42
 scale = Vector2(0.7, 0.7)
+mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 30
 text = "Raw Meat:"
 
@@ -104,6 +109,7 @@ offset_top = 170.0
 offset_right = 320.64
 offset_bottom = 249.42
 scale = Vector2(0.7, 0.7)
+mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 30
 text = "Smoked Meat:"
 
@@ -113,6 +119,7 @@ offset_top = 210.0
 offset_right = 320.64
 offset_bottom = 289.41998
 scale = Vector2(0.7, 0.7)
+mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 30
 text = "Brined Meat:"
 
@@ -122,6 +129,7 @@ offset_top = 250.0
 offset_right = 320.64
 offset_bottom = 329.41998
 scale = Vector2(0.7, 0.7)
+mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 30
 text = "Salted Meat:"
 
@@ -130,6 +138,7 @@ offset_left = 23.915
 offset_top = 290.0
 offset_right = 320.64
 offset_bottom = 369.41998
+mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 21
 text = "Cooked Meat: "
 
@@ -138,6 +147,7 @@ offset_left = 24.0
 offset_top = 330.0
 offset_right = 224.0
 offset_bottom = 390.0
+mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 21
 text = "Salt:"
 
@@ -147,6 +157,7 @@ offset_top = 368.0
 offset_right = 320.725
 offset_bottom = 447.41998
 scale = Vector2(0.7, 0.7)
+mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 30
 text = "Brine:"
 
@@ -156,6 +167,7 @@ offset_top = 405.99997
 offset_right = 320.725
 offset_bottom = 485.41995
 scale = Vector2(0.7, 0.7)
+mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 30
 text = "Firewood:"
 

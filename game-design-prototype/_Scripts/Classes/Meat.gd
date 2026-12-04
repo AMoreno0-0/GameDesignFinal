@@ -7,8 +7,8 @@ var freshness:int
 
 func _init(item_name:String, item_size:int, was_hunted:bool, item_price:int = 0) -> void:
 	var prices:Array[int] = [0, 1, 2, 3, 4, 5]
-	const LARGE:int = 120
-	const SMALL:int = 60
+	const LARGE:int = 2
+	const SMALL:int = 1
 	var modifier = {LARGE: 2, SMALL: 0}
 	size = item_size
 	hunted = was_hunted

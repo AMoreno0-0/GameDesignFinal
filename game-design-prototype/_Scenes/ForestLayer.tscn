@@ -1,16 +1,15 @@
-[gd_scene format=3 uid="uid://chhk23gmxa4aa"]
+[gd_scene format=3 uid="uid://bbbl3fql7yoy0"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
-size = Vector2(56, 71)
+[sub_resource type="BoxShape3D" id="BoxShape3D_yf5fn"]
 
-[node name="ForestLayer" type="Area2D" unique_id=470140073]
+[node name="ForestLayer" type="Area3D" unique_id=1328736632]
+transform = Transform3D(0.135, 0, 0, 0, 0.135, 0, 0, 0, 0.135, 0, 0, 0)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1505630377]
-position = Vector2(18, 25.5)
-scale = Vector2(1.8409629, 1.4972395)
-shape = SubResource("RectangleShape2D_g4v7s")
-
-[node name="Enter" type="Label" parent="." unique_id=1094319434]
-offset_right = 40.0
-offset_bottom = 23.0
+[node name="Enter" type="Label3D" parent="." unique_id=619282291]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.78527, 0)
 text = "Press [E] to Enter"
+font_size = 426
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=424145155]
+transform = Transform3D(17.475, 0, 0, 0, 17.475, 0, 0, 0, 17.475, 0, 0, 0)
+shape = SubResource("BoxShape3D_yf5fn")

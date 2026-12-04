@@ -1,13 +1,13 @@
 extends Node
 
 var layer:int = 0
-var layer_exit:Area2D
-var curr_layer:Node2D
+var layer_exit:Area3D
+var curr_layer:Node3D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	for child in get_children():
 		child.visible = false
-		var layer_exit: Area2D = child.get_node("ForestLayer")
+		var layer_exit: Area3D = child.get_node("ForestLayer")
 		layer_exit.monitoring = false
 		layer_exit.get_node("Enter").visible = false
 		layer_exit.body_entered.connect(_on_body_entered)
@@ -26,8 +26,7 @@ func _change_layer(index:int) -> void:
 	if index < 0 or index > get_child_count() - 1:
 		return
 	
-	layer = index
-	print(get_child_count())
+	
 	if curr_layer:
 		curr_layer.visible = false
 		layer_exit.monitoring = false
@@ -40,13 +39,21 @@ func _change_layer(index:int) -> void:
 	layer_exit.monitoring = true
 	layer_exit.get_node("Enter").visible = false
 	get_tree().call_group("animal", "queue_free")
-			
-	get_parent().get_parent().spawn_animals()
 	
-func _on_body_entered(body: Node2D) -> void:
+	var animal_z:int = 1
+	if layer < index:
+		Player.player.global_position.z -= 30
+		animal_z = Player.player.global_position.z - 2
+	elif layer > index:
+		Player.player.global_position.z += 30
+		animal_z = Player.player.global_position.z - 2
+	layer = index
+	get_parent().spawn_animals(animal_z)
+	
+func _on_body_entered(body: Node3D) -> void:
 	if body.is_in_group("player"):
 		layer_exit.get_node("Enter").visible = true
 		
-func _on_body_exited(body: Node2D) -> void:
+func _on_body_exited(body: Node3D) -> void:
 	if body.is_in_group("player"):
 		layer_exit.get_node("Enter").visible = false
