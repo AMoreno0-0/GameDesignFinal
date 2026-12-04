@@ -25,6 +25,7 @@ TickManager="*uid://bviavj82kyyjc"
 TimerGlobal="*uid://d0mcflkr4j85d"
 Ui="*uid://c265nrqwmqhfp"
 Player="*uid://5qq3qopflae2"
+StorehouseInventory="*uid://dmxpvpobe5e"
 
 [display]
 

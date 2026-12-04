@@ -14,6 +14,7 @@ transform = Transform3D(2.24, 0, 0, 0, 2.24, 0, 0, 0, 2.24, 0, 0, 0)
 shape = SubResource("BoxShape3D_g4v7s")
 
 [node name="Hang" type="Label3D" parent="Area3D" unique_id=483554709]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.0341797)
 text = "Press [E] to Leave Meat"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1303528821]
