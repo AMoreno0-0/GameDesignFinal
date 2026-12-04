@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://hpb6o00a5wkq"]
 
 [ext_resource type="Script" uid="uid://cphh1mmje3r2e" path="res://_Scripts/homestead.gd" id="1_ipmjr"]
+[ext_resource type="PackedScene" uid="uid://dgfpjmoy8uxlr" path="res://Assets/interior__free__zappypixel/GLB format free/pot.03.glb" id="2_cx0bs"]
+[ext_resource type="PackedScene" uid="uid://dojrio83r4e7j" path="res://Assets/interior__free__zappypixel/FBX format free/stool.01.fbx" id="3_o5pch"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_ipmjr"]
 size = Vector3(1, 1.3135376, 4.0112915)
@@ -13,14 +15,6 @@ size = Vector3(0.3320923, 2.7677002, 4.0129395)
 
 [sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
 size = Vector3(1, 2.7677002, 1.6275635)
-
-[sub_resource type="BoxMesh" id="BoxMesh_yf5fn"]
-size = Vector3(0.65771484, 0.71435547, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o5pch"]
-albedo_color = Color(0.64466345, 0.64466345, 0.64466345, 1)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ipmjr"]
 albedo_color = Color(0.8476009, 0.2800963, 0.20621866, 1)
@@ -40,13 +34,26 @@ size = Vector3(0.8347168, 0.61206055, 0.07745361)
 [sub_resource type="BoxShape3D" id="BoxShape3D_yf5fn"]
 size = Vector3(1, 1, 1.5921631)
 
+[sub_resource type="Sky" id="Sky_itrj8"]
+
+[sub_resource type="Environment" id="Environment_ipmjr"]
+background_mode = 1
+background_color = Color(0.30093226, 0.36785346, 0.50990057, 1)
+sky = SubResource("Sky_itrj8")
+ambient_light_source = 2
+ambient_light_color = Color(0.36516905, 0.3437405, 0.27985367, 1)
+ambient_light_energy = 0.12
+reflected_light_source = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+
 [node name="HouseInterior" type="Node3D" unique_id=372684281]
 script = ExtResource("1_ipmjr")
 
 [node name="Room" type="Node3D" parent="." unique_id=1239052187]
 
 [node name="Floor" type="MeshInstance3D" parent="Room" unique_id=302159477]
-transform = Transform3D(2.8202505, 0, -0.70710677, 0, 0.09892845, 0, 2.8202505, 0, 0.70710677, 0.1430155, 0.038886726, 0.5818058)
+transform = Transform3D(2.8202505, 0, -0.70710677, 0, 0.09892845, 0, 2.8202505, 0, 0.70710677, 0.13281223, 0.038886726, 0.5789286)
 mesh = SubResource("BoxMesh_ipmjr")
 surface_material_override/0 = SubResource("StandardMaterial3D_3nypu")
 
@@ -57,61 +64,6 @@ mesh = SubResource("BoxMesh_cx0bs")
 [node name="BackWall" type="MeshInstance3D" parent="Room" unique_id=1215729561]
 transform = Transform3D(2.828427, 0, -0.061518285, 0, 1.0029999, 0, 2.828427, 0, 0.061518285, 1.5095328, 1.3838501, -0.78471136)
 mesh = SubResource("BoxMesh_g4v7s")
-
-[node name="Stove" type="MeshInstance3D" parent="." unique_id=1818091803]
-transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, -1.5977638, 0.4597826, 0.1924507)
-mesh = SubResource("BoxMesh_yf5fn")
-surface_material_override/0 = SubResource("StandardMaterial3D_o5pch")
-
-[node name="CookButton" type="CanvasLayer" parent="Stove" unique_id=626449469]
-
-[node name="Cook" type="Button" parent="Stove/CookButton" unique_id=1578347784]
-offset_left = 382.0
-offset_top = 208.0
-offset_right = 429.0
-offset_bottom = 239.0
-text = "Cook"
-
-[node name="Label3D" type="Label3D" parent="Stove/CookButton" unique_id=469607639]
-
-[node name="Area3D" type="Area3D" parent="Stove" unique_id=1851064913]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Stove/Area3D" unique_id=914022852]
-shape = SubResource("BoxShape3D_g4v7s")
-
-[node name="CookUI" type="CanvasLayer" parent="Stove" unique_id=353018593]
-
-[node name="Raw" type="Button" parent="Stove/CookUI" unique_id=867980387]
-offset_left = 684.0
-offset_top = 336.0
-offset_right = 794.0
-offset_bottom = 403.0
-theme_override_font_sizes/font_size = 43
-text = "Raw"
-
-[node name="Smoked" type="Button" parent="Stove/CookUI" unique_id=1231913687]
-offset_left = 684.0
-offset_top = 410.2
-offset_right = 859.0
-offset_bottom = 477.2
-theme_override_font_sizes/font_size = 43
-text = "Smoked"
-
-[node name="Brined" type="Button" parent="Stove/CookUI" unique_id=1819968689]
-offset_left = 684.0
-offset_top = 485.0
-offset_right = 830.0
-offset_bottom = 552.0
-theme_override_font_sizes/font_size = 43
-text = "Brined"
-
-[node name="Salted" type="Button" parent="Stove/CookUI" unique_id=9500980]
-offset_left = 684.0
-offset_top = 561.0
-offset_right = 821.0
-offset_bottom = 628.0
-theme_override_font_sizes/font_size = 43
-text = "Salted"
 
 [node name="Bed" type="MeshInstance3D" parent="." unique_id=1425280043]
 transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 1.3179626, 0.44197023, 1.4309459)
@@ -137,12 +89,83 @@ shape = SubResource("BoxShape3D_yf5fn")
 [node name="Camera3D" type="Camera3D" parent="." unique_id=122254816]
 transform = Transform3D(1, 0, 0, 0, 0.9039653, 0.42760584, 0, -0.42760584, 0.9039653, 0, 2.4118795, 4.8054633)
 
-[connection signal="button_down" from="Stove/CookButton/Cook" to="." method="_on_cook_button_down"]
-[connection signal="mouse_entered" from="Stove/Area3D" to="." method="_on_stove_mouse_entered"]
-[connection signal="mouse_exited" from="Stove/Area3D" to="." method="_on_stove_mouse_exited"]
-[connection signal="button_down" from="Stove/CookUI/Raw" to="." method="_on_raw_button_down"]
-[connection signal="button_down" from="Stove/CookUI/Smoked" to="." method="_on_smoked_button_down"]
-[connection signal="button_down" from="Stove/CookUI/Brined" to="." method="_on_brined_button_down"]
-[connection signal="button_down" from="Stove/CookUI/Salted" to="." method="_on_salted_button_down"]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=830602618]
+environment = SubResource("Environment_ipmjr")
+
+[node name="AreaLight3D" type="AreaLight3D" parent="." unique_id=420461431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0131872, 2.607935, 3.8496642)
+light_color = Color(0.6824519, 0.5914242, 0.4270227, 1)
+area_range = 532.434
+area_attenuation = -0.701
+
+[node name="Cauldron" parent="." unique_id=1168886251 instance=ExtResource("2_cx0bs")]
+transform = Transform3D(1.4036069, 0, 1.4036069, 0, 1.985, 0, -1.4036069, 0, 1.4036069, -1.4784651, 0, 0.38622117)
+
+[node name="CookButton" type="CanvasLayer" parent="Cauldron" unique_id=626449469]
+
+[node name="Cook" type="Button" parent="Cauldron/CookButton" unique_id=1578347784]
+offset_left = 382.0
+offset_top = 208.0
+offset_right = 429.0
+offset_bottom = 239.0
+text = "Cook"
+metadata/_edit_use_anchors_ = true
+
+[node name="Label3D" type="Label3D" parent="Cauldron/CookButton" unique_id=469607639]
+
+[node name="Area3D" type="Area3D" parent="Cauldron" unique_id=1851064913]
+transform = Transform3D(0, 0, -0.50377834, 0, 0.50377834, 0, 0.50377834, 0, 0, 0.0312528, 0.2316285, -0.05564028)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cauldron/Area3D" unique_id=914022852]
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="CookUI" type="CanvasLayer" parent="Cauldron" unique_id=353018593]
+
+[node name="Raw" type="Button" parent="Cauldron/CookUI" unique_id=867980387]
+offset_left = 684.0
+offset_top = 336.0
+offset_right = 794.0
+offset_bottom = 403.0
+theme_override_font_sizes/font_size = 43
+text = "Raw"
+metadata/_edit_use_anchors_ = true
+
+[node name="Smoked" type="Button" parent="Cauldron/CookUI" unique_id=1231913687]
+offset_left = 684.0
+offset_top = 410.2
+offset_right = 859.0
+offset_bottom = 477.2
+theme_override_font_sizes/font_size = 43
+text = "Smoked"
+metadata/_edit_use_anchors_ = true
+
+[node name="Brined" type="Button" parent="Cauldron/CookUI" unique_id=1819968689]
+offset_left = 684.0
+offset_top = 485.0
+offset_right = 830.0
+offset_bottom = 552.0
+theme_override_font_sizes/font_size = 43
+text = "Brined"
+metadata/_edit_use_anchors_ = true
+
+[node name="Salted" type="Button" parent="Cauldron/CookUI" unique_id=9500980]
+offset_left = 684.0
+offset_top = 561.0
+offset_right = 821.0
+offset_bottom = 628.0
+theme_override_font_sizes/font_size = 43
+text = "Salted"
+metadata/_edit_use_anchors_ = true
+
+[node name="stool_01" parent="." unique_id=1350887137 instance=ExtResource("3_o5pch")]
+transform = Transform3D(0.615, 0, 0, 0, 0.615, 0, 0, 0, 0.615, -0.5950642, 0, 0.5856509)
+
 [connection signal="mouse_entered" from="Bed/Area3D" to="." method="_on_bed_mouse_entered"]
 [connection signal="mouse_exited" from="Bed/Area3D" to="." method="_on_bed_mouse_exited"]
+[connection signal="button_down" from="Cauldron/CookButton/Cook" to="." method="_on_cook_button_down"]
+[connection signal="mouse_entered" from="Cauldron/Area3D" to="." method="_on_stove_mouse_entered"]
+[connection signal="mouse_exited" from="Cauldron/Area3D" to="." method="_on_stove_mouse_exited"]
+[connection signal="button_down" from="Cauldron/CookUI/Raw" to="." method="_on_raw_button_down"]
+[connection signal="button_down" from="Cauldron/CookUI/Smoked" to="." method="_on_smoked_button_down"]
+[connection signal="button_down" from="Cauldron/CookUI/Brined" to="." method="_on_brined_button_down"]
+[connection signal="button_down" from="Cauldron/CookUI/Salted" to="." method="_on_salted_button_down"]
