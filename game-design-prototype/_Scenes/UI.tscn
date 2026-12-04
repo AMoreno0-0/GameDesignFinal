@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bviavj82kyyjc" path="res://_Scripts/tick_manager.gd" id="1_apbyn"]
 [ext_resource type="Script" uid="uid://dw7ep1jtbqxve" path="res://_Scripts/pause_menu.gd" id="1_ildp1"]
+[ext_resource type="Script" uid="uid://cc2pk5t07juox" path="res://_Scripts/map_button.gd" id="4_apbyn"]
 [ext_resource type="Script" uid="uid://c7q14ierd80y" path="res://_Scripts/inventory.gd" id="4_ildp1"]
 [ext_resource type="Script" uid="uid://b2bb80qdu1fgi" path="res://_Scripts/moonUI.gd" id="4_wuvig"]
 
@@ -76,6 +77,7 @@ offset_right = 1138.0
 offset_bottom = 83.0
 theme_override_font_sizes/font_size = 50
 text = "Map"
+script = ExtResource("4_apbyn")
 
 [node name="Inventory" type="CanvasLayer" parent="Node2D" unique_id=841404417]
 script = ExtResource("4_ildp1")
@@ -161,3 +163,4 @@ text = "Firewood:"
 
 [connection signal="button_down" from="Node2D/Pause Menu/Continue" to="Node2D/Pause Menu" method="_on_start_button_button_down"]
 [connection signal="button_down" from="Node2D/Pause Menu/Quit Button" to="Node2D/Pause Menu" method="_on_quit_button_button_down"]
+[connection signal="pressed" from="Node2D/Map/MapButton" to="Node2D/Map/MapButton" method="_on_pressed"]

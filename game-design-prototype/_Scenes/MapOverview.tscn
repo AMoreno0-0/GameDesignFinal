@@ -1,6 +1,16 @@
 [gd_scene format=3 uid="uid://sr0k0wc5c8na"]
 
+[ext_resource type="Script" uid="uid://nwmddajnx5x7" path="res://_Scripts/map_overview.gd" id="1_qh3xe"]
+
 [node name="MapOverview" type="Node2D" unique_id=1421246545]
+script = ExtResource("1_qh3xe")
+
+[node name="MapBG" type="ColorRect" parent="." unique_id=776845685]
+offset_left = -10.0
+offset_top = -9.0
+offset_right = 1164.0
+offset_bottom = 657.0
+color = Color(1, 1, 1, 0.15294118)
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=1254994823]
 position = Vector2(0, -25)
@@ -30,3 +40,12 @@ offset_left = 854.0
 offset_top = 349.0
 offset_right = 955.0
 offset_bottom = 429.0
+
+[node name="Button" type="Button" parent="." unique_id=1193470845]
+offset_left = 1000.0
+offset_right = 1156.0
+offset_bottom = 80.0
+theme_override_font_sizes/font_size = 52
+text = "Back"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
