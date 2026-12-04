@@ -17,7 +17,6 @@ func _physics_process(delta:float) -> void:
 		LocationHandler.change_location(destination_name, destination_scene)
 		
 func _on_body_entered(body: Node3D) -> void:
-	print("entered")
 	if not can_trigger:
 		return
 	if body.is_in_group("player"):

@@ -4,6 +4,8 @@ const sprite_texture = preload("res://icon.svg")
 var player_instance
 var spawns = {}
 var animals_hunted:int = 0
+@onready var layers = $Layers
+var layer:int
 	
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -22,9 +24,13 @@ func _ready() -> void:
 	spawns[player_instance.global_position] = 0
 	spawn_animals(1)
 
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	layer = layers.layer
+	
 func spawn_animals(z:int) -> void:
 	spawns.clear()
-	for i in range(randi_range(5, 8)):
+	for i in range(randi_range(layer+2, layer+4)):
 		var rng = RandomNumberGenerator.new()
 		var animal_sizes = [1, 2]
 		var weights = PackedFloat32Array([2, 1])
@@ -73,7 +79,7 @@ func _find_valid_spawn(size:int, z:int) -> Vector3:
 	var attempts:int = 25
 	
 	for i in range(attempts):
-		var loc = Vector3(randf_range(-14, 14), 1, z)
+		var loc = Vector3(randf_range(-11, 14), 1, z)
 		
 		if not spawns.has(loc):
 			spawns[loc] = size
@@ -93,6 +99,3 @@ func _on_animal_input_event(_camera:Node, event:InputEvent, _event_position:Vect
 			print("miss!")
 		clicked_animal.queue_free()
 			
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass

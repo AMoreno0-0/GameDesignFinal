@@ -2,6 +2,8 @@ extends Node2D
 
 var timer:Timer
 var active_timers:Dictionary = {}
+var meat_location:String
+signal phase_updated(phase: int)
 
 func _ready() -> void:
 	timer = Timer.new()
@@ -18,18 +20,20 @@ func _on_timer_timeout() -> void:
 		MoonPhaseHandler.moon_index = 0
 	else:
 		MoonPhaseHandler.moon_index += 1
+	phase_updated.emit(MoonPhaseHandler.moon_index)
 		
-func _start_animal_timer(animal:Animal) -> void:
-	if active_timers.has(animal):
+func _start_meat_timer(meat:Meat, location:String) -> void:
+	if active_timers.has(meat):
 		return
-		
+	
+	meat_location = location
 	var timer:Timer
 	timer = Timer.new()
-	timer.wait_time = animal.freshness
+	timer.wait_time = meat.freshness
 	timer.one_shot = true
-	timer.timeout.connect(_on_meat_spoil.bind(animal))
+	timer.timeout.connect(_on_meat_spoil.bind(meat))
 	add_child(timer) 
-	active_timers[animal] = timer
+	active_timers[meat] = timer
 	timer.start()
 
 func _get_time_left(item:Item) -> float:
@@ -39,6 +43,12 @@ func _get_time_left(item:Item) -> float:
 	
 func _on_meat_spoil(meat:Meat) -> void:
 	if active_timers.has(meat):
+		if meat_location == "player_inventory":
+			PlayerInventory._delete_item(meat)
+		elif meat_location == "storehouse_inventory":
+			StorehouseInventory._delete_item(meat)
+		
+		print(meat.name + " meat spoiled!")
 		var timer:Timer = active_timers[meat]
 		active_timers.erase(meat)
 		timer.queue_free()

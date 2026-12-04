@@ -7,6 +7,8 @@ func _add_item(item:Item):
 	curr_count += 1
 	
 	inventory[item.name] = [item, curr_count]
+	if item is Meat:
+		TickManager._start_meat_timer(item, "player_inventory")
 	inventory_updated.emit(item.name, curr_count)
 
 func _delete_item(item:Item):

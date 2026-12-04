@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dw7ep1jtbqxve" path="res://_Scripts/pause_menu.gd" id="1_ildp1"]
 [ext_resource type="Script" uid="uid://c7q14ierd80y" path="res://_Scripts/inventory.gd" id="4_ildp1"]
 [ext_resource type="Script" uid="uid://b2bb80qdu1fgi" path="res://_Scripts/moonUI.gd" id="4_wuvig"]
+[ext_resource type="Script" uid="uid://2g4vd0c00lom" path="res://_Scripts/hunger.gd" id="5_apbyn"]
 
 [node name="Ui" type="Node2D" unique_id=558917484]
 script = ExtResource("1_apbyn")
@@ -84,92 +85,105 @@ text = "Map"
 script = ExtResource("4_ildp1")
 
 [node name="Gold" type="RichTextLabel" parent="Node2D/Inventory" unique_id=605232833]
-offset_left = 23.915
-offset_top = 90.0
-offset_right = 320.64
-offset_bottom = 169.42
+offset_left = 24.0
+offset_top = 127.0
+offset_right = 320.725
+offset_bottom = 206.42
 scale = Vector2(0.7, 0.7)
 mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 30
 text = "Gold:"
 
 [node name="RawMeat" type="RichTextLabel" parent="Node2D/Inventory" unique_id=1119902859]
-offset_left = 23.915
-offset_top = 130.0
-offset_right = 320.64
-offset_bottom = 209.42
+offset_left = 24.0
+offset_top = 163.0
+offset_right = 320.725
+offset_bottom = 242.41998
 scale = Vector2(0.7, 0.7)
 mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 30
 text = "Raw Meat:"
 
 [node name="SmokedMeat" type="RichTextLabel" parent="Node2D/Inventory" unique_id=525413115]
-offset_left = 23.915
-offset_top = 170.0
-offset_right = 320.64
-offset_bottom = 249.42
+offset_left = 24.0
+offset_top = 205.0
+offset_right = 320.725
+offset_bottom = 284.41998
 scale = Vector2(0.7, 0.7)
 mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 30
 text = "Smoked Meat:"
 
 [node name="BrinedMeat" type="RichTextLabel" parent="Node2D/Inventory" unique_id=441467548]
-offset_left = 23.915
-offset_top = 210.0
-offset_right = 320.64
-offset_bottom = 289.41998
+offset_left = 24.0
+offset_top = 243.0
+offset_right = 320.725
+offset_bottom = 322.41998
 scale = Vector2(0.7, 0.7)
 mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 30
 text = "Brined Meat:"
 
 [node name="SaltedMeat" type="RichTextLabel" parent="Node2D/Inventory" unique_id=1556887747]
-offset_left = 23.915
-offset_top = 250.0
-offset_right = 320.64
-offset_bottom = 329.41998
+offset_left = 24.0
+offset_top = 283.0
+offset_right = 320.725
+offset_bottom = 362.41998
 scale = Vector2(0.7, 0.7)
 mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 30
 text = "Salted Meat:"
 
 [node name="CookedMeat" type="RichTextLabel" parent="Node2D/Inventory" unique_id=665680983]
-offset_left = 23.915
-offset_top = 290.0
-offset_right = 320.64
-offset_bottom = 369.41998
+offset_left = 24.0
+offset_top = 323.0
+offset_right = 320.725
+offset_bottom = 402.41998
 mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 21
 text = "Cooked Meat: "
 
 [node name="Salt" type="RichTextLabel" parent="Node2D/Inventory" unique_id=1438933719]
-offset_left = 24.0
-offset_top = 330.0
-offset_right = 224.0
-offset_bottom = 390.0
+offset_left = 24.085
+offset_top = 363.0
+offset_right = 224.08499
+offset_bottom = 423.0
 mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 21
 text = "Salt:"
 
 [node name="Brine" type="RichTextLabel" parent="Node2D/Inventory" unique_id=1542726980]
-offset_left = 24.0
-offset_top = 368.0
-offset_right = 320.725
-offset_bottom = 447.41998
+offset_left = 24.085
+offset_top = 401.0
+offset_right = 320.81003
+offset_bottom = 480.41998
 scale = Vector2(0.7, 0.7)
 mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 30
 text = "Brine:"
 
 [node name="Firewood" type="RichTextLabel" parent="Node2D/Inventory" unique_id=1803716749]
-offset_left = 24.0
-offset_top = 405.99997
-offset_right = 320.725
-offset_bottom = 485.41995
+offset_left = 24.085
+offset_top = 438.99997
+offset_right = 320.81003
+offset_bottom = 518.4199
 scale = Vector2(0.7, 0.7)
 mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 30
 text = "Firewood:"
+
+[node name="Hunger" type="CanvasLayer" parent="Node2D" unique_id=884456469]
+script = ExtResource("5_apbyn")
+
+[node name="Hunger" type="RichTextLabel" parent="Node2D/Hunger" unique_id=849032249]
+offset_left = 24.0
+offset_top = 91.0
+offset_right = 320.725
+offset_bottom = 170.42
+scale = Vector2(0.7, 0.7)
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 30
+text = "Hunger:"
 
 [connection signal="button_down" from="Node2D/Pause Menu/Continue" to="Node2D/Pause Menu" method="_on_start_button_button_down"]
 [connection signal="button_down" from="Node2D/Pause Menu/Quit Button" to="Node2D/Pause Menu" method="_on_quit_button_button_down"]

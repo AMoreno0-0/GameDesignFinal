@@ -26,6 +26,7 @@ TimerGlobal="*uid://d0mcflkr4j85d"
 Ui="*uid://c265nrqwmqhfp"
 Player="*uid://5qq3qopflae2"
 StorehouseInventory="*uid://dmxpvpobe5e"
+PlayerHunger="*uid://bw3p1d6w1aflx"
 
 [display]
 
