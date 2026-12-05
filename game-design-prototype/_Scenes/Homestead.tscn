@@ -1,95 +1,881 @@
-[gd_scene format=3 uid="uid://cmdx5mvhprmqa"]
+[gd_scene format=4 uid="uid://cmdx5mvhprmqa"]
 
 [ext_resource type="Script" uid="uid://n36dcgdwir7a" path="res://_Scripts/exterior_nav.gd" id="1_cu61t"]
 [ext_resource type="PackedScene" uid="uid://4hy5q5b2dyeo" path="res://_Scenes/SceneExit.tscn" id="2_cu61t"]
-[ext_resource type="PackedScene" uid="uid://dbrxeubjjps07" path="res://Assets/blendFiles/homestead.blend" id="3_ayqeu"]
+[ext_resource type="Script" uid="uid://d2m8wbnle80we" path="res://_Scripts/scene_exit.gd" id="7_41maa"]
+[ext_resource type="ArrayMesh" uid="uid://wlvxvu4r0g88" path="res://Assets/LowPolyRiversideTown_v1.0/LowPolyRiversideTown_v1.0/OBJ/boathouse.obj" id="8_rucak"]
+[ext_resource type="PackedScene" uid="uid://dhrvvavs1kjg8" path="res://Assets/GLB/Trees_Spruce_8.glb" id="9_88une"]
+[ext_resource type="PackedScene" uid="uid://bfmiuvsx0xm6k" path="res://Assets/GLB/Trees_Spruce_3.glb" id="10_5fhiu"]
+[ext_resource type="PackedScene" uid="uid://db2v2wqtyem4w" path="res://Assets/GLB/Trees_Oak_1.glb" id="10_8lmt3"]
+[ext_resource type="PackedScene" uid="uid://dbeangctudk5u" path="res://Assets/GLB/Trees_Spruce_10.glb" id="11_88une"]
+[ext_resource type="PackedScene" uid="uid://c8nbgp2b38xdt" path="res://Assets/GLB/Trees_Oak_2b.glb" id="11_pclns"]
+[ext_resource type="PackedScene" uid="uid://lyn3ni31ynyf" path="res://Assets/GLB/Trees_Oak_3.glb" id="12_618ic"]
+[ext_resource type="PackedScene" uid="uid://dowtb1vmg48i" path="res://Assets/GLB/Trees_Spruce_9.glb" id="12_xihq0"]
+[ext_resource type="PackedScene" uid="uid://ds7mmk47esd74" path="res://Assets/GLB/Trees_Birch_03_autumn.glb" id="13_jxu2k"]
+[ext_resource type="PackedScene" uid="uid://f7xumwo7m2cj" path="res://Assets/Free Forest Nature Pack/Grass/Flat_Grass_medium.glb" id="14_jxu2k"]
+[ext_resource type="PackedScene" uid="uid://d244jn4ra38tu" path="res://Assets/GLB/Trees_Birch_06_autumn.glb" id="14_wpnbt"]
+[ext_resource type="PackedScene" uid="uid://dsfdr3w2d3vjx" path="res://Assets/GLB/Trees_Birch_04_autumn.glb" id="15_7q2kf"]
+[ext_resource type="PackedScene" uid="uid://b73teiexlmwe" path="res://Assets/Free Forest Nature Pack/Grass/Flat_Grass_small.glb" id="15_wpnbt"]
+[ext_resource type="PackedScene" uid="uid://4587i04ir6fu" path="res://Assets/Free Forest Nature Pack/Grass/Flat_Grass_large.glb" id="16_7q2kf"]
 
-[node name="Homestead" type="Node2D" unique_id=1140904905]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7tfte"]
+resource_name = "plaster"
+cull_mode = 2
+albedo_color = Color(0.93210155, 0.86377543, 0.7256816, 1)
+roughness = 0.85
+metadata/extras = {
+"poliigon_props": {}
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uvbf4"]
+resource_name = "roof"
+cull_mode = 2
+albedo_color = Color(0.6658326, 0.23017587, 0.1528886, 1)
+roughness = 0.85
+metadata/extras = {
+"poliigon_props": {}
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r3s8x"]
+resource_name = "wood2"
+cull_mode = 2
+albedo_color = Color(0.5243249, 0.32684776, 0.16407135, 1)
+roughness = 0.85
+metadata/extras = {
+"poliigon_props": {}
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hinkx"]
+resource_name = "window"
+cull_mode = 2
+albedo_color = Color(0.9515433, 0.8048413, 0.40048507, 1)
+roughness = 0.85
+emission_enabled = true
+emission = Color(0.5544896, 0.46565753, 0.22080874, 1)
+metadata/extras = {
+"poliigon_props": {}
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gf4bk"]
+resource_name = "brick"
+cull_mode = 2
+albedo_color = Color(0.70577985, 0.34800908, 0.24104936, 1)
+roughness = 0.85
+metadata/extras = {
+"poliigon_props": {}
+}
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_d8h0w"]
+_surfaces = [{
+"aabb": AABB(-2, 0, -1.7, 4, 2.8, 3.4),
+"format": 34896613377,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYA"),
+"name": "plaster",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAD/////AAAAAP//AAD//wAA////////AAD//wAAAAAAAA==")
+}, {
+"aabb": AABB(-2.2, 2.78, -1.9, 4.4, 1.3799999, 3.8),
+"format": 34359742465,
+"index_count": 24,
+"index_data": PackedByteArray("AAABAAIAAQADAAIAAgAEAAAAAgADAAQAAAAFAAEAAQAFAAMAAAAEAAUABAADAAUA"),
+"name": "roof",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 6,
+"vertex_data": PackedByteArray("zcwMwIXrMUAzM/M/zcwMwIXrMUAzM/O/zcwMwLgehUAAAACAzcwMQLgehUAAAACAzcwMQIXrMUAzM/M/zcwMQIXrMUAzM/O/")
+}, {
+"aabb": AABB(-1.5500001, 0, 1.69, 3.1000001, 1.52, 0.089999914),
+"format": 34896613377,
+"index_count": 108,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYACAAJAAoACAALAAkADAAKAAkACwAMAAkADQAIAAoACwAIAA0ADAAOAAoADQAKAA4ACwAPAAwACwANAA8ADwAOAAwADwANAA4AEAARABIAEAATABEAFAASABEAEwAUABEAFQAQABIAEwAQABUAFAAWABIAFQASABYAEwAXABQAEwAVABcAFwAWABQAFwAVABYA"),
+"lods": [0.35454205, PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYA")],
+"name": "wood2",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("914AAKqqAAD3XqD8AAAAAPdeoPyqqgAA914AAAAAAAAHoaD8AAAAAAehAACqqgAAB6Gg/KqqAAAHoQAAAAAAAAAAhfL//wAAAAD//3EcAAAAAP////8AAAAAhfJxHAAAzjn//3EcAADOOYXy//8AAM45/////wAAzjmF8nEcAAAwxoXy//8AADDG//9xHAAAMMb/////AAAwxoXycRwAAP////9xHAAA//+F8v//AAD///////8AAP//hfJxHAAA")
+}, {
+"aabb": AABB(-1.5, 1.52, 1.69, 3, 0.60000014, 0.059999943),
+"format": 34896613377,
+"index_count": 72,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYACAAJAAoACAALAAkADAAKAAkACwAMAAkADQAIAAoACwAIAA0ADAAOAAoADQAKAA4ACwAPAAwACwANAA8ADwAOAAwADwANAA4A"),
+"name": "window",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 16,
+"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAAyM///AAAAADIzAAD//wAAMjP/////AAAyMwAAAAAAAMzMAAD//wAAzMz//wAAAADMzP////8AAMzMAAAAAAAA/////wAAAAD//wAA//8AAP///////wAA//8AAAAAAAA=")
+}, {
+"aabb": AABB(1, 3.37, -0.88, 0.4000001, 0.9000001, 0.39999998),
+"format": 34896613377,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYA"),
+"name": "brick",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAD/////AAAAAP//AAD//wAA////////AAD//wAAAAAAAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_56va1"]
+resource_name = "homestead_riverside_house"
+_surfaces = [{
+"aabb": AABB(-2, 0, -1.7, 4, 2.8, 3.4),
+"attribute_data": PackedByteArray("/1////+f/7//n////1//v/9f/7//n/9//5//v/9f/3//X/9//5//P/+f/3//X/8//1//P/+fAAD/n/8//18AAP8f/3//X/8//1//f/8f/z//n/9//9//P//f/3//n/8/"),
+"format": 34896613399,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"material": SubResource("StandardMaterial3D_7tfte"),
+"name": "plaster",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAAAAP//VNUAAP//AABU1QAA/////1TVAAAAAAAAVNUAAAAAAAD///////8AAP//AAD//wAA/////wAAAAD/////AAAAAFTV////////VNX/////AABU1f//AAD//1TV//8AAP///78AAP//////v/////////+/AAAAAP///78AAAAAAAD/v///AAD///+///8AAAAA/78AAAAA////v/////8AAP//AAD///////8AAP//AAD/////////////VNVU1VTVVNVU1VTVVNVU1f+//7//v/+//7//v/+//7+qKqoqqiqqKqoqqiqqKqoq/////////////////////wAA/38AAP9/AAD/fwAA/3//f/+//3//v/9//7//f/+/")
+}, {
+"aabb": AABB(-2.2, 2.78, -1.9, 4.4, 1.3799999, 3.8),
+"attribute_data": PackedByteArray("AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/"),
+"format": 34359742487,
+"index_count": 24,
+"index_data": PackedByteArray("AAABAAIAAwAEAAUABgAHAAgABgAJAAcACgALAAwACgANAAsADgAPABAADgARAA8A"),
+"material": SubResource("StandardMaterial3D_uvbf4"),
+"name": "roof",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 18,
+"vertex_data": PackedByteArray("zcwMwIXrMUAzM/M/zcwMwIXrMUAzM/O/zcwMwLgehUAAAACAzcwMQIXrMUAzM/M/zcwMQLgehUAAAACAzcwMQIXrMUAzM/O/zcwMwIXrMUAzM/M/zcwMQIXrMUAzM/O/zcwMwIXrMUAzM/O/zcwMQIXrMUAzM/M/zcwMwIXrMUAzM/O/zcwMQLgehUAAAACAzcwMwLgehUAAAACAzcwMQIXrMUAzM/O/zcwMwLgehUAAAACAzcwMQIXrMUAzM/M/zcwMwIXrMUAzM/M/zcwMQLgehUAAAACAAAD/f////78AAP9/////vwAA/3////+/////f////7////9/////v////3////+//38AAP///z//fwAA////P/9/AAD///8//38AAP///z/atf//////P9q1//////8/2rX//////z/atf//////P/9/JMr///8//38kyv///z//fyTK////P/9/JMr///8/")
+}, {
+"aabb": AABB(-1.5500001, 0, 1.69, 3.1000001, 1.52, 0.089999914),
+"attribute_data": PackedByteArray("/1////+f/7//n////1//v/9f/7//n/9//5//v/9f/3//X/9//5//P/+f/3//X/8//1//P/+fAAD/n/8//18AAP8f/3//X/8//1//f/8f/z//n/9//9//P//f/3//n/8//1////+f/7//n////1//v/9f/7//n/9//5//v/9f/3//X/9//5//P/+f/3//X/8//1//P/+fAAD/n/8//18AAP8f/3//X/8//1//f/8f/z//n/9//9//P//f/3//n/8//1////+f/7//n////1//v/9f/7//n/9//5//v/9f/3//X/9//5//P/+f/3//X/8//1//P/+fAAD/n/8//18AAP8f/3//X/8//1//f/8f/z//n/9//9//P//f/3//n/8/"),
+"format": 34896613399,
+"index_count": 108,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEAJAAlACYAJAAnACUAKAApACoAKAArACkALAAtAC4ALAAvAC0AMAAxADIAMAAzADEANAA1ADYANAA3ADUAOAA5ADoAOAA7ADkAPAA9AD4APAA/AD0AQABBAEIAQABDAEEARABFAEYARABHAEUA"),
+"lods": [0.35454205, PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA")],
+"material": SubResource("StandardMaterial3D_r3s8x"),
+"name": "wood2",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 72,
+"vertex_data": PackedByteArray("914AAKqqVNX3XqD8AABU1fdeoPyqqlTV914AAAAAVNX3XgAAAAD//wehoPwAAP//916g/AAA//8HoQAAAAD//wehAAAAAFTVB6Gg/KqqVNUHoaD8AABU1QehAACqqlTVB6EAAKqq/7/3XqD8qqr/vwehoPyqqv+/914AAKqq/7/3XgAAAAD/vwehAACqqv+/B6EAAAAA/7/3XgAAqqr/vwehoPwAAP//916g/Kqq///3XqD8AAD//wehoPyqqv//AACF8v//VNUAAP//cRxU1QAA/////1TVAACF8nEcVNUAAIXycRz//845//9xHP//AAD//3Ec///OOYXycRz//845hfJxHFTVzjn/////VNXOOf//cRxU1c45hfL//1TVzjmF8v///78AAP//////v845//////+/AACF8v///78AAIXycRz/v845hfL///+/zjmF8nEc/78AAIXy////v845//9xHP//AAD///////8AAP//cRz//845////////MMaF8v//VNUwxv//cRxU1TDG/////1TVMMaF8nEcVNUwxoXycRz///////9xHP//MMb//3Ec/////4XycRz/////hfJxHFTV////////VNX/////cRxU1f//hfL//1TV//+F8v///78wxv//////v/////////+/MMaF8v///78wxoXycRz/v///hfL///+///+F8nEc/78wxoXy////v/////9xHP//MMb///////8wxv//cRz/////////////VNVU1VTVVNVU1VTVVNVU1f+//7//v/+//7//v/+//7+qKqoqqiqqKqoqqiqqKqoq/////////////////////wAA/38AAP9/AAD/fwAA/3//f/+//3//v/9//7//f/+/VNVU1VTVVNVU1VTVVNVU1f+//7//v/+//7//v/+//7+qKqoqqiqqKqoqqiqqKqoq/////////////////////wAA/38AAP9/AAD/fwAA/3//f/+//3//v/9//7//f/+/VNVU1VTVVNVU1VTVVNVU1f+//7//v/+//7//v/+//7+qKqoqqiqqKqoqqiqqKqoq/////////////////////wAA/38AAP9/AAD/fwAA/3//f/+//3//v/9//7//f/+/")
+}, {
+"aabb": AABB(-1.5, 1.52, 1.69, 3, 0.60000014, 0.059999943),
+"attribute_data": PackedByteArray("/1////+f/7//n////1//v/9f/7//n/9//5//v/9f/3//X/9//5//P/+f/3//X/8//1//P/+fAAD/n/8//18AAP8f/3//X/8//1//f/8f/z//n/9//9//P//f/3//n/8//1////+f/7//n////1//v/9f/7//n/9//5//v/9f/3//X/9//5//P/+f/3//X/8//1//P/+fAAD/n/8//18AAP8f/3//X/8//1//f/8f/z//n/9//9//P//f/3//n/8/"),
+"format": 34896613399,
+"index_count": 72,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEAJAAlACYAJAAnACUAKAApACoAKAArACkALAAtAC4ALAAvAC0A"),
+"material": SubResource("StandardMaterial3D_hinkx"),
+"name": "window",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 48,
+"vertex_data": PackedByteArray("AAAAAP//VNUAAP//AABU1QAA/////1TVAAAAAAAAVNUAAAAAAAD//zIz//8AAP//AAD//wAA//8yMwAAAAD//zIzAAAAAFTVMjP/////VNUyM///AABU1TIzAAD//1TVMjMAAP///78AAP//////vzIz//////+/AAAAAP///78AAAAAAAD/vzIzAAD///+/MjMAAAAA/78AAAAA////vzIz//8AAP//AAD///////8AAP//AAD//zIz////////zMwAAP//VNXMzP//AABU1czM/////1TVzMwAAAAAVNXMzAAAAAD///////8AAP//zMz//wAA/////wAAAAD/////AAAAAFTV////////VNX/////AABU1f//AAD//1TV//8AAP///7/MzP//////v/////////+/zMwAAP///7/MzAAAAAD/v///AAD///+///8AAAAA/7/MzAAA////v/////8AAP//zMz////////MzP//AAD/////////////VNVU1VTVVNVU1VTVVNVU1f+//7//v/+//7//v/+//7+qKqoqqiqqKqoqqiqqKqoq/////////////////////wAA/38AAP9/AAD/fwAA/3//f/+//3//v/9//7//f/+/VNVU1VTVVNVU1VTVVNVU1f+//7//v/+//7//v/+//7+qKqoqqiqqKqoqqiqqKqoq/////////////////////wAA/38AAP9/AAD/fwAA/3//f/+//3//v/9//7//f/+/")
+}, {
+"aabb": AABB(1, 3.37, -0.88, 0.4000001, 0.9000001, 0.39999998),
+"attribute_data": PackedByteArray("/1////+f/7//n////1//v/9f/7//n/9//5//v/9f/3//X/9//5//P/+f/3//X/8//1//P/+fAAD/n/8//18AAP8f/3//X/8//1//f/8f/z//n/9//9//P//f/3//n/8/"),
+"format": 34896613399,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"material": SubResource("StandardMaterial3D_gf4bk"),
+"name": "brick",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAAAAP//VNUAAP//AABU1QAA/////1TVAAAAAAAAVNUAAAAAAAD///////8AAP//AAD//wAA/////wAAAAD/////AAAAAFTV////////VNX/////AABU1f//AAD//1TV//8AAP///78AAP//////v/////////+/AAAAAP///78AAAAAAAD/v///AAD///+///8AAAAA/78AAAAA////v/////8AAP//AAD///////8AAP//AAD/////////////VNVU1VTVVNVU1VTVVNVU1f+//7//v/+//7//v/+//7+qKqoqqiqqKqoqqiqqKqoq/////////////////////wAA/38AAP9/AAD/fwAA/3//f/+//3//v/9//7//f/+/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_d8h0w")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kpal6"]
+resource_name = "Material.001"
+cull_mode = 2
+albedo_color = Color(0.044082448, 0.14878032, 0, 1)
+roughness = 0.5
+metadata/extras = {
+"poliigon_props": {}
+}
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_84t1f"]
+_surfaces = [{
+"aabb": AABB(-1, 0, -1, 2, 1e-05, 2),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"name": "Material.001",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAP//AAD//wAAAAAAAP//AAD//wAAAAAAAAAAAAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_v3icm"]
+resource_name = "homestead_Plane"
+_surfaces = [{
+"aabb": AABB(-1, 0, -1, 2, 1e-05, 2),
+"attribute_data": PackedByteArray("AAD/////AAD/////AAAAAA=="),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"material": SubResource("StandardMaterial3D_kpal6"),
+"name": "Material.001",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAP///7///wAAAAD/v///AAD///+/AAAAAAAA/7////9/////f////3////9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_84t1f")
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_57qmd"]
+
+[sub_resource type="Sky" id="Sky_jxu2k"]
+sky_material = SubResource("ProceduralSkyMaterial_57qmd")
+
+[sub_resource type="Environment" id="Environment_g4v7s"]
+background_mode = 1
+background_color = Color(0.44876593, 0.67731017, 0.81637377, 1)
+sky = SubResource("Sky_jxu2k")
+ambient_light_source = 3
+ambient_light_color = Color(0.07247477, 0.4828515, 0.7697969, 1)
+reflected_light_source = 2
+tonemap_mode = 4
+ssao_enabled = true
+ssil_enabled = true
+fog_enabled = true
+fog_light_color = Color(0.72582346, 0.50215435, 0.22704107, 1)
+fog_sky_affect = 0.003
+volumetric_fog_density = 0.0351
+volumetric_fog_albedo = Color(0.5846034, 0.7660611, 0.760408, 1)
+
+[node name="Homestead" type="Node3D" unique_id=26062105]
+
+[node name="homestead" type="Node3D" parent="." unique_id=1240894968]
 script = ExtResource("1_cu61t")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=25976048]
-offset_left = 12.0
-offset_top = 299.0
-offset_right = 428.0
-offset_bottom = 514.0
-color = Color(0.62, 0.38357332, 0.0744, 1)
+[node name="Sun" type="DirectionalLight3D" parent="homestead" unique_id=833865200]
+transform = Transform3D(0.5, 2.9802322e-08, 0.86602545, -0.86602545, 1.1920929e-07, 0.5, -8.940697e-08, -1, 1.1920929e-07, 0, 6.941207, 4.218802)
+light_color = Color(1, 0.99607843, 0.71764714, 1)
+light_energy = 6.0
+metadata/extras = {
+"poliigon_props": {}
+}
 
-[node name="ColorRect" type="ColorRect" parent="ColorRect" unique_id=2103745798]
-layout_mode = 0
-offset_left = 297.0
-offset_top = 119.0
-offset_right = 350.0
-offset_bottom = 215.0
-color = Color(0.4695627, 0.22073445, 1.92523e-07, 1)
+[node name="house" type="MeshInstance3D" parent="homestead" unique_id=1934260365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.584824, -0.21580267, -0.10243225)
+mesh = SubResource("ArrayMesh_56va1")
+metadata/extras = {
+"poliigon_props": {}
+}
 
-[node name="SceneExit" parent="ColorRect/ColorRect" unique_id=36798204 instance=ExtResource("2_cu61t")]
-position = Vector2(-309, -418)
-destination_name = "house interior"
+[node name="SceneExit" parent="homestead/house" unique_id=663604600 instance=ExtResource("2_cu61t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.761, 3)
+destination_name = "home interior"
 destination_scene = "uid://hpb6o00a5wkq"
 
-[node name="CollisionShape2D" parent="ColorRect/ColorRect/SceneExit" index="0" unique_id=961688744]
-position = Vector2(335, 466.99997)
-scale = Vector2(2.585, 4.74)
-
-[node name="Enter" parent="ColorRect/ColorRect/SceneExit" index="1" unique_id=178338981]
-offset_left = 204.0
-offset_top = 369.0
-offset_right = 466.0
-offset_bottom = 414.0
-
-[node name="ColorRect2" type="ColorRect" parent="." unique_id=730430356]
-offset_left = 818.0
-offset_top = 395.0
-offset_right = 1131.0
-offset_bottom = 520.0
-
-[node name="SceneExit" parent="." unique_id=1515147856 instance=ExtResource("2_cu61t")]
+[node name="SceneExit" type="Area3D" parent="homestead" unique_id=82533882]
+transform = Transform3D(2.51, 0, 0, 0, 2.51, 0, 0, 0, 2.51, 15.024653, 1.4015789, 3.2319708)
+script = ExtResource("7_41maa")
 destination_name = "forest"
 destination_scene = "uid://mdcek8e3fvni"
 
-[node name="CollisionShape2D" parent="SceneExit" index="0" unique_id=961688744]
-position = Vector2(1463.9999, 317.99997)
-scale = Vector2(10, 20)
+[node name="CollisionShape2D" type="CollisionShape3D" parent="homestead/SceneExit" unique_id=1945269344]
+shape = SubResource("BoxShape3D_g4v7s")
 
-[node name="Enter" parent="SceneExit" index="1" unique_id=178338981]
-offset_left = 1282.0
-offset_top = 203.0
-offset_right = 1649.0
-offset_bottom = 248.0
-text = "Press [E] to Enter Forest"
+[node name="Enter" type="Label3D" parent="homestead/SceneExit" unique_id=392180680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66281843, 0)
+text = "Press [E] to Enter"
+metadata/_edit_use_anchors_ = true
 
-[node name="ColorRect3" type="ColorRect" parent="SceneExit" unique_id=316027573]
-offset_left = 1358.0
-offset_top = 235.0
-offset_right = 1410.0
-offset_bottom = 519.0
-color = Color(0.7703162, 0.45796525, 0.26358944, 1)
+[node name="Scenery" type="Node3D" parent="homestead" unique_id=1208515858]
 
-[node name="Polygon2D" type="Polygon2D" parent="SceneExit/ColorRect3" unique_id=1371041183]
-position = Vector2(-60, -51)
-color = Color(0, 0.5372549, 0.14117648, 1)
-polygon = PackedVector2Array(-24, -89, 36, -132, 148, -128, 217, -63, 240, 1, 204, 79, 148, 123, 40, 125, -56, 82, -73, 13)
+[node name="Trees_Spruce_8" parent="homestead/Scenery" unique_id=758385941 instance=ExtResource("9_88une")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5753937, 0, -6.663574)
 
-[node name="ColorRect4" type="ColorRect" parent="SceneExit" unique_id=254523010]
-offset_left = 1519.0
-offset_top = 309.0
-offset_right = 1564.0
-offset_bottom = 517.0
-color = Color(0.7703162, 0.45796525, 0.26358944, 1)
+[node name="Trees_Spruce_14" parent="homestead/Scenery" unique_id=691005374 instance=ExtResource("9_88une")]
+transform = Transform3D(1, 0, 0, 0, 0.7766142, 0, 0, 0, 1, 12.165268, 0, 9.152222)
 
-[node name="Polygon2D" type="Polygon2D" parent="SceneExit/ColorRect4" unique_id=1516413238]
-position = Vector2(-60, -51)
-color = Color(0, 0.5372549, 0.14117648, 1)
-polygon = PackedVector2Array(-24, -89, 36, -132, 148, -128, 217, -63, 240, 1, 204, 79, 148, 123, 40, 125, -56, 82, -73, 13)
+[node name="Trees_Oak_1" parent="homestead/Scenery" unique_id=28262243 instance=ExtResource("10_8lmt3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1122665, 0, 13.88562)
 
-[node name="homestead" parent="." unique_id=1240894968 instance=ExtResource("3_ayqeu")]
+[node name="Trees_Oak_8" parent="homestead/Scenery" unique_id=2095011830 instance=ExtResource("10_8lmt3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.072807, 0, 8.317871)
 
-[node name="Sun" parent="homestead" index="0" unique_id=144417511]
-light_energy = 6.0
+[node name="Trees_Oak_2" parent="homestead/Scenery" unique_id=1681360142 instance=ExtResource("10_8lmt3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.847229, 0, -1.7491455)
 
-[node name="Camera" parent="homestead" index="12" unique_id=1237784523]
-transform = Transform3D(1, 0, 0, 0, 0.99745345, -0.07132076, 0, 0.07132076, 0.99745345, 0.86127377, 1.0975726, 23.383003)
+[node name="Trees_Oak_2b" parent="homestead/Scenery" unique_id=660591783 instance=ExtResource("11_pclns")]
+transform = Transform3D(1.3675389, 0, 0, 0, 1.2172899, 0, 0, 0, 1.1447855, 14.382751, 0, 0.4954834)
 
-[editable path="ColorRect/ColorRect/SceneExit"]
-[editable path="SceneExit"]
-[editable path="homestead"]
+[node name="Trees_Oak_2b2" parent="homestead/Scenery" unique_id=160866392 instance=ExtResource("11_pclns")]
+transform = Transform3D(1.0191561, 0, 0, 0, 0.87396574, 0, 0, 0, 0.61305743, -11.728485, 0, -1.7148438)
+
+[node name="Trees_Spruce_9" parent="homestead/Scenery" unique_id=1914017453 instance=ExtResource("12_xihq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4654083, 0, -3.8846436)
+
+[node name="Trees_Spruce_3" parent="homestead/Scenery" unique_id=1748768868 instance=ExtResource("10_5fhiu")]
+transform = Transform3D(1.3065233, 0, 0, 0, 1.3594153, 0, 0, 0, 1.3910527, -5.0305176, 0, -2.2312012)
+
+[node name="Trees_Spruce_10" parent="homestead/Scenery" unique_id=641613746 instance=ExtResource("11_88une")]
+transform = Transform3D(1.8762908, 0, 0, 0, 1.7014129, 0, 0, 0, 1.7230984, 15.411858, 0, -7.816284)
+
+[node name="Trees_Oak_3" parent="homestead/Scenery" unique_id=946729879 instance=ExtResource("10_8lmt3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1043072, 0, -4.11499)
+
+[node name="Trees_Oak_4" parent="homestead/Scenery" unique_id=1803558264 instance=ExtResource("12_618ic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6547413, 0, -0.4921875)
+
+[node name="Trees_Birch_03_autumn" parent="homestead/Scenery" unique_id=1011421230 instance=ExtResource("13_jxu2k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.684411, 0, -3.4902344)
+
+[node name="Trees_Birch_06_autumn" parent="homestead/Scenery" unique_id=659564323 instance=ExtResource("14_wpnbt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.589983, 0, -0.2952881)
+
+[node name="Trees_Birch_04_autumn" parent="homestead/Scenery" unique_id=2130703616 instance=ExtResource("15_7q2kf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2068386, 0, -2.937622)
+
+[node name="Trees_Birch_04_autumn3" parent="homestead/Scenery" unique_id=1761375697 instance=ExtResource("15_7q2kf")]
+transform = Transform3D(0.864154, 0, 0, 0, 0.83227384, 0, 0, 0, 0.88879627, 14.630442, 0, 11.843262)
+
+[node name="Trees_Spruce_11" parent="homestead/Scenery" unique_id=1732883908 instance=ExtResource("9_88une")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.086816, 0, -5.464926)
+
+[node name="Trees_Oak_5" parent="homestead/Scenery" unique_id=1558959968 instance=ExtResource("10_8lmt3")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.358652, 0, -10.3793545)
+
+[node name="Trees_Oak_2b3" parent="homestead/Scenery" unique_id=39253677 instance=ExtResource("11_pclns")]
+transform = Transform3D(-1.3675389, 0, -1.0008033e-07, 0, 1.2172899, 0, 1.1955406e-07, 0, -1.1447856, -13.894175, 0, -12.623982)
+
+[node name="Trees_Oak_2b5" parent="homestead/Scenery" unique_id=432360556 instance=ExtResource("11_pclns")]
+transform = Transform3D(-1.3675389, 0, -1.0008033e-07, 0, 1.2172899, 0, 1.1955406e-07, 0, -1.1447856, 15.80007, 0, 9.747478)
+
+[node name="Trees_Oak_2b4" parent="homestead/Scenery" unique_id=945283704 instance=ExtResource("11_pclns")]
+transform = Transform3D(-1.019156, 0, -5.359518e-08, 0, 0.8739656, 0, 8.909745e-08, 0, -0.6130574, 12.217062, 0, -10.413657)
+
+[node name="Trees_Spruce_12" parent="homestead/Scenery" unique_id=1681993990 instance=ExtResource("12_xihq0")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.976831, 0, -8.243856)
+
+[node name="Trees_Spruce_4" parent="homestead/Scenery" unique_id=678373112 instance=ExtResource("10_5fhiu")]
+transform = Transform3D(-1.3065232, 0, -1.2160969e-07, 0, 1.3594152, 0, 1.14219894e-07, 0, -1.3910527, 5.5190945, 0, -9.8973)
+
+[node name="Trees_Spruce_13" parent="homestead/Scenery" unique_id=735361038 instance=ExtResource("11_88une")]
+transform = Transform3D(-1.8762908, 0, -1.5063804e-07, 0, 1.7014129, 0, 1.6403055e-07, 0, -1.7230984, -14.923281, 0, -4.312215)
+
+[node name="Trees_Oak_6" parent="homestead/Scenery" unique_id=314849395 instance=ExtResource("10_8lmt3")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.592884, 0, -8.01351)
+
+[node name="Trees_Oak_7" parent="homestead/Scenery" unique_id=1263570667 instance=ExtResource("12_618ic")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.143318, 0, -11.6363125)
+
+[node name="Trees_Birch_03_autumn2" parent="homestead/Scenery" unique_id=1126636238 instance=ExtResource("13_jxu2k")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11.195834, 0, -8.638265)
+
+[node name="Trees_Birch_06_autumn2" parent="homestead/Scenery" unique_id=1358026325 instance=ExtResource("14_wpnbt")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.101406, 0, -11.833212)
+
+[node name="Trees_Birch_04_autumn2" parent="homestead/Scenery" unique_id=739590891 instance=ExtResource("15_7q2kf")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7.6954155, 0, -9.190879)
+
+[node name="Plane" type="MeshInstance3D" parent="homestead/Scenery" unique_id=239985949]
+transform = Transform3D(16.853495, 0, 0, 0, 16.853495, 0, 0, 0, 16.853495, 0, 0, 0)
+mesh = SubResource("ArrayMesh_v3icm")
+metadata/extras = {
+"poliigon_props": {}
+}
+
+[node name="GrassPatch" type="Node3D" parent="homestead/Scenery" unique_id=8730333]
+transform = Transform3D(0.27352148, 0, -0.9618659, 0, 1, 0, 0.9618659, 0, 0.27352148, 0.7035419, -0.20584536, 1.8995028)
+
+[node name="Flat_Grass_medium" parent="homestead/Scenery/GrassPatch" unique_id=1221981702 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.8352237, 0, 4.996193)
+
+[node name="Flat_Grass_medium2" parent="homestead/Scenery/GrassPatch" unique_id=849171045 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.624065, 0, 5.9950943)
+
+[node name="Flat_Grass_medium3" parent="homestead/Scenery/GrassPatch" unique_id=1246296324 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.2126422, 0, 5.4377213)
+
+[node name="Flat_Grass_small" parent="homestead/Scenery/GrassPatch" unique_id=905466415 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.674419, 0, 4.8089676)
+
+[node name="Flat_Grass_small2" parent="homestead/Scenery/GrassPatch" unique_id=620840965 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -4.18732, 0, 4.762825)
+
+[node name="Flat_Grass_small3" parent="homestead/Scenery/GrassPatch" unique_id=1201510326 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.2952533, 0, 4.759163)
+
+[node name="Flat_Grass_large" parent="homestead/Scenery/GrassPatch" unique_id=1894730151 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.401719, 0, 5.463639)
+
+[node name="Flat_Grass_large2" parent="homestead/Scenery/GrassPatch" unique_id=819620708 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.3860483, 0, 6.481095)
+
+[node name="Flat_Grass_large3" parent="homestead/Scenery/GrassPatch" unique_id=1246738118 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -4.4608393, 0, 5.86525)
+
+[node name="GrassPatch2" type="Node3D" parent="homestead/Scenery" unique_id=245985587]
+transform = Transform3D(0.27352148, 0, -0.9618659, 0, 1, 0, 0.9618659, 0, 0.27352148, 2.9464054, -0.20584536, 1.7278495)
+
+[node name="Flat_Grass_medium" parent="homestead/Scenery/GrassPatch2" unique_id=1761954315 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.8352237, 0, 4.996193)
+
+[node name="Flat_Grass_medium2" parent="homestead/Scenery/GrassPatch2" unique_id=1055191790 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.624065, 0, 5.9950943)
+
+[node name="Flat_Grass_medium3" parent="homestead/Scenery/GrassPatch2" unique_id=871026916 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.2126422, 0, 5.4377213)
+
+[node name="Flat_Grass_small" parent="homestead/Scenery/GrassPatch2" unique_id=1790855034 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.674419, 0, 4.8089676)
+
+[node name="Flat_Grass_small2" parent="homestead/Scenery/GrassPatch2" unique_id=16037002 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -4.18732, 0, 4.762825)
+
+[node name="Flat_Grass_small3" parent="homestead/Scenery/GrassPatch2" unique_id=2067511322 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.2952533, 0, 4.759163)
+
+[node name="Flat_Grass_large" parent="homestead/Scenery/GrassPatch2" unique_id=2027813386 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.401719, 0, 5.463639)
+
+[node name="Flat_Grass_large2" parent="homestead/Scenery/GrassPatch2" unique_id=1871111966 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.3860483, 0, 6.481095)
+
+[node name="Flat_Grass_large3" parent="homestead/Scenery/GrassPatch2" unique_id=1440028926 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -4.4608393, 0, 5.86525)
+
+[node name="GrassPatch3" type="Node3D" parent="homestead/Scenery" unique_id=1486366964]
+transform = Transform3D(0.27352148, 0, -0.9618659, 0, 1, 0, 0.9618659, 0, 0.27352148, 1.5341622, -0.20584536, -0.34580803)
+
+[node name="Flat_Grass_medium" parent="homestead/Scenery/GrassPatch3" unique_id=1412424874 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.8352237, 0, 4.996193)
+
+[node name="Flat_Grass_medium2" parent="homestead/Scenery/GrassPatch3" unique_id=1676450714 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.624065, 0, 5.9950943)
+
+[node name="Flat_Grass_medium3" parent="homestead/Scenery/GrassPatch3" unique_id=1908114525 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.2126422, 0, 5.4377213)
+
+[node name="Flat_Grass_small" parent="homestead/Scenery/GrassPatch3" unique_id=1599575797 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.674419, 0, 4.8089676)
+
+[node name="Flat_Grass_small2" parent="homestead/Scenery/GrassPatch3" unique_id=1102961484 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -4.18732, 0, 4.762825)
+
+[node name="Flat_Grass_small3" parent="homestead/Scenery/GrassPatch3" unique_id=2038546960 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.2952533, 0, 4.759163)
+
+[node name="Flat_Grass_large" parent="homestead/Scenery/GrassPatch3" unique_id=60747880 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.401719, 0, 5.463639)
+
+[node name="Flat_Grass_large2" parent="homestead/Scenery/GrassPatch3" unique_id=915746882 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.3860483, 0, 6.481095)
+
+[node name="Flat_Grass_large3" parent="homestead/Scenery/GrassPatch3" unique_id=256868282 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -4.4608393, 0, 5.86525)
+
+[node name="GrassPatch4" type="Node3D" parent="homestead/Scenery" unique_id=529921750]
+transform = Transform3D(0.27352148, 0, -0.9618659, 0, 1, 0, 0.9618659, 0, 0.27352148, 2.3172333, -0.20584536, 3.8510244)
+
+[node name="Flat_Grass_medium" parent="homestead/Scenery/GrassPatch4" unique_id=1088704061 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.8352237, 0, 4.996193)
+
+[node name="Flat_Grass_medium2" parent="homestead/Scenery/GrassPatch4" unique_id=447186940 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.624065, 0, 5.9950943)
+
+[node name="Flat_Grass_medium3" parent="homestead/Scenery/GrassPatch4" unique_id=308390767 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.2126422, 0, 5.4377213)
+
+[node name="Flat_Grass_small" parent="homestead/Scenery/GrassPatch4" unique_id=479276787 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.674419, 0, 4.8089676)
+
+[node name="Flat_Grass_small2" parent="homestead/Scenery/GrassPatch4" unique_id=606999688 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -4.18732, 0, 4.762825)
+
+[node name="Flat_Grass_small3" parent="homestead/Scenery/GrassPatch4" unique_id=313567827 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.2952533, 0, 4.759163)
+
+[node name="Flat_Grass_large" parent="homestead/Scenery/GrassPatch4" unique_id=1367040478 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.401719, 0, 5.463639)
+
+[node name="Flat_Grass_large2" parent="homestead/Scenery/GrassPatch4" unique_id=1984880448 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.3860483, 0, 6.481095)
+
+[node name="Flat_Grass_large3" parent="homestead/Scenery/GrassPatch4" unique_id=1490857392 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -4.4608393, 0, 5.86525)
+
+[node name="GrassPatch5" type="Node3D" parent="homestead/Scenery" unique_id=1493620959]
+transform = Transform3D(0.9733906, 0, -0.22915237, 0, 1, 0, 0.22915237, 0, 0.9733906, 12.6598425, -0.20584536, -5.543785)
+
+[node name="Flat_Grass_medium" parent="homestead/Scenery/GrassPatch5" unique_id=1860667339 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.8352237, 0, 4.996193)
+
+[node name="Flat_Grass_medium2" parent="homestead/Scenery/GrassPatch5" unique_id=18650766 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.624065, 0, 5.9950943)
+
+[node name="Flat_Grass_medium3" parent="homestead/Scenery/GrassPatch5" unique_id=1664999217 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.2126422, 0, 5.4377213)
+
+[node name="Flat_Grass_small" parent="homestead/Scenery/GrassPatch5" unique_id=1582318262 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.674419, 0, 4.8089676)
+
+[node name="Flat_Grass_small2" parent="homestead/Scenery/GrassPatch5" unique_id=1717169302 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -4.18732, 0, 4.762825)
+
+[node name="Flat_Grass_small3" parent="homestead/Scenery/GrassPatch5" unique_id=1410059620 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.2952533, 0, 4.759163)
+
+[node name="Flat_Grass_large" parent="homestead/Scenery/GrassPatch5" unique_id=2000704065 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.401719, 0, 5.463639)
+
+[node name="Flat_Grass_large2" parent="homestead/Scenery/GrassPatch5" unique_id=1762125692 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.3860483, 0, 6.481095)
+
+[node name="Flat_Grass_large3" parent="homestead/Scenery/GrassPatch5" unique_id=91093494 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -4.4608393, 0, 5.86525)
+
+[node name="GrassPatch6" type="Node3D" parent="homestead/Scenery" unique_id=1656344554]
+transform = Transform3D(0.9733906, 0, -0.22915237, 0, 1, 0, 0.22915237, 0, 0.9733906, 13.601393, -0.20584536, -7.5866714)
+
+[node name="Flat_Grass_medium" parent="homestead/Scenery/GrassPatch6" unique_id=1541782244 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.8352237, 0, 4.996193)
+
+[node name="Flat_Grass_medium2" parent="homestead/Scenery/GrassPatch6" unique_id=1391224381 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.624065, 0, 5.9950943)
+
+[node name="Flat_Grass_medium3" parent="homestead/Scenery/GrassPatch6" unique_id=1042992690 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.2126422, 0, 5.4377213)
+
+[node name="Flat_Grass_small" parent="homestead/Scenery/GrassPatch6" unique_id=1843520415 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.674419, 0, 4.8089676)
+
+[node name="Flat_Grass_small2" parent="homestead/Scenery/GrassPatch6" unique_id=1152786168 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -4.18732, 0, 4.762825)
+
+[node name="Flat_Grass_small3" parent="homestead/Scenery/GrassPatch6" unique_id=1399869767 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.2952533, 0, 4.759163)
+
+[node name="Flat_Grass_large" parent="homestead/Scenery/GrassPatch6" unique_id=204778524 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.401719, 0, 5.463639)
+
+[node name="Flat_Grass_large2" parent="homestead/Scenery/GrassPatch6" unique_id=850893802 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.3860483, 0, 6.481095)
+
+[node name="Flat_Grass_large3" parent="homestead/Scenery/GrassPatch6" unique_id=1877291362 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -4.4608393, 0, 5.86525)
+
+[node name="GrassPatch7" type="Node3D" parent="homestead/Scenery" unique_id=1598443463]
+transform = Transform3D(0.9733906, 0, -0.22915237, 0, 1, 0, 0.22915237, 0, 0.9733906, 11.102583, -0.20584536, -7.362106)
+
+[node name="Flat_Grass_medium" parent="homestead/Scenery/GrassPatch7" unique_id=1483062128 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.8352237, 0, 4.996193)
+
+[node name="Flat_Grass_medium2" parent="homestead/Scenery/GrassPatch7" unique_id=1090766107 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.624065, 0, 5.9950943)
+
+[node name="Flat_Grass_medium3" parent="homestead/Scenery/GrassPatch7" unique_id=836717235 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.2126422, 0, 5.4377213)
+
+[node name="Flat_Grass_small" parent="homestead/Scenery/GrassPatch7" unique_id=638942401 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.674419, 0, 4.8089676)
+
+[node name="Flat_Grass_small2" parent="homestead/Scenery/GrassPatch7" unique_id=158065229 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -4.18732, 0, 4.762825)
+
+[node name="Flat_Grass_small3" parent="homestead/Scenery/GrassPatch7" unique_id=946998149 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.2952533, 0, 4.759163)
+
+[node name="Flat_Grass_large" parent="homestead/Scenery/GrassPatch7" unique_id=1898273210 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.401719, 0, 5.463639)
+
+[node name="Flat_Grass_large2" parent="homestead/Scenery/GrassPatch7" unique_id=167256510 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.3860483, 0, 6.481095)
+
+[node name="Flat_Grass_large3" parent="homestead/Scenery/GrassPatch7" unique_id=1845574066 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -4.4608393, 0, 5.86525)
+
+[node name="GrassPatch8" type="Node3D" parent="homestead/Scenery" unique_id=503142974]
+transform = Transform3D(0.9733906, 0, -0.22915237, 0, 1, 0, 0.22915237, 0, 0.9733906, 15.149993, -0.20584536, -6.0037727)
+
+[node name="Flat_Grass_medium" parent="homestead/Scenery/GrassPatch8" unique_id=1065300520 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.8352237, 0, 4.996193)
+
+[node name="Flat_Grass_medium2" parent="homestead/Scenery/GrassPatch8" unique_id=597282788 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.624065, 0, 5.9950943)
+
+[node name="Flat_Grass_medium3" parent="homestead/Scenery/GrassPatch8" unique_id=1665867919 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.2126422, 0, 5.4377213)
+
+[node name="Flat_Grass_small" parent="homestead/Scenery/GrassPatch8" unique_id=477004785 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.674419, 0, 4.8089676)
+
+[node name="Flat_Grass_small2" parent="homestead/Scenery/GrassPatch8" unique_id=1493200523 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -4.18732, 0, 4.762825)
+
+[node name="Flat_Grass_small3" parent="homestead/Scenery/GrassPatch8" unique_id=1448164460 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.2952533, 0, 4.759163)
+
+[node name="Flat_Grass_large" parent="homestead/Scenery/GrassPatch8" unique_id=1898144917 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.401719, 0, 5.463639)
+
+[node name="Flat_Grass_large2" parent="homestead/Scenery/GrassPatch8" unique_id=40950279 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.3860483, 0, 6.481095)
+
+[node name="Flat_Grass_large3" parent="homestead/Scenery/GrassPatch8" unique_id=1448674446 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -4.4608393, 0, 5.86525)
+
+[node name="GrassPatch9" type="Node3D" parent="homestead/Scenery" unique_id=1162873420]
+transform = Transform3D(0.9733906, 0, -0.22915237, 0, 1, 0, 0.22915237, 0, 0.9733906, 10.020537, -0.20584536, -4.0667343)
+
+[node name="Flat_Grass_medium" parent="homestead/Scenery/GrassPatch9" unique_id=1825949704 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.8352237, 0, 4.996193)
+
+[node name="Flat_Grass_medium2" parent="homestead/Scenery/GrassPatch9" unique_id=555258829 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.624065, 0, 5.9950943)
+
+[node name="Flat_Grass_medium3" parent="homestead/Scenery/GrassPatch9" unique_id=244559287 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.2126422, 0, 5.4377213)
+
+[node name="Flat_Grass_small" parent="homestead/Scenery/GrassPatch9" unique_id=1737790265 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.674419, 0, 4.8089676)
+
+[node name="Flat_Grass_small2" parent="homestead/Scenery/GrassPatch9" unique_id=1682897480 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -4.18732, 0, 4.762825)
+
+[node name="Flat_Grass_small3" parent="homestead/Scenery/GrassPatch9" unique_id=1038614888 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.2952533, 0, 4.759163)
+
+[node name="Flat_Grass_large" parent="homestead/Scenery/GrassPatch9" unique_id=904521736 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.401719, 0, 5.463639)
+
+[node name="Flat_Grass_large2" parent="homestead/Scenery/GrassPatch9" unique_id=820181167 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.3860483, 0, 6.481095)
+
+[node name="Flat_Grass_large3" parent="homestead/Scenery/GrassPatch9" unique_id=136611221 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -4.4608393, 0, 5.86525)
+
+[node name="GrassPatch10" type="Node3D" parent="homestead/Scenery" unique_id=1732826742]
+transform = Transform3D(0.9733906, 0, -0.22915237, 0, 1, 0, 0.22915237, 0, 0.9733906, 10.962088, -0.20584536, -6.1096206)
+
+[node name="Flat_Grass_medium" parent="homestead/Scenery/GrassPatch10" unique_id=1471335399 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.8352237, 0, 4.996193)
+
+[node name="Flat_Grass_medium2" parent="homestead/Scenery/GrassPatch10" unique_id=857455978 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.624065, 0, 5.9950943)
+
+[node name="Flat_Grass_medium3" parent="homestead/Scenery/GrassPatch10" unique_id=283257833 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.2126422, 0, 5.4377213)
+
+[node name="Flat_Grass_small" parent="homestead/Scenery/GrassPatch10" unique_id=1405761879 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.674419, 0, 4.8089676)
+
+[node name="Flat_Grass_small2" parent="homestead/Scenery/GrassPatch10" unique_id=1062509213 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -4.18732, 0, 4.762825)
+
+[node name="Flat_Grass_small3" parent="homestead/Scenery/GrassPatch10" unique_id=296343022 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.2952533, 0, 4.759163)
+
+[node name="Flat_Grass_large" parent="homestead/Scenery/GrassPatch10" unique_id=1410341078 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.401719, 0, 5.463639)
+
+[node name="Flat_Grass_large2" parent="homestead/Scenery/GrassPatch10" unique_id=1577184551 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.3860483, 0, 6.481095)
+
+[node name="Flat_Grass_large3" parent="homestead/Scenery/GrassPatch10" unique_id=1800204126 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -4.4608393, 0, 5.86525)
+
+[node name="GrassPatch11" type="Node3D" parent="homestead/Scenery" unique_id=107635451]
+transform = Transform3D(0.9733906, 0, -0.22915237, 0, 1, 0, 0.22915237, 0, 0.9733906, 8.463278, -0.20584536, -5.885055)
+
+[node name="Flat_Grass_medium" parent="homestead/Scenery/GrassPatch11" unique_id=1872292516 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.8352237, 0, 4.996193)
+
+[node name="Flat_Grass_medium2" parent="homestead/Scenery/GrassPatch11" unique_id=2146709077 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.624065, 0, 5.9950943)
+
+[node name="Flat_Grass_medium3" parent="homestead/Scenery/GrassPatch11" unique_id=1047445391 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.2126422, 0, 5.4377213)
+
+[node name="Flat_Grass_small" parent="homestead/Scenery/GrassPatch11" unique_id=242899893 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.674419, 0, 4.8089676)
+
+[node name="Flat_Grass_small2" parent="homestead/Scenery/GrassPatch11" unique_id=216296522 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -4.18732, 0, 4.762825)
+
+[node name="Flat_Grass_small3" parent="homestead/Scenery/GrassPatch11" unique_id=1331286560 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.2952533, 0, 4.759163)
+
+[node name="Flat_Grass_large" parent="homestead/Scenery/GrassPatch11" unique_id=523688515 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.401719, 0, 5.463639)
+
+[node name="Flat_Grass_large2" parent="homestead/Scenery/GrassPatch11" unique_id=118677790 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.3860483, 0, 6.481095)
+
+[node name="Flat_Grass_large3" parent="homestead/Scenery/GrassPatch11" unique_id=2137948129 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -4.4608393, 0, 5.86525)
+
+[node name="GrassPatch12" type="Node3D" parent="homestead/Scenery" unique_id=2002635089]
+transform = Transform3D(0.9733906, 0, -0.22915237, 0, 1, 0, 0.22915237, 0, 0.9733906, 12.510688, -0.20584536, -4.526722)
+
+[node name="Flat_Grass_medium" parent="homestead/Scenery/GrassPatch12" unique_id=808462688 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.8352237, 0, 4.996193)
+
+[node name="Flat_Grass_medium2" parent="homestead/Scenery/GrassPatch12" unique_id=443938081 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.624065, 0, 5.9950943)
+
+[node name="Flat_Grass_medium3" parent="homestead/Scenery/GrassPatch12" unique_id=1842039563 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.2126422, 0, 5.4377213)
+
+[node name="Flat_Grass_small" parent="homestead/Scenery/GrassPatch12" unique_id=1746219950 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.674419, 0, 4.8089676)
+
+[node name="Flat_Grass_small2" parent="homestead/Scenery/GrassPatch12" unique_id=806512232 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -4.18732, 0, 4.762825)
+
+[node name="Flat_Grass_small3" parent="homestead/Scenery/GrassPatch12" unique_id=487609181 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.2952533, 0, 4.759163)
+
+[node name="Flat_Grass_large" parent="homestead/Scenery/GrassPatch12" unique_id=1548778959 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.401719, 0, 5.463639)
+
+[node name="Flat_Grass_large2" parent="homestead/Scenery/GrassPatch12" unique_id=1835803720 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.3860483, 0, 6.481095)
+
+[node name="Flat_Grass_large3" parent="homestead/Scenery/GrassPatch12" unique_id=121132042 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -4.4608393, 0, 5.86525)
+
+[node name="GrassPatch13" type="Node3D" parent="homestead/Scenery" unique_id=724839566]
+transform = Transform3D(0.7993517, 0, -0.6008635, 0, 1, 0, 0.6008635, 0, 0.7993517, -9.1479645, -0.20584536, -3.2510042)
+
+[node name="Flat_Grass_medium" parent="homestead/Scenery/GrassPatch13" unique_id=2108666377 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.8352237, 0, 4.996193)
+
+[node name="Flat_Grass_medium2" parent="homestead/Scenery/GrassPatch13" unique_id=1809006165 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.624065, 0, 5.9950943)
+
+[node name="Flat_Grass_medium3" parent="homestead/Scenery/GrassPatch13" unique_id=1089358997 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.2126422, 0, 5.4377213)
+
+[node name="Flat_Grass_small" parent="homestead/Scenery/GrassPatch13" unique_id=1852227616 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.674419, 0, 4.8089676)
+
+[node name="Flat_Grass_small2" parent="homestead/Scenery/GrassPatch13" unique_id=1642709483 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -4.18732, 0, 4.762825)
+
+[node name="Flat_Grass_small3" parent="homestead/Scenery/GrassPatch13" unique_id=163330199 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.2952533, 0, 4.759163)
+
+[node name="Flat_Grass_large" parent="homestead/Scenery/GrassPatch13" unique_id=712466307 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.401719, 0, 5.463639)
+
+[node name="Flat_Grass_large2" parent="homestead/Scenery/GrassPatch13" unique_id=788335536 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.3860483, 0, 6.481095)
+
+[node name="Flat_Grass_large3" parent="homestead/Scenery/GrassPatch13" unique_id=95998718 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -4.4608393, 0, 5.86525)
+
+[node name="GrassPatch15" type="Node3D" parent="homestead/Scenery" unique_id=1006930299]
+transform = Transform3D(0.7993517, 0, -0.6008635, 0, 1, 0, 0.6008635, 0, 0.7993517, -6.763397, -0.20584536, -2.6397982)
+
+[node name="Flat_Grass_medium" parent="homestead/Scenery/GrassPatch15" unique_id=438215155 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.8352237, 0, 4.996193)
+
+[node name="Flat_Grass_medium2" parent="homestead/Scenery/GrassPatch15" unique_id=525048647 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.624065, 0, 5.9950943)
+
+[node name="Flat_Grass_medium3" parent="homestead/Scenery/GrassPatch15" unique_id=1264753619 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.2126422, 0, 5.4377213)
+
+[node name="Flat_Grass_small" parent="homestead/Scenery/GrassPatch15" unique_id=271791467 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.674419, 0, 4.8089676)
+
+[node name="Flat_Grass_small2" parent="homestead/Scenery/GrassPatch15" unique_id=135231062 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -4.18732, 0, 4.762825)
+
+[node name="Flat_Grass_small3" parent="homestead/Scenery/GrassPatch15" unique_id=651396892 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.2952533, 0, 4.759163)
+
+[node name="Flat_Grass_large" parent="homestead/Scenery/GrassPatch15" unique_id=1118433333 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.401719, 0, 5.463639)
+
+[node name="Flat_Grass_large2" parent="homestead/Scenery/GrassPatch15" unique_id=855330430 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.3860483, 0, 6.481095)
+
+[node name="Flat_Grass_large3" parent="homestead/Scenery/GrassPatch15" unique_id=809040412 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -4.4608393, 0, 5.86525)
+
+[node name="GrassPatch16" type="Node3D" parent="homestead/Scenery" unique_id=107456759]
+transform = Transform3D(0.7993517, 0, -0.6008635, 0, 1, 0, 0.6008635, 0, 0.7993517, -8.578369, -0.20584536, -1.1438265)
+
+[node name="Flat_Grass_medium" parent="homestead/Scenery/GrassPatch16" unique_id=2005790238 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.8352237, 0, 4.996193)
+
+[node name="Flat_Grass_medium2" parent="homestead/Scenery/GrassPatch16" unique_id=156758832 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.624065, 0, 5.9950943)
+
+[node name="Flat_Grass_medium3" parent="homestead/Scenery/GrassPatch16" unique_id=1580496391 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.2126422, 0, 5.4377213)
+
+[node name="Flat_Grass_small" parent="homestead/Scenery/GrassPatch16" unique_id=2116793944 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.674419, 0, 4.8089676)
+
+[node name="Flat_Grass_small2" parent="homestead/Scenery/GrassPatch16" unique_id=658315685 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -4.18732, 0, 4.762825)
+
+[node name="Flat_Grass_small3" parent="homestead/Scenery/GrassPatch16" unique_id=1395158629 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.2952533, 0, 4.759163)
+
+[node name="Flat_Grass_large" parent="homestead/Scenery/GrassPatch16" unique_id=1677631657 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.401719, 0, 5.463639)
+
+[node name="Flat_Grass_large2" parent="homestead/Scenery/GrassPatch16" unique_id=567539455 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.3860483, 0, 6.481095)
+
+[node name="Flat_Grass_large3" parent="homestead/Scenery/GrassPatch16" unique_id=288668253 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -4.4608393, 0, 5.86525)
+
+[node name="GrassPatch14" type="Node3D" parent="homestead/Scenery" unique_id=2020514158]
+transform = Transform3D(0.7993517, 0, -0.6008635, 0, 1, 0, 0.6008635, 0, 0.7993517, -5.9871097, -0.20584536, -0.38123155)
+
+[node name="Flat_Grass_medium" parent="homestead/Scenery/GrassPatch14" unique_id=952864930 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.8352237, 0, 4.996193)
+
+[node name="Flat_Grass_medium2" parent="homestead/Scenery/GrassPatch14" unique_id=835508830 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.624065, 0, 5.9950943)
+
+[node name="Flat_Grass_medium3" parent="homestead/Scenery/GrassPatch14" unique_id=694494188 instance=ExtResource("14_jxu2k")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.2126422, 0, 5.4377213)
+
+[node name="Flat_Grass_small" parent="homestead/Scenery/GrassPatch14" unique_id=1386933199 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.674419, 0, 4.8089676)
+
+[node name="Flat_Grass_small2" parent="homestead/Scenery/GrassPatch14" unique_id=453277488 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -4.18732, 0, 4.762825)
+
+[node name="Flat_Grass_small3" parent="homestead/Scenery/GrassPatch14" unique_id=16346027 instance=ExtResource("15_wpnbt")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -2.2952533, 0, 4.759163)
+
+[node name="Flat_Grass_large" parent="homestead/Scenery/GrassPatch14" unique_id=1386317307 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.401719, 0, 5.463639)
+
+[node name="Flat_Grass_large2" parent="homestead/Scenery/GrassPatch14" unique_id=1909177263 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -3.3860483, 0, 6.481095)
+
+[node name="Flat_Grass_large3" parent="homestead/Scenery/GrassPatch14" unique_id=85616033 instance=ExtResource("16_7q2kf")]
+transform = Transform3D(0.781309, 0, 0, 0, 0.51835275, 0, 0, 0, 0.8427195, -4.4608393, 0, 5.86525)
+
+[node name="storehouse" type="MeshInstance3D" parent="homestead" unique_id=79346662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.3292005)
+mesh = ExtResource("8_rucak")
+
+[node name="SceneExit" parent="homestead/storehouse" unique_id=950821619 instance=ExtResource("2_cu61t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5366516, 4.1940928)
+destination_name = "storehouse interior"
+destination_scene = "uid://bbqf40osw4bxy"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1792488969]
+environment = SubResource("Environment_g4v7s")
+
+[editable path="homestead/house/SceneExit"]

@@ -1,3 +1,3 @@
 extends Node
 
-var player: CharacterBody2D = null
+var player: CharacterBody3D = null
