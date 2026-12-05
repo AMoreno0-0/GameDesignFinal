@@ -17,7 +17,7 @@ func _ready() -> void:
 				child.pressed.connect(_on_button_pressed.bind(child.name))
 		else:
 			rand_item = randi_range(0, 3)
-			child.text = curr_shop.possible_inventory[rand_item]
+			child.text = curr_shop.possible_inventory[rand_item].name
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

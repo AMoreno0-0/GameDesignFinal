@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://dw3qgksunl558"]
+
+[ext_resource type="Script" uid="uid://b8f8u5xu2pwcj" path="res://_Scripts/tree_target.gd" id="1_ab8dt"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+
+[node name="TreeTarget" type="Node3D" unique_id=1471549918]
+script = ExtResource("1_ab8dt")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1411333195]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=541220248]
+transform = Transform3D(2.24, 0, 0, 0, 2.24, 0, 0, 0, 2.24, 0, 0, 0)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="Hang" type="Label3D" parent="Area3D" unique_id=483554709]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.0341797)
+text = "Press [E] to Leave Meat"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1303528821]
+
+[node name="Raw" type="Button" parent="CanvasLayer" unique_id=1561824849]
+offset_left = 684.0
+offset_top = 336.0
+offset_right = 794.0
+offset_bottom = 403.0
+theme_override_font_sizes/font_size = 43
+text = "Raw"
+
+[node name="Smoked" type="Button" parent="CanvasLayer" unique_id=1172951279]
+offset_left = 684.0
+offset_top = 410.2
+offset_right = 859.0
+offset_bottom = 477.2
+theme_override_font_sizes/font_size = 43
+text = "Smoked"
+
+[node name="Brined" type="Button" parent="CanvasLayer" unique_id=1182060505]
+offset_left = 684.0
+offset_top = 485.0
+offset_right = 830.0
+offset_bottom = 552.0
+theme_override_font_sizes/font_size = 43
+text = "Brined"
+
+[node name="Salted" type="Button" parent="CanvasLayer" unique_id=1933829945]
+offset_left = 684.0
+offset_top = 561.0
+offset_right = 821.0
+offset_bottom = 628.0
+theme_override_font_sizes/font_size = 43
+text = "Salted"
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_body_exited"]

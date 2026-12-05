@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://1wcoglp4b4oj"]
+
+[ext_resource type="Script" uid="uid://7xp1dexs17am" path="res://_Scripts/werewolf_meat.gd" id="1_44jpy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(1, 0.47912598, 8.066132)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yf5fn"]
+albedo_color = Color(0.36687952, 0, 0.015324951, 1)
+
+[node name="WerewolfMeat" type="Area3D" unique_id=795604762]
+script = ExtResource("1_44jpy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1840480097]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.83828735, 2.837204)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=828285822]
+transform = Transform3D(0.7489505, 0, 0, 0, 0.38022473, 0, 0, 0, 0.742802, 0, -0.8385925, 0)
+mesh = SubResource("BoxMesh_g4v7s")
+surface_material_override/0 = SubResource("StandardMaterial3D_yf5fn")
+

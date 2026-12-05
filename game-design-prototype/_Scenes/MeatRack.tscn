@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://djo8cqxqq66bi"]
+
+[ext_resource type="ArrayMesh" uid="uid://cqu83fno5xuav" path="res://Assets/LowPolyRiversideTown_v1.0/LowPolyRiversideTown_v1.0/OBJ/fishing_net_rack.obj" id="1_3os7b"]
+[ext_resource type="Script" uid="uid://cie2xck5x5342" path="res://_Scripts/store_meat.gd" id="1_jtdb8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3os7b"]
+size = Vector3(2.360733, 1.7487793, 1)
+
+[node name="MeatRack" type="Node3D" unique_id=1343926093]
+script = ExtResource("1_jtdb8")
+meat_type = "smoked"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1545993779]
+mesh = ExtResource("1_3os7b")
+
+[node name="OpenButton" type="CanvasLayer" parent="." unique_id=11237371]
+
+[node name="Open" type="Button" parent="OpenButton" unique_id=1727827265]
+offset_left = 382.0
+offset_top = 208.0
+offset_right = 429.0
+offset_bottom = 239.0
+text = "Open"
+metadata/_edit_use_anchors_ = true
+
+[node name="rack" type="Area3D" parent="." unique_id=147092615]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="rack" unique_id=152845733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.016944885, 0.8253398, 0)
+shape = SubResource("BoxShape3D_3os7b")
+
+[node name="AddMeat" type="CanvasLayer" parent="." unique_id=180790638]
+
+[node name="MeatCount" type="Label3D" parent="AddMeat" unique_id=581597452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5466785, 1.7686304, 0)
+text = "Smoked Meat:"
+
+[node name="Add" type="Button" parent="AddMeat" unique_id=1163227402]
+offset_left = 350.0
+offset_top = 210.0
+offset_right = 433.0
+offset_bottom = 241.0
+text = "Add Meat"
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="OpenButton/Open" to="." method="_on_open_pressed"]
+[connection signal="mouse_entered" from="rack" to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="rack" to="." method="_on_mouse_exited"]
+[connection signal="pressed" from="AddMeat/Add" to="." method="_on_add_pressed"]

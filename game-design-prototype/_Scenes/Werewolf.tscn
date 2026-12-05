@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cbbo3m4apc483"]
+
+[ext_resource type="Texture2D" uid="uid://2c0xfxkxexj0" path="res://icon.svg" id="1_k18q3"]
+[ext_resource type="Script" uid="uid://bppchghc5gibt" path="res://_Scripts/werewolf_controller.gd" id="1_xy3sh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xy3sh"]
+
+[node name="Werewolf" type="CharacterBody3D" unique_id=466347252 groups=["werewolf"]]
+script = ExtResource("1_xy3sh")
+
+[node name="CollisionShape2D" type="CollisionShape3D" parent="." unique_id=1990945345]
+transform = Transform3D(0.34, 0, 0, 0, 0.34, 0, 0, 0, 0.34, 0, -0.15890309, 0)
+shape = SubResource("BoxShape3D_xy3sh")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1493901345]
+transform = Transform3D(0.35, 0, 0, 0, 0.35, 0, 0, 0, 0.35, 0, -0.178529, 0)
+modulate = Color(0.9005667, 0.00034163208, 0.0001882875, 1)
+texture = ExtResource("1_k18q3")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1674157946]
+transform = Transform3D(1, 0, 0, 0, 0.97329915, 0.2295405, 0, -0.2295405, 0.97329915, 0, 0.35932574, 0.96224093)

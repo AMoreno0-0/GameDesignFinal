@@ -1,6 +1,6 @@
 extends Node
 
-@export var location:String = "mapoverview"
+@export var location:String
 @export var start:String
 
 func change_location(destination: String, scene_path: String) -> void:

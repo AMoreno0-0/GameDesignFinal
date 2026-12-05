@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://craijbyetnk5y" path="res://_Scripts/shop.gd" id="1_ll8dd"]
 
-[node name="ButcherInterior" type="Node2D" unique_id=2143274760]
+[node name="ButcherInterior" type="Node3D" unique_id=1786356211]
 
 [node name="BuySell" type="CanvasLayer" parent="." unique_id=2068720508]
 script = ExtResource("1_ll8dd")
