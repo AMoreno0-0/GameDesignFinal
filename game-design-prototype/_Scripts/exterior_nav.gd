@@ -32,6 +32,8 @@ func _ready() -> void:
 		
 	if is_instance_valid(Player.player):
 		Player.player.global_position = pos
+	elif is_instance_valid(Werewolf.werewolf):
+		Werewolf.werewolf.global_position = Vector3(pos.x, pos.y + 1, pos.z)
 
 func _werewolf_transform(phase:int) -> void:
 	if MoonPhaseHandler.phase[phase] == "full":
