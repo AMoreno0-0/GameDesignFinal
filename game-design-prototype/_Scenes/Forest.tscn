@@ -6920,12 +6920,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.960083, 1.1600342, 3.951416
 [node name="TreeTarget3" parent="Hunting" unique_id=1533332038 instance=ExtResource("11_0dgot")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.131561, 1.2762451, 4.1523438)
 
-[node name="SceneExit3" parent="." unique_id=2063009956 instance=ExtResource("2_xboel")]
+[node name="HomesteadEntrance" parent="." unique_id=2063009956 instance=ExtResource("2_xboel")]
 transform = Transform3D(1.745, 0, 0, 0, 1.745, 0, 0, 0, 1.745, -18.2809, 0.866063, 3.5767374)
 destination_name = "homestead"
 destination_scene = "uid://cmdx5mvhprmqa"
 
-[node name="SceneExit2" parent="." unique_id=166290659 instance=ExtResource("2_xboel")]
+[node name="TownEntrance" parent="." unique_id=166290659 instance=ExtResource("2_xboel")]
 transform = Transform3D(1.83, 0, 0, 0, 1.83, 0, 0, 0, 1.83, 15.999237, 0.9467151, -24.59068)
 destination_name = "town"
 destination_scene = "uid://bxmpp042hw6c8"

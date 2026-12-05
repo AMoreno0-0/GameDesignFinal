@@ -19,7 +19,7 @@ func _physics_process(delta:float) -> void:
 func _on_body_entered(body: Node3D) -> void:
 	if not can_trigger:
 		return
-	if body.is_in_group("player"):
+	if body.is_in_group("player") or (body.is_in_group("werewolf") and is_in_group("werewolf_food")):
 		if LocationHandler.location == "forest" or destination_name == "forest":
 			LocationHandler.change_location(destination_name, destination_scene)
 		else:
