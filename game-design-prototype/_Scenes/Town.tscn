@@ -3437,7 +3437,7 @@ metadata/extras = {
 }
 
 [node name="Plane" type="MeshInstance3D" parent="Scenery" unique_id=1388887016]
-transform = Transform3D(16.853495, 0, 0, 0, 16.853495, 0, 0, 0, 22.332045, 0, 0, 0)
+transform = Transform3D(16.853495, 0, 0, 0, 16.853495, 0, 0, 0, 22.332045, 0.029445648, 0.00655365, -0.029223919)
 mesh = SubResource("ArrayMesh_87b6f")
 metadata/extras = {
 "poliigon_props": {}
@@ -3841,12 +3841,14 @@ metadata/extras = {
 }
 
 [node name="SceneExit" type="Area3D" parent="." unique_id=1627903858]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.186073, 0, 4.059737)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.186073, 0, 2.6766977)
 script = ExtResource("2_ss28o")
+destination_name = "forest"
+destination_scene = "uid://mdcek8e3fvni"
 
 [node name="CollisionShape2D" type="CollisionShape3D" parent="SceneExit" unique_id=1945269344]
 shape = SubResource("BoxShape3D_g4v7s")
 
 [node name="Enter" type="Label3D" parent="SceneExit" unique_id=392180680]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66281843, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66281843, -0.434453)
 text = "Press [E] to Enter"

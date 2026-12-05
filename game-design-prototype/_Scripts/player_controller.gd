@@ -3,7 +3,7 @@ extends CharacterBody3D
 @export var speed = 300.0
 @export var acceleration = 100
 @export var deceleration = 450
-@export var player:CharacterBody2D = null
+@export var player:CharacterBody3D = null
 
 func _ready() -> void:
 	pass

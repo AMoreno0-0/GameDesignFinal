@@ -2549,7 +2549,7 @@ script = ExtResource("4_kut5r")
 transform = Transform3D(0.135, 0, 0, 0, 0.135, 0, 0, 0, 0.135, -3.125457, 0, 3.939342)
 
 [node name="Enter" type="Label3D" parent="Hunting/Layers/Layer1/ForestLayer" unique_id=619282291]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.78527, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.78527, -8.228895)
 text = "Press [E] to Enter"
 font_size = 426
 
@@ -2623,385 +2623,385 @@ metadata/extras = {
 }
 
 [node name="Tree_Medium_A_Leaves_01_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=503907355]
-transform = Transform3D(0.18827054, 0, -0.22095552, 0, 0.29021838, 0, 0.22095552, 0, 0.18827054, -10.187657, 3.3566124, -1.1583632)
+transform = Transform3D(0.18827054, 0, -0.22095552, 0, 0.29021838, 0, 0.22095552, 0, 0.18827054, -10.187657, 3.3566124, 1.1938096)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_02_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=1545317935]
-transform = Transform3D(-0.27974528, 0, 0.20046759, 0, 0.34417272, 0, -0.20046759, 0, -0.27974528, -9.277241, 3.8670335, -1.5898695)
+transform = Transform3D(-0.27974528, 0, 0.20046759, 0, 0.34417272, 0, -0.20046759, 0, -0.27974528, -9.277241, 3.8670335, 0.76230335)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_03_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=1819008745]
-transform = Transform3D(-0.21457417, 0, 0.23281856, 0, 0.31658116, 0, -0.23281856, 0, -0.21457417, -10.069691, 3.746327, -0.9140301)
+transform = Transform3D(-0.21457417, 0, 0.23281856, 0, 0.31658116, 0, -0.23281856, 0, -0.21457417, -10.069691, 3.746327, 1.4381428)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_04_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=902723230]
-transform = Transform3D(0.046361774, -0.040804654, 0.44880712, -0.0016976544, 0.4512373, 0.04118598, -0.45078307, -0.0058960104, 0.046003446, -9.20329, 3.3568845, -1.8472168)
+transform = Transform3D(0.046361774, -0.040804654, 0.44880712, -0.0016976544, 0.4512373, 0.04118598, -0.45078307, -0.0058960104, 0.046003446, -9.20329, 3.3568845, 0.504956)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_05_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=464950666]
-transform = Transform3D(0.053754248, 0, 0.11576857, 0, 0.12763326, 0, -0.11576857, 0, 0.053754248, -9.152975, 5.5126143, -1.893357)
+transform = Transform3D(0.053754248, 0, 0.11576857, 0, 0.12763326, 0, -0.11576857, 0, 0.053754248, -9.152975, 5.5126143, 0.4588158)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_06_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=1023602063]
-transform = Transform3D(0.15380758, 0.007121019, -0.09757069, -0.010246092, 0.18192323, -0.0028665718, 0.09729525, 0.007901063, 0.15394115, -9.101583, 5.3306026, -2.4982715)
+transform = Transform3D(0.15380758, 0.007121019, -0.09757069, -0.010246092, 0.18192323, -0.0028665718, 0.09729525, 0.007901063, 0.15394115, -9.101583, 5.3306026, -0.14609861)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_07_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=317431842]
-transform = Transform3D(0.11688728, 0, 0.046063922, 0, 0.12560633, 0, -0.046063922, 0, 0.11688728, -9.041908, 5.312116, -2.9106333)
+transform = Transform3D(0.11688728, 0, 0.046063922, 0, 0.12560633, 0, -0.046063922, 0, 0.11688728, -9.041908, 5.312116, -0.5584605)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_08_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=888170297]
-transform = Transform3D(0.13435312, 0, -0.021840602, 0, 0.13607036, 0, 0.021840602, 0, 0.13435312, -9.164388, 5.4473667, -2.9209971)
+transform = Transform3D(0.13435312, 0, -0.021840602, 0, 0.13607036, 0, 0.021840602, 0, 0.13435312, -9.164388, 5.4473667, -0.5688243)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_09_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=755283123]
-transform = Transform3D(0.052555338, 0, 0.09364509, 0, 0.10738929, 0, -0.09364509, 0, 0.052555338, -8.699692, 4.2292895, -2.464398)
+transform = Transform3D(0.052555338, 0, 0.09364509, 0, 0.10738929, 0, -0.09364509, 0, 0.052555338, -8.699692, 4.2292895, -0.112225056)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_10_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=897288219]
-transform = Transform3D(-0.036742248, 0, -0.15467143, 0, 0.15889864, 0, 0.15467143, 0, -0.036742248, -9.591285, 4.0822124, -2.5112271)
+transform = Transform3D(-0.036742248, 0, -0.15467143, 0, 0.15889864, 0, 0.15467143, 0, -0.036742248, -9.591285, 4.0822124, -0.15905428)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_11_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=1598464125]
-transform = Transform3D(-0.016259527, 0, 0.16120762, 0, 0.16202773, 0, -0.16120762, 0, -0.016259527, -9.253968, 3.7478218, -1.996226)
+transform = Transform3D(-0.016259527, 0, 0.16120762, 0, 0.16202773, 0, -0.16120762, 0, -0.016259527, -9.253968, 3.7478218, 0.3559469)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_12_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=1507779994]
-transform = Transform3D(0.13186689, 0, -0.14541405, 0, 0.19628285, 0, 0.14541405, 0, 0.13186689, -9.859492, 4.8049574, -2.5382035)
+transform = Transform3D(0.13186689, 0, -0.14541405, 0, 0.19628285, 0, 0.14541405, 0, 0.13186689, -9.859492, 4.8049574, -0.18603063)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_13_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=1263410853]
-transform = Transform3D(0.11433714, 0, -0.0017459746, 0, 0.114318855, 0, 0.0017459746, 0, 0.11433714, -9.003253, 3.7595122, -2.5883691)
+transform = Transform3D(0.11433714, 0, -0.0017459746, 0, 0.114318855, 0, 0.0017459746, 0, 0.11433714, -9.003253, 3.7595122, -0.23619628)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_14_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=131576048]
-transform = Transform3D(0.014279616, 0, -0.120826684, 0, 0.1216538, 0, 0.120826684, 0, 0.014279616, -9.292358, 3.7396662, -1.9709797)
+transform = Transform3D(0.014279616, 0, -0.120826684, 0, 0.1216538, 0, 0.120826684, 0, 0.014279616, -9.292358, 3.7396662, 0.38119316)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_15_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=257126572]
-transform = Transform3D(-0.07992497, 0, -0.20638192, 0, 0.2212901, 0, 0.20638192, 0, -0.07992497, -9.311668, 4.616829, -2.1680427)
+transform = Transform3D(-0.07992497, 0, -0.20638192, 0, 0.2212901, 0, 0.20638192, 0, -0.07992497, -9.311668, 4.616829, 0.18413019)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_16_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=1904217624]
-transform = Transform3D(-0.07037239, 0, 0.08258945, 0, 0.10847877, 0, -0.08258945, 0, -0.07037239, -8.797758, 3.8429737, -1.8201408)
+transform = Transform3D(-0.07037239, 0, 0.08258945, 0, 0.10847877, 0, -0.08258945, 0, -0.07037239, -8.797758, 3.8429737, 0.532032)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_17_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=1935662500]
-transform = Transform3D(-0.02289047, 0.005666379, 0.28160954, -0.041840084, 0.27933654, -0.009016558, -0.27875572, -0.04239257, -0.021771468, -9.165245, 4.842882, -2.8302937)
+transform = Transform3D(-0.02289047, 0.005666379, 0.28160954, -0.041840084, 0.27933654, -0.009016558, -0.27875572, -0.04239257, -0.021771468, -9.165245, 4.842882, -0.4781208)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_18_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=1713347988]
-transform = Transform3D(-0.0929494, 0, -0.09804494, 0, 0.13512023, 0, 0.09804494, 0, -0.0929494, -9.451119, 5.0606437, -1.8614571)
+transform = Transform3D(-0.0929494, 0, -0.09804494, 0, 0.13512023, 0, 0.09804494, 0, -0.0929494, -9.451119, 5.0606437, 0.49071574)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_19_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=1461970275]
-transform = Transform3D(-0.26724315, 0.0015961087, -0.08738581, 0.002863433, 0.28123754, -0.0036241808, 0.087350465, -0.0043360493, -0.26723248, -10.0670185, 3.1377635, -2.596635)
+transform = Transform3D(-0.26724315, 0.0015961087, -0.08738581, 0.002863433, 0.28123754, -0.0036241808, 0.087350465, -0.0043360493, -0.26723248, -10.0670185, 3.1377635, -0.24446225)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_20_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=403271193]
-transform = Transform3D(0.13549048, 0, -0.1466079, 0, 0.19967796, 0, 0.1466079, 0, 0.13549048, -10.024568, 5.0376706, -2.5691733)
+transform = Transform3D(0.13549048, 0, -0.1466079, 0, 0.19967796, 0, 0.1466079, 0, 0.13549048, -10.024568, 5.0376706, -0.21700048)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_21_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=983007275]
-transform = Transform3D(0.198957, 0, 0.009535845, 0, 0.19927256, 0, -0.009535845, 0, 0.198957, -9.572558, 4.849407, -2.7288628)
+transform = Transform3D(0.198957, 0, 0.009535845, 0, 0.19927256, 0, -0.009535845, 0, 0.198957, -9.572558, 4.849407, -0.3766899)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_22_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=658817562]
-transform = Transform3D(-0.019000612, 0.013749718, -0.1676157, -0.004908172, 0.16855907, 0.014384907, 0.16805097, 0.0064776186, -0.01853127, -9.471332, 3.3403008, -2.3011732)
+transform = Transform3D(-0.019000612, 0.013749718, -0.1676157, -0.004908172, 0.16855907, 0.014384907, 0.16805097, 0.0064776186, -0.01853127, -9.471332, 3.3403008, 0.05099964)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_23_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=1760879792]
-transform = Transform3D(0.1221265, 0.047255952, 0.17736849, -0.05209483, 0.21320541, -0.020928595, -0.17598677, -0.030318752, 0.12928052, -9.511973, 3.2079043, -2.7050147)
+transform = Transform3D(0.1221265, 0.047255952, 0.17736849, -0.05209483, 0.21320541, -0.020928595, -0.17598677, -0.030318752, 0.12928052, -9.511973, 3.2079043, -0.35284185)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_24_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=2092063071]
-transform = Transform3D(0.1337375, 0, 0.10429115, 0, 0.16964139, 0, -0.10429115, 0, 0.1337375, -9.100929, 3.5118454, -3.3795965)
+transform = Transform3D(0.1337375, 0, 0.10429115, 0, 0.16964139, 0, -0.10429115, 0, 0.1337375, -9.100929, 3.5118454, -1.0274236)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_25_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=480538819]
-transform = Transform3D(0.09550761, 0, 0.04081285, 0, 0.103854835, 0, -0.040812854, 0, 0.0955076, -9.862623, 3.5652668, -2.5810926)
+transform = Transform3D(0.09550761, 0, 0.04081285, 0, 0.103854835, 0, -0.040812854, 0, 0.0955076, -9.862623, 3.5652668, -0.22891974)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_26_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=516871459]
-transform = Transform3D(-0.09897564, 0, 0.1290465, 0, 0.16257246, 0, -0.1290465, 0, -0.09897564, -9.749008, 3.2446053, -2.2423537)
+transform = Transform3D(-0.09897564, 0, 0.1290465, 0, 0.16257246, 0, -0.1290465, 0, -0.09897564, -9.749008, 3.2446053, 0.109819174)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_27_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=1228863333]
-transform = Transform3D(0.014783613, 0, -0.15943874, 0, 0.16012748, 0, 0.15943874, 0, 0.014783613, -9.7764, 3.0296984, -2.9066167)
+transform = Transform3D(0.014783613, 0, -0.15943874, 0, 0.16012748, 0, 0.15943874, 0, 0.014783613, -9.7764, 3.0296984, -0.55444384)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_28_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=2059348109]
-transform = Transform3D(0.15359934, 0, 0.042477585, 0, 0.1593167, 0, -0.042477585, 0, 0.15359934, -9.041955, 3.9534855, -2.2401304)
+transform = Transform3D(0.15359934, 0, 0.042477585, 0, 0.1593167, 0, -0.042477585, 0, 0.15359934, -9.041955, 3.9534855, 0.11204243)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_29_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=990888449]
-transform = Transform3D(0.022992175, 0, 0.16585709, 0, 0.16746244, 0, -0.16585709, 0, 0.022992175, -9.05825, 3.467396, -2.1556022)
+transform = Transform3D(0.022992175, 0, 0.16585709, 0, 0.16746244, 0, -0.16585709, 0, 0.022992175, -9.05825, 3.467396, 0.19657063)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_30_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=1190143684]
-transform = Transform3D(-0.12283597, 0, 0.004409209, 0, 0.12288263, 0, -0.004409209, 0, -0.12283597, -9.704716, 3.1557064, -2.117686)
+transform = Transform3D(-0.12283597, 0, 0.004409209, 0, 0.12288263, 0, -0.004409209, 0, -0.12283597, -9.704716, 3.1557064, 0.23448682)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_31_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=225025207]
-transform = Transform3D(-0.08135174, 0, 0.07113492, 0, 0.1080607, 0, -0.07113492, 0, -0.08135174, -8.992803, 3.081352, -2.2770994)
+transform = Transform3D(-0.08135174, 0, 0.07113492, 0, 0.1080607, 0, -0.07113492, 0, -0.08135174, -8.992803, 3.081352, 0.07507348)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_32_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=1858380551]
-transform = Transform3D(-0.15270221, -0.011929375, 0.07208939, -0.010791371, 0.16872974, 0.005107032, -0.07231577, 1.1288328e-05, -0.15298629, -8.942223, 3.9833903, -2.3145258)
+transform = Transform3D(-0.15270221, -0.011929375, 0.07208939, -0.010791371, 0.16872974, 0.005107032, -0.07231577, 1.1288328e-05, -0.15298629, -8.942223, 3.9833903, 0.03764701)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_33_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=153579551]
-transform = Transform3D(0.23503608, -0.029811265, 0.012599636, 0.029903896, 0.23543867, -0.0011595786, -0.012352169, 0.0027375184, 0.23693751, -8.806848, 3.7547545, -2.6782722)
+transform = Transform3D(0.23503608, -0.029811265, 0.012599636, 0.029903896, 0.23543867, -0.0011595786, -0.012352169, 0.0027375184, 0.23693751, -8.806848, 3.7547545, -0.3260994)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_34_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=1522483006]
-transform = Transform3D(0.020553136, 0, 0.1046993, 0, 0.10670519, 0, -0.1046993, 0, 0.020553136, -8.828419, 3.060011, -1.8809991)
+transform = Transform3D(0.020553136, 0, 0.1046993, 0, 0.10670519, 0, -0.1046993, 0, 0.020553136, -8.828419, 3.060011, 0.47117376)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_35_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=511680250]
-transform = Transform3D(0.07609699, 0, 0.16176514, 0, 0.1787499, 0, -0.16176514, 0, 0.07609699, -10.317291, 2.7102606, -3.481068)
+transform = Transform3D(0.07609699, 0, 0.16176514, 0, 0.1787499, 0, -0.16176514, 0, 0.07609699, -10.317291, 2.7102606, -1.128895)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_36_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=1013041342]
-transform = Transform3D(0.19682308, 0, -0.021972347, 0, 0.1980564, 0, 0.021972347, 0, 0.19682308, -10.780326, 2.9234004, -2.1547902)
+transform = Transform3D(0.19682308, 0, -0.021972347, 0, 0.1980564, 0, 0.021972347, 0, 0.19682308, -10.780326, 2.9234004, 0.19738269)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_37_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=1838864150]
-transform = Transform3D(0.14417852, -0.0023069754, -0.08860046, 0.0021679236, 0.16923624, -0.0008782277, 0.08861035, -0.0003868053, 0.14418393, -9.451936, 3.060011, -2.2534058)
+transform = Transform3D(0.14417852, -0.0023069754, -0.08860046, 0.0021679236, 0.16923624, -0.0008782277, 0.08861035, -0.0003868053, 0.14418393, -9.451936, 3.060011, 0.09876704)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_38_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=1540300979]
-transform = Transform3D(0.08870528, 0, 0.04997185, 0, 0.10181523, 0, -0.04997185, 0, 0.08870528, -9.080989, 3.2318277, -2.0693626)
+transform = Transform3D(0.08870528, 0, 0.04997185, 0, 0.10181523, 0, -0.04997185, 0, 0.08870528, -9.080989, 3.2318277, 0.2828102)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_39_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=1380508514]
-transform = Transform3D(0.07195127, 0, -0.29815263, 0, 0.30666184, 0, 0.29815263, 0, 0.07195127, -9.711523, 2.6607816, -2.4157014)
+transform = Transform3D(0.07195127, 0, -0.29815263, 0, 0.30666184, 0, 0.29815263, 0, 0.07195127, -9.711523, 2.6607816, -0.06352854)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_40_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=1169149035]
-transform = Transform3D(0.29980183, 0, -0.018273108, 0, 0.3004037, 0, 0.018273108, 0, 0.29980183, -8.6148615, 2.7702062, -3.5226295)
+transform = Transform3D(0.29980183, 0, -0.018273108, 0, 0.3004037, 0, 0.018273108, 0, 0.29980183, -8.6148615, 2.7702062, -1.1704566)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_41_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=20671376]
-transform = Transform3D(0.036493123, 0, 0.2010814, 0, 0.20430186, 0, -0.2010814, 0, 0.036493123, -10.659604, 2.7757795, -3.1881382)
+transform = Transform3D(0.036493123, 0, 0.2010814, 0, 0.20430186, 0, -0.2010814, 0, 0.036493123, -10.659604, 2.7757795, -0.8359654)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_42_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=1929769049]
-transform = Transform3D(-0.10206976, 0, -0.00531294, 0, 0.10222061, 0, 0.005312942, 0, -0.10206976, -9.789173, 3.080129, -2.2689316)
+transform = Transform3D(-0.10206976, 0, -0.00531294, 0, 0.10222061, 0, 0.005312942, 0, -0.10206976, -9.789173, 3.080129, 0.083241224)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_43_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=845997363]
-transform = Transform3D(0.012707047, 0, 0.12453076, 0, 0.12518826, 0, -0.12453076, 0, 0.012707047, -9.592475, 3.3053665, -2.708838)
+transform = Transform3D(0.012707047, 0, 0.12453076, 0, 0.12518826, 0, -0.12453076, 0, 0.012707047, -9.592475, 3.3053665, -0.35666513)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_44_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=2070143774]
-transform = Transform3D(0.16048309, 0, -0.050097436, 0, 0.1681465, 0, 0.050097436, 0, 0.16048309, -10.139372, 3.3273876, -3.2063403)
+transform = Transform3D(0.16048309, 0, -0.050097436, 0, 0.1681465, 0, 0.050097436, 0, 0.16048309, -10.139372, 3.3273876, -0.85416746)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_45_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=1726761898]
-transform = Transform3D(0.13899195, 0, 0.10493307, 0, 0.17412595, 0, -0.10493307, 0, 0.13899195, -9.925288, 3.2088559, -3.3012888)
+transform = Transform3D(0.13899195, 0, 0.10493307, 0, 0.17412595, 0, -0.10493307, 0, 0.13899195, -9.925288, 3.2088559, -0.949116)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_46_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=1296443032]
-transform = Transform3D(0.14342341, 0, -0.1270388, 0, 0.19153222, 0, 0.1270388, 0, 0.14342341, -9.657878, 2.8332782, -2.815722)
+transform = Transform3D(0.14342341, 0, -0.1270388, 0, 0.19153222, 0, 0.1270388, 0, 0.14342341, -9.657878, 2.8332782, -0.46354914)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_47_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=699977724]
-transform = Transform3D(-0.07178523, 0, 0.07973417, 0, 0.10724994, 0, -0.07973417, 0, -0.07178523, -9.625565, 3.284161, -2.630323)
+transform = Transform3D(-0.07178523, 0, 0.07973417, 0, 0.10724994, 0, -0.07973417, 0, -0.07178523, -9.625565, 3.284161, -0.27815008)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_48_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=2118876377]
-transform = Transform3D(0.15459362, -0.034204535, -0.20404303, 0.026860321, 0.25595167, -0.02252727, 0.2050719, -0.007739449, 0.15676863, -9.309695, 4.0778623, -3.5531924)
+transform = Transform3D(0.15459362, -0.034204535, -0.20404303, 0.026860321, 0.25595167, -0.02252727, 0.2050719, -0.007739449, 0.15676863, -9.309695, 4.0778623, -1.2010195)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_49_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=1338157559]
-transform = Transform3D(0.18315274, -1.0042452e-08, -0.14086074, -2.4823981e-08, -0.23108271, -1.5806313e-08, -0.14086074, 2.7666275e-08, -0.18315274, -9.765259, 3.6972558, -3.4101186)
+transform = Transform3D(0.18315274, -1.0042452e-08, -0.14086074, -2.4823981e-08, -0.23108271, -1.5806313e-08, -0.14086074, 2.7666275e-08, -0.18315274, -9.765259, 3.6972558, -1.0579457)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_50_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=772611419]
-transform = Transform3D(-0.1253703, 0.00049495464, 0.1607132, 0.028173171, 0.20084201, 0.021352587, -0.15825164, 0.035363328, -0.123519026, -9.011843, 4.662366, -3.3409204)
+transform = Transform3D(-0.1253703, 0.00049495464, 0.1607132, 0.028173171, 0.20084201, 0.021352587, -0.15825164, 0.035363328, -0.123519026, -9.011843, 4.662366, -0.9887476)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_51_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=1383722876]
-transform = Transform3D(-0.1516998, 0.005055693, -0.11483014, 0.02628277, 0.1866902, -0.026471924, 0.11196621, -0.036973562, -0.14936608, -9.73727, 3.2622766, -3.5973682)
+transform = Transform3D(-0.1516998, 0.005055693, -0.11483014, 0.02628277, 0.1866902, -0.026471924, 0.11196621, -0.036973562, -0.14936608, -9.73727, 3.2622766, -1.2451954)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_52_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=646681788]
-transform = Transform3D(0.02081351, -0.032016974, 0.17248829, 0.012158227, 0.17352976, 0.030750008, -0.17514996, 0.008241104, 0.02263176, -8.643276, 4.118642, -3.5621247)
+transform = Transform3D(0.02081351, -0.032016974, 0.17248829, 0.012158227, 0.17352976, 0.030750008, -0.17514996, 0.008241104, 0.02263176, -8.643276, 4.118642, -1.2099519)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_53_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=1238132661]
-transform = Transform3D(-0.17448151, 0.016257493, 0.02266423, 0.012185968, 0.1735272, -0.030721644, -0.025096439, -0.028770387, -0.1724891, -10.480303, 4.145828, -3.1814976)
+transform = Transform3D(-0.17448151, 0.016257493, 0.02266423, 0.012185968, 0.1735272, -0.030721644, -0.025096439, -0.028770387, -0.1724891, -10.480303, 4.145828, -0.8293247)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Leaves_54_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=987512799]
-transform = Transform3D(-0.022247575, -0.008990342, -0.16127376, 0.016993254, 0.16181402, -0.011357259, 0.1606844, -0.018357484, -0.02112808, -10.203088, 4.866262, -2.9367864)
+transform = Transform3D(-0.022247575, -0.008990342, -0.16127376, 0.016993254, 0.16181402, -0.011357259, 0.1606844, -0.018357484, -0.02112808, -10.203088, 4.866262, -0.58461356)
 mesh = SubResource("ArrayMesh_ls7l8")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Tree_Medium_A_Trunk_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=888812769]
-transform = Transform3D(0.029504705, 0, -0.13269027, 0, 0.13593097, 0, 0.13269027, 0, 0.029504705, -9.1532545, 0, -2.2233548)
+transform = Transform3D(0.029504705, 0, -0.13269027, 0, 0.13593097, 0, 0.13269027, 0, 0.029504705, -9.1532545, 0, 0.12881804)
 mesh = SubResource("ArrayMesh_7836v")
 metadata/extras = {
 "poliigon_props": {}
@@ -3953,14 +3953,42 @@ metadata/extras = {
 }
 
 [node name="Sapling_A_Trunk_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=2134184289]
-transform = Transform3D(0.8556484, 0, 0.19823332, 0, 0.87831116, 0, -0.19823332, 0, 0.8556484, 5.704274, 0, -4.043822)
+transform = Transform3D(0.8556484, 0, 0.19823332, 0, 0.87831116, 0, -0.19823332, 0, 0.8556484, 5.704274, 0, 0.12500143)
 mesh = SubResource("ArrayMesh_j4371")
 metadata/extras = {
 "poliigon_props": {}
 }
 
 [node name="Sapling_A_Leaves_001" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=1813263113]
-transform = Transform3D(0.8556484, 0, 0.19823332, 0, 0.87831116, 0, -0.19823332, 0, 0.8556484, 5.704274, 0, -4.043822)
+transform = Transform3D(0.8556484, 0, 0.19823332, 0, 0.87831116, 0, -0.19823332, 0, 0.8556484, 5.704274, 0, 0.12500143)
+mesh = SubResource("ArrayMesh_tp6iw")
+metadata/extras = {
+"poliigon_props": {}
+}
+
+[node name="Sapling_A_Trunk_002" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=711733854]
+transform = Transform3D(0.8556484, 0, 0.19823332, 0, 0.87831116, 0, -0.19823332, 0, 0.8556484, 2.7750406, 0, -4.656615)
+mesh = SubResource("ArrayMesh_j4371")
+metadata/extras = {
+"poliigon_props": {}
+}
+
+[node name="Sapling_A_Leaves_002" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=1514160530]
+transform = Transform3D(0.8556484, 0, 0.19823332, 0, 0.87831116, 0, -0.19823332, 0, 0.8556484, 2.7750406, 0, -4.656615)
+mesh = SubResource("ArrayMesh_tp6iw")
+metadata/extras = {
+"poliigon_props": {}
+}
+
+[node name="Sapling_A_Trunk_003" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=1830957066]
+transform = Transform3D(0.79998547, 0, -0.36256576, 0, 0.87831116, 0, 0.36256576, 0, 0.79998547, -5.4764585, 0, -2.9493394)
+mesh = SubResource("ArrayMesh_j4371")
+metadata/extras = {
+"poliigon_props": {}
+}
+
+[node name="Sapling_A_Leaves_003" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=1175014090]
+transform = Transform3D(0.79998547, 0, -0.36256576, 0, 0.87831116, 0, 0.36256576, 0, 0.79998547, -5.4764585, 0, -2.9493394)
 mesh = SubResource("ArrayMesh_tp6iw")
 metadata/extras = {
 "poliigon_props": {}
@@ -6898,7 +6926,7 @@ destination_name = "homestead"
 destination_scene = "uid://cmdx5mvhprmqa"
 
 [node name="SceneExit2" parent="." unique_id=166290659 instance=ExtResource("2_xboel")]
-transform = Transform3D(1.83, 0, 0, 0, 1.83, 0, 0, 0, 1.83, 15.999237, 0.9467151, 3.881672)
+transform = Transform3D(1.83, 0, 0, 0, 1.83, 0, 0, 0, 1.83, 15.999237, 0.9467151, -24.59068)
 destination_name = "town"
 destination_scene = "uid://bxmpp042hw6c8"
 

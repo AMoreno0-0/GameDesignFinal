@@ -1,13 +1,11 @@
 [gd_scene format=3 uid="uid://c265nrqwmqhfp"]
 
-[ext_resource type="Script" uid="uid://bviavj82kyyjc" path="res://_Scripts/GameManagers/tick_manager.gd" id="1_apbyn"]
 [ext_resource type="Script" uid="uid://dw7ep1jtbqxve" path="res://_Scripts/pause_menu.gd" id="1_ildp1"]
 [ext_resource type="Script" uid="uid://c7q14ierd80y" path="res://_Scripts/inventory.gd" id="4_ildp1"]
 [ext_resource type="Script" uid="uid://b2bb80qdu1fgi" path="res://_Scripts/moonUI.gd" id="4_wuvig"]
 [ext_resource type="Script" uid="uid://2g4vd0c00lom" path="res://_Scripts/hunger.gd" id="5_apbyn"]
 
 [node name="Ui" type="Node2D" unique_id=558917484]
-script = ExtResource("1_apbyn")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=333046257]
 

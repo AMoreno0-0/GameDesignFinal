@@ -27,6 +27,8 @@ Ui="*uid://c265nrqwmqhfp"
 Player="*uid://5qq3qopflae2"
 StorehouseInventory="*uid://dmxpvpobe5e"
 PlayerHunger="*uid://bw3p1d6w1aflx"
+WerewolfHunger="*uid://ormhmrcm1go3"
+Werewolf="*uid://pnjo54kd45na"
 
 [display]
 
@@ -37,6 +39,8 @@ window/stretch/aspect="expand"
 
 player=""
 animal=""
+werewolf_food=""
+werewolf=""
 
 [input]
 

@@ -3,12 +3,17 @@ extends Node
 var stove_hover:bool = false
 var bed_hover:bool = false
 var table_hover:bool = false
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$Cauldron/CookButton.visible = false
 	$Cauldron/CookUI.visible = false
 	$Table/EatUI.visible = false
 	$Table/EatButton.visible = false
+	$Cauldron/CookUI/Raw.pressed.connect(_on_cook_meat_pressed.bind("raw"))
+	$Cauldron/CookUI/Smoked.pressed.connect(_on_cook_meat_pressed.bind("smoked"))
+	$Cauldron/CookUI/Brined.pressed.connect(_on_cook_meat_pressed.bind("brined"))
+	$Cauldron/CookUI/Salted.pressed.connect(_on_cook_meat_pressed.bind("salted"))
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -48,20 +53,8 @@ func _on_cook_button_down() -> void:
 		$Cauldron/CookButton/Label3D.text = "No meat available to cook"
 		$Cauldron/CookButton/Label3D.visible = true
 
-func _on_raw_button_down() -> void:
-	PlayerInventory._delete_item(Meat.new("raw", 2, false))
-	PlayerInventory._add_item(Meat.new("cooked", 1, false))
-
-func _on_smoked_button_down() -> void:
-	PlayerInventory._delete_item(Meat.new("smoked", 2, false))
-	PlayerInventory._add_item(Meat.new("cooked", 1, false))
-
-func _on_brined_button_down() -> void:
-	PlayerInventory._delete_item(Meat.new("brined", 2, false))
-	PlayerInventory._add_item(Meat.new("cooked", 1, false))
-
-func _on_salted_button_down() -> void:
-	PlayerInventory._delete_item(Meat.new("salted", 2, false))
+func _on_cook_meat_pressed(type:String) -> void:
+	PlayerInventory._delete_item(Meat.new(type, 2, false))
 	PlayerInventory._add_item(Meat.new("cooked", 1, false))
 
 func _on_eat_pressed() -> void:

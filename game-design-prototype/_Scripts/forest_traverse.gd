@@ -1,7 +1,6 @@
 extends Node3D
 
 const sprite_texture = preload("res://icon.svg")
-var player_instance
 var spawns = {}
 var animals_hunted:int = 0
 @onready var layers = $Layers
@@ -10,18 +9,13 @@ var layer:int
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	await get_tree().physics_frame
-	player_instance = Player.player
 	
-	if player_instance.get_parent():
-		player_instance.get_parent().remove_child(player_instance)
+	if Player.player.get_parent():
+		Player.player.get_parent().remove_child(Player.player)
 	
-	add_child(player_instance)
+	add_child(Player.player)
 
-	if LocationHandler.start == "homestead":
-		player_instance.global_position = Vector3(-16, 1, 3)
-	else:
-		player_instance.global_position = Vector3(-2, 1, 3)
-	spawns[player_instance.global_position] = 0
+	spawns[Player.player.global_position] = 0
 	spawn_animals(1)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -68,11 +62,11 @@ func spawn_animals(z:int) -> void:
 		add_child(animal) 
 
 func _on_animal_body_entered(body: Node3D, touched_animal: Area3D) -> void:
-	if body == player_instance:
+	if body == Player.player:
 		touched_animal.visible = true
 		
 func _on_animal_body_exited(body:Node3D, touched_animal:Area3D) -> void:
-	if body == player_instance:
+	if body == Player.player:
 		touched_animal.visible = false
 
 func _find_valid_spawn(size:int, z:int) -> Vector3:

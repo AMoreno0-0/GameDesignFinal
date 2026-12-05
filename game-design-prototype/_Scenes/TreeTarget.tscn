@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dw3qgksunl558"]
 
-[ext_resource type="Script" uid="uid://b8f8u5xu2pwcj" path="res://_Scenes/tree_target.gd" id="1_ab8dt"]
+[ext_resource type="Script" uid="uid://b8f8u5xu2pwcj" path="res://_Scripts/tree_target.gd" id="1_ab8dt"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 
