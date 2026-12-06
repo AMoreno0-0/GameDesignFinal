@@ -1,7 +1,7 @@
 extends Node
 
 
-@export var moon_index:int = 3
+@export var moon_index:int = 5
 @export var phase:Array[String] = [
 	"new", 
 	"waxing crescent", 
@@ -9,6 +9,6 @@ extends Node
 	"waxing gibbous", 
 	"full", 
 	"waning gibbous", 
-	"last quarter", 
+	"third quarter", 
 	"waning crescent"
 ]

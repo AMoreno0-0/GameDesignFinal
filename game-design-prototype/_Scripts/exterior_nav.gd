@@ -3,7 +3,7 @@ const player_scene:PackedScene = preload("res://_Scenes/Player.tscn")
 const werewolf_scene:PackedScene = preload("res://_Scenes/Werewolf.tscn")
 
 # Called when the node enters the scene tree for the first time.
-#func _ready() -> void:
+func _ready() -> void:
   #TickManager.phase_updated.connect(_werewolf_transform)
 	#if MoonPhaseHandler.phase[MoonPhaseHandler.moon_index] != "full":
 		#Player.player = player_scene.instantiate()
@@ -30,8 +30,10 @@ const werewolf_scene:PackedScene = preload("res://_Scenes/Werewolf.tscn")
 	if location == "homestead":
 		if start == "forest":
 			pos = Vector3(13, 1, 3)
-		elif start == "main menu":
-			pos = Vector3(-10, 1, 3)
+		elif start == "mainmenu" or start == "houseinterior":
+			pos = Vector3(-8.5, 1, 3)
+		elif start == "storehouseinterior":
+			pos = Vector3(0, 1, 3)
 	elif location == "forest":
 		if start == "homestead":
 			pos = Vector3(-16, 1, 3)
@@ -66,6 +68,11 @@ func _on_werewolf_night_changed(active:bool) -> void:
 		_spawn_werewolf()
 		Werewolf.werewolf.global_position = Vector3(pos.x, pos.y + 1, pos.z)
 		Player.player.queue_free()
+    ###		
+		if LocationHandler.location == "town":
+			TownValues.update_fear(1)
+			TownValues.update_trust(-1)
+    ###
 		Player.player = null
 	elif not active and is_instance_valid(Werewolf.werewolf):
 		# Dawn: the werewolf turns back into the player where it stands

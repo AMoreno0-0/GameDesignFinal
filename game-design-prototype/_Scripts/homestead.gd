@@ -1,6 +1,6 @@
 extends Node
 
-var stove_hover:bool = false
+var cauldron_hover:bool = false
 var bed_hover:bool = false
 var table_hover:bool = false
 
@@ -10,6 +10,15 @@ func _ready() -> void:
 	$Cauldron/CookUI.visible = false
 	$Table/EatUI.visible = false
 	$Table/EatButton.visible = false
+	$Bed/SleepButton.visible = false
+	
+	$Cauldron/Area3D.mouse_entered.connect(_on_mouse_entered.bind("cauldron"))
+	$Cauldron/Area3D.mouse_exited.connect(_on_mouse_entered.bind("cauldron"))
+	$Bed/Area3D.mouse_entered.connect(_on_mouse_entered.bind("bed"))
+	$Bed/Area3D.mouse_exited.connect(_on_mouse_entered.bind("bed"))
+	$Table/Area3D.mouse_entered.connect(_on_mouse_entered.bind("table"))
+	$Table/Area3D.mouse_exited.connect(_on_mouse_entered.bind("table"))
+	
 	$Cauldron/CookUI/Raw.pressed.connect(_on_cook_meat_pressed.bind("raw"))
 	$Cauldron/CookUI/Smoked.pressed.connect(_on_cook_meat_pressed.bind("smoked"))
 	$Cauldron/CookUI/Brined.pressed.connect(_on_cook_meat_pressed.bind("brined"))
@@ -18,30 +27,30 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if Input.is_action_pressed("left_click"):
-		if stove_hover:
+		if cauldron_hover:
 			$Cauldron/CookButton.visible = true
 		elif bed_hover:
-			pass
+			$Bed/SleepButton.visible = true
 		elif table_hover:
 			$Table/EatButton.visible = true
-
-func _on_stove_mouse_entered() -> void:
-	stove_hover = true
+			
+func _on_mouse_entered(object:String) -> void:
+	match object:
+		"cauldron":
+			cauldron_hover = true
+		"bed":
+			bed_hover = true
+		"table":
+			table_hover = true
 	
-func _on_stove_mouse_exited() -> void:
-	stove_hover = false
-
-func _on_bed_mouse_entered() -> void:
-	bed_hover = true
-
-func _on_bed_mouse_exited() -> void:
-	bed_hover = false
-	
-func _on_table_mouse_entered() -> void:
-	table_hover = true
-
-func _on_table_mouse_exited() -> void:
-	table_hover = false
+func _on_mouse_exited(object:String) -> void:
+	match object:
+		"cauldron":
+			cauldron_hover = false
+		"bed":
+			bed_hover = false
+		"table":
+			table_hover = false
 
 func _on_cook_button_down() -> void:
 	for item in PlayerInventory.inventory.values():
@@ -75,3 +84,7 @@ func _on_small_pressed() -> void:
 	$Table/EatButton.visible = false
 	PlayerInventory._delete_item(Meat.new("cooked", 1, false))
 	HungerManager.eat(0.5)
+
+func _on_sleep_pressed() -> void:
+	TickManager.timer.timeout.emit()
+	

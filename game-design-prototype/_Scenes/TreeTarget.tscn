@@ -17,9 +17,9 @@ shape = SubResource("BoxShape3D_g4v7s")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.0341797)
 text = "Press [E] to Leave Meat"
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1303528821]
+[node name="PlaceMeat" type="CanvasLayer" parent="." unique_id=1303528821]
 
-[node name="Raw" type="Button" parent="CanvasLayer" unique_id=1561824849]
+[node name="Raw" type="Button" parent="PlaceMeat" unique_id=1561824849]
 offset_left = 684.0
 offset_top = 336.0
 offset_right = 794.0
@@ -27,7 +27,7 @@ offset_bottom = 403.0
 theme_override_font_sizes/font_size = 43
 text = "Raw"
 
-[node name="Smoked" type="Button" parent="CanvasLayer" unique_id=1172951279]
+[node name="Smoked" type="Button" parent="PlaceMeat" unique_id=1172951279]
 offset_left = 684.0
 offset_top = 410.2
 offset_right = 859.0
@@ -35,7 +35,7 @@ offset_bottom = 477.2
 theme_override_font_sizes/font_size = 43
 text = "Smoked"
 
-[node name="Brined" type="Button" parent="CanvasLayer" unique_id=1182060505]
+[node name="Brined" type="Button" parent="PlaceMeat" unique_id=1182060505]
 offset_left = 684.0
 offset_top = 485.0
 offset_right = 830.0
@@ -43,7 +43,7 @@ offset_bottom = 552.0
 theme_override_font_sizes/font_size = 43
 text = "Brined"
 
-[node name="Salted" type="Button" parent="CanvasLayer" unique_id=1933829945]
+[node name="Salted" type="Button" parent="PlaceMeat" unique_id=1933829945]
 offset_left = 684.0
 offset_top = 561.0
 offset_right = 821.0

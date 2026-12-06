@@ -20,4 +20,6 @@ transform = Transform3D(0.35, 0, 0, 0, 0.35, 0, 0, 0, 0.35, 0, -0.178529, 0)
 texture = ExtResource("1_l4qae")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1616056260]
-transform = Transform3D(1, 0, 0, 0, 0.97329915, 0.2295405, 0, -0.2295405, 0.97329915, 0, 0.35932574, 0.96224093)
+transform = Transform3D(1, 0, 0, 0, 0.97329915, 0.2295405, 0, -0.2295405, 0.97329915, 0, 0.35932574, 1.2257297)
+near = 0.5
+far = 25.0

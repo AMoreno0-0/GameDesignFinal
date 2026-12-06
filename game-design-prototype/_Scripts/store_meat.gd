@@ -21,13 +21,19 @@ func _on_mouse_exited() -> void:
 	hover = false
 
 func _on_open_pressed() -> void:
-	$OpenButton.visible = false
-	$AddMeat.visible = true
-	$AddMeat/MeatCount.visible = true
+	if $OpenButton/Open.text == "Open":
+		$OpenButton/Open.text = "Close"
+		$AddMeat.visible = true
+		$AddMeat/MeatCount.visible = true
+	else:
+		$OpenButton.visible = false
+		$AddMeat.visible = false
+		$AddMeat/MeatCount.visible = false
 
 func _on_add_pressed() -> void:
 	for item in PlayerInventory.inventory:
 		if item == "raw" and PlayerInventory.inventory[item][1] > 0:
 			StorehouseInventory._add_item(Meat.new(meat_type, 2, false))
 			PlayerInventory._delete_item(Meat.new("raw", 2, false))
+			TickManager._start_meat_timer(item, "storehouse_inventory")
 			$AddMeat/MeatCount.text = meat_type[0].to_upper() + meat_type.substr(1) + " Meat: " + str(StorehouseInventory.inventory[meat_type][1])

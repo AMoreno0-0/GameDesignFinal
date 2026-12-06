@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://d0oufxosq5f8y" path="res://Assets/interior__free__zappypixel/FBX format free/ladle.02.fbx" id="5_nvofk"]
 [ext_resource type="PackedScene" uid="uid://l7gpiorf0phr" path="res://Assets/interior__free__zappypixel/FBX format free/bottle.06.fbx" id="6_e4f58"]
 [ext_resource type="PackedScene" uid="uid://0s7pd41h0bq5" path="res://Assets/interior__free__zappypixel/FBX format free/table.01.fbx" id="7_51p1d"]
+[ext_resource type="PackedScene" uid="uid://4hy5q5b2dyeo" path="res://_Scenes/SceneExit.tscn" id="8_nvofk"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_ipmjr"]
 size = Vector3(1, 1.3135376, 4.0112915)
@@ -54,6 +55,13 @@ reflected_light_source = 1
 [sub_resource type="BoxShape3D" id="BoxShape3D_ix8q3"]
 size = Vector3(3.50708, 2.6901855, 5.1896973)
 
+[sub_resource type="BoxMesh" id="BoxMesh_yf5fn"]
+size = Vector3(1, 2.0141602, 0.17578125)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ix8q3"]
+transparency = 1
+albedo_color = Color(0.28235295, 0.11372549, 0.011764706, 1)
+
 [node name="HouseInterior" type="Node3D" unique_id=372684281]
 script = ExtResource("1_ipmjr")
 
@@ -92,6 +100,18 @@ surface_material_override/0 = SubResource("StandardMaterial3D_cx0bs")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Bed/Area3D" unique_id=607855820]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3841858e-07, 0, 0.006042242)
 shape = SubResource("BoxShape3D_yf5fn")
+
+[node name="SleepButton" type="CanvasLayer" parent="Bed" unique_id=762347307]
+
+[node name="Sleep" type="Button" parent="Bed/SleepButton" unique_id=741699301]
+offset_left = 738.0
+offset_top = 267.0
+offset_right = 788.0
+offset_bottom = 298.0
+text = "Sleep"
+metadata/_edit_use_anchors_ = true
+
+[node name="Label3D" type="Label3D" parent="Bed/SleepButton" unique_id=451872325]
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=122254816]
 transform = Transform3D(1, 0, 0, 0, 0.9039653, 0.42760584, 0, -0.42760584, 0.9039653, 0, 2.4118795, 4.8054633)
@@ -219,11 +239,25 @@ theme_override_font_sizes/font_size = 16
 text = "Small"
 metadata/_edit_use_anchors_ = true
 
+[node name="Door" type="MeshInstance3D" parent="." unique_id=223580659]
+transform = Transform3D(0.70710677, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.70710677, -0.9443603, 1.1127416, -0.97454524)
+mesh = SubResource("BoxMesh_yf5fn")
+surface_material_override/0 = SubResource("StandardMaterial3D_ix8q3")
+
+[node name="SceneExit" parent="Door" unique_id=663604600 instance=ExtResource("8_nvofk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.036438942, 0.010448337, -0.09438443)
+destination_name = "homestead"
+destination_scene = "uid://cmdx5mvhprmqa"
+
+[node name="CollisionShape2D" parent="Door/SceneExit" index="0" unique_id=1945269344]
+transform = Transform3D(1, 0, 0, 0, 2.0438304, 0, 0, 0, 1, 0, 0, 0)
+
 [connection signal="mouse_entered" from="Bed/Area3D" to="." method="_on_bed_mouse_entered"]
 [connection signal="mouse_exited" from="Bed/Area3D" to="." method="_on_bed_mouse_exited"]
+[connection signal="pressed" from="Bed/SleepButton/Sleep" to="." method="_on_sleep_pressed"]
 [connection signal="button_down" from="Cauldron/CookButton/Cook" to="." method="_on_cook_button_down"]
-[connection signal="mouse_entered" from="Cauldron/Area3D" to="." method="_on_stove_mouse_entered"]
-[connection signal="mouse_exited" from="Cauldron/Area3D" to="." method="_on_stove_mouse_exited"]
+[connection signal="mouse_entered" from="Cauldron/Area3D" to="." method="_on_cauldron_mouse_entered"]
+[connection signal="mouse_exited" from="Cauldron/Area3D" to="." method="_on_cauldron_mouse_exited"]
 [connection signal="button_down" from="Cauldron/CookUI/Raw" to="." method="_on_raw_button_down"]
 [connection signal="button_down" from="Cauldron/CookUI/Smoked" to="." method="_on_smoked_button_down"]
 [connection signal="button_down" from="Cauldron/CookUI/Brined" to="." method="_on_brined_button_down"]
@@ -233,3 +267,5 @@ metadata/_edit_use_anchors_ = true
 [connection signal="mouse_exited" from="Table/Area3D" to="." method="_on_table_mouse_exited"]
 [connection signal="pressed" from="Table/EatUI/Big" to="." method="_on_big_pressed"]
 [connection signal="pressed" from="Table/EatUI/Small" to="." method="_on_small_pressed"]
+
+[editable path="Door/SceneExit"]
