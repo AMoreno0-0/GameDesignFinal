@@ -20,23 +20,23 @@ func _init(item_name:String, item_size:int, was_hunted:bool, item_price:int = 0)
 				item_price = 4
 			else:
 				item_price = 1
-			freshness = 300
+			freshness = 1
 			#300
 		"smoked":
 			item_price = 2
-			freshness = 600
+			freshness = 2
 			#600
 		"brined":
 			item_price = 3
-			freshness = 900
+			freshness = 3
 			#900
 		"salted":
 			item_price = 4
-			freshness = 1200
+			freshness = 4
 			#1200
 		"cooked":	
 			item_price = 5
-			freshness = 1800
+			freshness = 6
 			#1800
 			
 	satiation = 1 if size == LARGE else 0.5

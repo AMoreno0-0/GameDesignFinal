@@ -12,13 +12,13 @@ func _ready() -> void:
 	$PlaceMeat.visible = false
 	$Area3D/Hang.visible = false
 	for type in MEAT_TYPES:
-		get_node("CanvasLayer/" + type.capitalize()).pressed.connect(_on_meat_button_pressed.bind(type))
+		get_node("PlaceMeat/" + type.capitalize()).pressed.connect(_on_meat_button_pressed.bind(type))
 
   # Put back the meat that was hung here earlier
 	var pieces: Array = Werewolf.meat_at(_spot_id())
 	for i in pieces.size():
 		_spawn_meat(pieces[i], i)
-    
+	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("interact") and $Area3D/Hang.visible == true:
@@ -38,7 +38,7 @@ func _player_has_meat() -> bool:
 func _update_prompt() -> void:
 	$Area3D/Hang.visible = player_near and _player_has_meat()
 	if not $Area3D/Hang.visible:
-		$CanvasLayer.visible = false
+		$PlaceMeat.visible = false
 
 func _on_body_entered(body: Node3D) -> void:
 	if body.is_in_group("player"):
@@ -72,38 +72,38 @@ func _spawn_meat(satiation: float, index: int) -> void:
 ###
   
 
-func _on_body_exited(body:Node3D) -> void:
-	if body.is_in_group("player"):
-		$Area3D/Hang.visible = false
-		$PlaceMeat.visible = false
-
-func _on_meat_button_pressed(type:String) -> void:
-	for item in PlayerInventory.inventory:
-		if item == type and PlayerInventory.inventory[item][1] > 0:
-			PlayerInventory._delete_item(Meat.new(type, 2, false))
-			var placed_meat = meat.instantiate()
-			add_child(placed_meat)
-			var pos:Vector3 = Player.player.global_position
-			placed_meat.global_position = Vector3(pos.x, pos.y, pos.z - 2)
-			if PlayerInventory.inventory[item][1] == 0:
-				$PlaceMeat.visible = false
-        
+#func _on_body_exited(body:Node3D) -> void:
+	#if body.is_in_group("player"):
+		#$Area3D/Hang.visible = false
+		#$PlaceMeat.visible = false
+#
+#func _on_meat_button_pressed(type:String) -> void:
+	#for item in PlayerInventory.inventory:
+		#if item == type and PlayerInventory.inventory[item][1] > 0:
+			#PlayerInventory._delete_item(Meat.new(type, 2, false))
+			#var placed_meat = meat.instantiate()
+			#add_child(placed_meat)
+			#var pos:Vector3 = Player.player.global_position
+			#placed_meat.global_position = Vector3(pos.x, pos.y, pos.z - 2)
+			#if PlayerInventory.inventory[item][1] == 0:
+				#$PlaceMeat.visible = false
+		
 #const meat = preload("res://_Scenes/WerewolfMeat.tscn")
 
 # Called when the node enters the scene tree for the first time.
 #func _ready() -> void:
-	#$CanvasLayer.visible = false
+	#$PlaceMeat.visible = false
 	#$Area3D/Hang.visible = false
-	#$CanvasLayer/Raw.pressed.connect(_on_meat_button_pressed.bind("raw"))
-	#$CanvasLayer/Smoked.pressed.connect(_on_meat_button_pressed.bind("smoked"))
-	#$CanvasLayer/Brined.pressed.connect(_on_meat_button_pressed.bind("brined"))
-	#$CanvasLayer/Salted.pressed.connect(_on_meat_button_pressed.bind("salted"))
+	#$PlaceMeat/Raw.pressed.connect(_on_meat_button_pressed.bind("raw"))
+	#$PlaceMeat/Smoked.pressed.connect(_on_meat_button_pressed.bind("smoked"))
+	#$PlaceMeat/Brined.pressed.connect(_on_meat_button_pressed.bind("brined"))
+	#$PlaceMeat/Salted.pressed.connect(_on_meat_button_pressed.bind("salted"))
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 #func _process(delta: float) -> void:
 	#if Input.is_action_just_pressed("interact") and $Area3D/Hang.visible == true:
-		#$CanvasLayer.visible = true
-    
+		#$PlaceMeat.visible = true
+	
 #func hang_meat(size:int) -> void:
 
 #func _on_body_entered(body:Node3D) -> void:
