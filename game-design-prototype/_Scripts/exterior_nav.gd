@@ -68,11 +68,11 @@ func _on_werewolf_night_changed(active:bool) -> void:
 		_spawn_werewolf()
 		Werewolf.werewolf.global_position = Vector3(pos.x, pos.y + 1, pos.z)
 		Player.player.queue_free()
-    ###		
+	###		
 		if LocationHandler.location == "town":
 			TownValues.update_fear(1)
 			TownValues.update_trust(-1)
-    ###
+	###
 		Player.player = null
 	elif not active and is_instance_valid(Werewolf.werewolf):
 		# Dawn: the werewolf turns back into the player where it stands
