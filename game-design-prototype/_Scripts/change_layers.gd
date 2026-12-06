@@ -5,7 +5,7 @@ var layer_exit:Area3D
 var curr_layer:Node3D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	Werewolf.no_food.connect(_on_no_food)
+	Werewolf.wants_to_reach.connect(_on_wolf_wants_to_reach)
 	for child in get_children():
 		child.visible = false
 		var layer_exit: Area3D = child.get_node("ForestLayer")
@@ -23,12 +23,14 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("back") and layer_exit.get_node("Enter").visible:
 		_change_layer(layer - 1)
 		
-func _on_no_food() -> void:
-	_change_layer(layer + 1)
+# The wolf's target (set-aside meat, or the town entrance) is on another layer.
+# Layers are about 30 units apart in z, starting near z = 3.
+func _on_wolf_wants_to_reach(target_z: float) -> void:
+	var index := clampi(roundi((3.0 - target_z) / 30.0), 0, get_child_count() - 1)
+	if index != layer:
+		_change_layer(index)
 	if is_instance_valid(Werewolf.werewolf):
-		Werewolf.werewolf.global_position.z -= 27
-		
-	get_parent().get_parent().get_node("TownEntrance").add_to_group("werewolf_food")
+		Werewolf.werewolf.global_position.z = target_z
 	
 func _change_layer(index:int) -> void:
 	if index < 0 or index > get_child_count() - 1:

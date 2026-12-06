@@ -1,5 +1,10 @@
 extends Node
+# Pausing uses Godot's built-in pause (get_tree().paused). While paused, every
+# node stops processing: the game clock, meat timers, the player, the werewolf.
+# Only nodes set to PROCESS_MODE_ALWAYS keep running (the pause menu does).
 
-@export var paused:bool = false
-#access in other scripts with if PauseHandler.paused
-#return from _process() if true so that no code runs
+var paused := false
+
+func set_paused(value: bool) -> void:
+	paused = value
+	get_tree().paused = value

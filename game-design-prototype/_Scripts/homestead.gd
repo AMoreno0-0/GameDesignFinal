@@ -78,12 +78,13 @@ func _on_eat_pressed() -> void:
 func _on_big_pressed() -> void:
 	$Table/EatButton.visible = false
 	PlayerInventory._delete_item(Meat.new("cooked", 2, false))
-	PlayerHunger.eat_food(1)
+	HungerManager.eat(1.0)
 
 func _on_small_pressed() -> void:
 	$Table/EatButton.visible = false
 	PlayerInventory._delete_item(Meat.new("cooked", 1, false))
-	PlayerHunger.eat_food(0.5)
+	HungerManager.eat(0.5)
 
 func _on_sleep_pressed() -> void:
 	TickManager.timer.timeout.emit()
+	

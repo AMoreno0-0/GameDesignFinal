@@ -276,7 +276,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.761, 3)
 destination_name = "house interior"
 destination_scene = "uid://hpb6o00a5wkq"
 
-[node name="SceneExit" type="Area3D" parent="homestead" unique_id=82533882]
+[node name="SceneExit" type="Area3D" parent="homestead" unique_id=82533882 groups=["village"]]
 transform = Transform3D(2.51, 0, 0, 0, 2.51, 0, 0, 0, 2.51, 15.024653, 1.4015789, 3.2319708)
 script = ExtResource("7_41maa")
 destination_name = "forest"
