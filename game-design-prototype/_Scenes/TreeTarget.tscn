@@ -53,7 +53,3 @@ text = "Salted"
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_body_entered"]
 [connection signal="body_exited" from="Area3D" to="." method="_on_body_exited"]
-[connection signal="button_down" from="CanvasLayer/Raw" to="." method="_on_raw_button_down"]
-[connection signal="button_down" from="CanvasLayer/Smoked" to="." method="_on_smoked_button_down"]
-[connection signal="button_down" from="CanvasLayer/Brined" to="." method="_on_brined_button_down"]
-[connection signal="button_down" from="CanvasLayer/Salted" to="." method="_on_salted_button_down"]

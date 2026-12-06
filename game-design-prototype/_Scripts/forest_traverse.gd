@@ -9,13 +9,13 @@ var layer:int
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	await get_tree().physics_frame
-	
-	if Player.player.get_parent():
-		Player.player.get_parent().remove_child(Player.player)
-	
-	add_child(Player.player)
 
-	spawns[Player.player.global_position] = 0
+	# At full moon there is no player in the forest, only the werewolf
+	if is_instance_valid(Player.player):
+		if Player.player.get_parent():
+			Player.player.get_parent().remove_child(Player.player)
+		add_child(Player.player)
+		spawns[Player.player.global_position] = 0
 	spawn_animals(1)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

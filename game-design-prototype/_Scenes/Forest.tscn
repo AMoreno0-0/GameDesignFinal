@@ -1406,7 +1406,7 @@ transform = Transform3D(0.17885725, 0, 0.8203413, 0, 0.51835275, 0, -0.7605615, 
 [node name="ForestLayer" parent="Hunting/Layers/Layer2" unique_id=896540419 instance=ExtResource("5_io07b")]
 transform = Transform3D(0.135, 0, 0, 0, 0.135, 0, 0, 0, 0.135, 0, 0, -25.63374)
 
-[node name="TownEntrance" parent="." unique_id=166290659 instance=ExtResource("2_xboel")]
+[node name="TownEntrance" parent="." unique_id=166290659 groups=["village"] instance=ExtResource("2_xboel")]
 transform = Transform3D(1.83, 0, 0, 0, 1.83, 0, 0, 0, 1.83, 15.999237, 0.9467151, -24.59068)
 destination_name = "town"
 destination_scene = "uid://bxmpp042hw6c8"

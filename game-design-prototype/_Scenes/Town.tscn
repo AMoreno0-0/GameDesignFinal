@@ -720,7 +720,7 @@ metadata/extras = {
 "poliigon_props": {}
 }
 
-[node name="SceneExit" parent="tall_townhouse" unique_id=663604600 groups=["werewolf_food"] instance=ExtResource("1_be0i5")]
+[node name="SceneExit" parent="tall_townhouse" unique_id=663604600 groups=["village"] instance=ExtResource("1_be0i5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.529, 2.772)
 destination_name = "general store"
 destination_scene = "uid://c3alf0jtf63qo"
@@ -732,7 +732,7 @@ metadata/extras = {
 "poliigon_props": {}
 }
 
-[node name="SceneExit" parent="blue_house" unique_id=349775562 groups=["werewolf_food"] instance=ExtResource("1_be0i5")]
+[node name="SceneExit" parent="blue_house" unique_id=349775562 groups=["village"] instance=ExtResource("1_be0i5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.515733, 2.7724023)
 destination_name = "butcher"
 destination_scene = "uid://bndk24m2ud4ik"

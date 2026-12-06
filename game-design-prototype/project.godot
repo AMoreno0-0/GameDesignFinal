@@ -22,12 +22,13 @@ MoonPhaseHandler="*uid://0lsykm80xqbc"
 LocationHandler="*uid://cvgiwjijaffx"
 PlayerInventory="*uid://bahog3lb5vjb0"
 TickManager="*uid://bviavj82kyyjc"
+HungerManager="*uid://bcmq8k23m0knw"
 TimerGlobal="*uid://d0mcflkr4j85d"
 Ui="*uid://c265nrqwmqhfp"
 Player="*uid://5qq3qopflae2"
 StorehouseInventory="*uid://dmxpvpobe5e"
-PlayerHunger="*uid://bw3p1d6w1aflx"
-WerewolfHunger="*uid://ormhmrcm1go3"
+PlayerHunger="uid://bw3p1d6w1aflx"
+WerewolfHunger="uid://ormhmrcm1go3"
 Werewolf="*uid://pnjo54kd45na"
 
 [display]
@@ -39,7 +40,8 @@ window/stretch/aspect="expand"
 
 player=""
 animal=""
-werewolf_food=""
+village=""
+wolf_meat=""
 werewolf=""
 
 [input]
