@@ -85,7 +85,7 @@ func _on_animal_input_event(_camera:Node, event:InputEvent, _event_position:Vect
 	if not clicked_animal.visible:
 		return
 		
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+	if Input.is_action_just_pressed("left_click"):
 		if randf() >= 0.25:
 			print("hit!")
 			PlayerInventory._add_item(Meat.new("raw", size, true))

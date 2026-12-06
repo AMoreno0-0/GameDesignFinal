@@ -3,6 +3,8 @@ extends Node2D
 var timer:Timer
 var active_timers:Dictionary = {}
 var meat_location:String
+var phases_away_from_town:int
+var town_visited:int
 signal phase_updated(phase: int)
 
 func _ready() -> void:
@@ -11,6 +13,8 @@ func _ready() -> void:
 	timer.one_shot = false
 	timer.timeout.connect(_on_timer_timeout)
 	add_child(timer) 
+	phases_away_from_town = 0
+	town_visited = 0
 
 func start_timer(duration: float = 300.0) -> void:
 	timer.start(duration)
@@ -20,7 +24,14 @@ func _on_timer_timeout() -> void:
 		MoonPhaseHandler.moon_index = 0
 	else:
 		MoonPhaseHandler.moon_index += 1
+	
+	Ui.get_node("MoonUI").change_moon_ui(MoonPhaseHandler.moon_index)
+	
 	phase_updated.emit(MoonPhaseHandler.moon_index)
+	if town_visited == 0:
+		phases_away_from_town += 1
+	if phases_away_from_town % 3 == 0: 
+		TownValues.update_trust(-1)
 		
 func _start_meat_timer(meat:Meat, location:String) -> void:
 	if active_timers.has(meat):
@@ -48,7 +59,7 @@ func _on_meat_spoil(meat:Meat) -> void:
 		elif meat_location == "storehouse_inventory":
 			StorehouseInventory._delete_item(meat)
 		
-		print(meat.name + " meat spoiled!")
+		print(meat.name + " meat spoiled from " + meat_location)
 		var timer:Timer = active_timers[meat]
 		active_timers.erase(meat)
 		timer.queue_free()

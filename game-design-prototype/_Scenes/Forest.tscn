@@ -360,6 +360,111 @@ fog_sky_affect = 0.003
 volumetric_fog_density = 0.0351
 volumetric_fog_albedo = Color(0.5846034, 0.7660611, 0.760408, 1)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k2sa2"]
+resource_name = "wood2.006"
+cull_mode = 2
+albedo_color = Color(0.5243249, 0.32684776, 0.16407135, 1)
+roughness = 0.85
+metadata/extras = {
+"poliigon_props": {}
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_53qgk"]
+resource_name = "wood.001"
+cull_mode = 2
+albedo_color = Color(0.78511584, 0.56504726, 0.31622735, 1)
+roughness = 0.85
+metadata/extras = {
+"poliigon_props": {}
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ikur1"]
+resource_name = "white"
+cull_mode = 2
+albedo_color = Color(0.9515433, 0.93210155, 0.8833429, 1)
+roughness = 0.85
+metadata/extras = {
+"poliigon_props": {}
+}
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_e2h1i"]
+_surfaces = [{
+"aabb": AABB(-0.05, 0, -0.05, 0.1, 2, 0.1),
+"format": 34896613377,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYA"),
+"name": "wood2.006",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAD/////AAAAAP//AAD//wAA////////AAD//wAAAAAAAA==")
+}, {
+"aabb": AABB(-0.65, 1.125, 0.049999997, 1.5, 0.875, 0.060000002),
+"format": 34896613377,
+"index_count": 72,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYACAAJAAoACAALAAkADAAKAAkACwAMAAkADQAIAAoACwAIAA0ADAAOAAoADQAKAA4ACwAPAAwACwANAA8ADwAOAAwADwANAA4A"),
+"lods": [0.48376134, PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYA")],
+"name": "wood.001",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 16,
+"vertex_data": PackedByteArray("MjP4iv//AAAyM///AAAAADIz/////wAAMjP4igAAAAD/////AAAAAP//+Ir//wAA////////AAD///iKAAAAAAAAAAD//wAAAABlZgAAAAAAAGVm//8AAAAAAAAAAAAAmJllZgAAAACYmQAA//8AAJiZZWb//wAAmJkAAAAAAAA=")
+}, {
+"aabb": AABB(-0.15, 1.76, 0.11, 0.79999995, 0.07999992, 0.019999996),
+"format": 34896613377,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYA"),
+"name": "white",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAD/////AAAAAP//AAD//wAA////////AAD//wAAAAAAAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_migfk"]
+resource_name = "town_town_sign"
+_surfaces = [{
+"aabb": AABB(-0.05, 0, -0.05, 0.1, 2, 0.1),
+"attribute_data": PackedByteArray("/1////+f/7//n////1//v/9f/7//n/9//5//v/9f/3//X/9//5//P/+f/3//X/8//1//P/+fAAD/n/8//18AAP8f/3//X/8//1//f/8f/z//n/9//9//P//f/3//n/8/"),
+"format": 34896613399,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"material": SubResource("StandardMaterial3D_k2sa2"),
+"name": "wood2.006",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAAAAP//VNUAAP//AABU1QAA/////1TVAAAAAAAAVNUAAAAAAAD///////8AAP//AAD//wAA/////wAAAAD/////AAAAAFTV////////VNX/////AABU1f//AAD//1TV//8AAP///78AAP//////v/////////+/AAAAAP///78AAAAAAAD/v///AAD///+///8AAAAA/78AAAAA////v/////8AAP//AAD///////8AAP//AAD/////////////VNVU1VTVVNVU1VTVVNVU1f+//7//v/+//7//v/+//7+qKqoqqiqqKqoqqiqqKqoq/////////////////////wAA/38AAP9/AAD/fwAA/3//f/+//3//v/9//7//f/+/")
+}, {
+"aabb": AABB(-0.65, 1.125, 0.049999997, 1.5, 0.875, 0.060000002),
+"attribute_data": PackedByteArray("/1////+f/7//n////1//v/9f/7//n/9//5//v/9f/3//X/9//5//P/+f/3//X/8//1//P/+fAAD/n/8//18AAP8f/3//X/8//1//f/8f/z//n/9//9//P//f/3//n/8//1////+f/7//n////1//v/9f/7//n/9//5//v/9f/3//X/9//5//P/+f/3//X/8//1//P/+fAAD/n/8//18AAP8f/3//X/8//1//f/8f/z//n/9//9//P//f/3//n/8/"),
+"format": 34896613399,
+"index_count": 72,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEAJAAlACYAJAAnACUAKAApACoAKAArACkALAAtAC4ALAAvAC0A"),
+"lods": [0.48376134, PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA")],
+"material": SubResource("StandardMaterial3D_53qgk"),
+"name": "wood.001",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 48,
+"vertex_data": PackedByteArray("MjP4iv//VNUyM///AABU1TIz/////1TVMjP4igAAVNUyM/iKAAD///////8AAP//MjP//wAA//////iKAAD/////+IoAAFTV////////VNX/////AABU1f//+Ir//1TV///4iv///78yM///////v/////////+/MjP4iv///78yM/iKAAD/v///+Ir///+////4igAA/78yM/iK////v/////8AAP//MjP///////8yM///AAD/////////////AAAAAP//VNUAAGVmAABU1QAAZWb//1TVAAAAAAAAVNUAAAAAAAD//5iZZWYAAP//AABlZgAA//+YmQAAAAD//5iZAAAAAFTVmJllZv//VNWYmWVmAABU1ZiZAAD//1TVmJkAAP///78AAGVm////v5iZZWb///+/AAAAAP///78AAAAAAAD/v5iZAAD///+/mJkAAAAA/78AAAAA////v5iZZWYAAP//AABlZv////8AAGVmAAD//5iZZWb/////VNVU1VTVVNVU1VTVVNVU1f+//7//v/+//7//v/+//7+qKqoqqiqqKqoqqiqqKqoq/////////////////////wAA/38AAP9/AAD/fwAA/3//f/+//3//v/9//7//f/+/VNVU1VTVVNVU1VTVVNVU1f+//7//v/+//7//v/+//7+qKqoqqiqqKqoqqiqqKqoq/////////////////////wAA/38AAP9/AAD/fwAA/3//f/+//3//v/9//7//f/+/")
+}, {
+"aabb": AABB(-0.15, 1.76, 0.11, 0.79999995, 0.07999992, 0.019999996),
+"attribute_data": PackedByteArray("/1////+f/7//n////1//v/9f/7//n/9//5//v/9f/3//X/9//5//P/+f/3//X/8//1//P/+fAAD/n/8//18AAP8f/3//X/8//1//f/8f/z//n/9//9//P//f/3//n/8/"),
+"format": 34896613399,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"material": SubResource("StandardMaterial3D_ikur1"),
+"name": "white",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAAAAP//VNUAAP//AABU1QAA/////1TVAAAAAAAAVNUAAAAAAAD///////8AAP//AAD//wAA/////wAAAAD/////AAAAAFTV////////VNX/////AABU1f//AAD//1TV//8AAP///78AAP//////v/////////+/AAAAAP///78AAAAAAAD/v///AAD///+///8AAAAA/78AAAAA////v/////8AAP//AAD///////8AAP//AAD/////////////VNVU1VTVVNVU1VTVVNVU1f+//7//v/+//7//v/+//7+qKqoqqiqqKqoqqiqqKqoq/////////////////////wAA/38AAP9/AAD/fwAA/3//f/+//3//v/9//7//f/+/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_e2h1i")
+
 [node name="forest" type="Node3D" unique_id=460788696]
 script = ExtResource("2_hv0hg")
 
@@ -418,17 +523,8 @@ shape = SubResource("BoxShape3D_yf5fn")
 
 [node name="Scenery" type="Node3D" parent="Hunting/Layers/Layer1" unique_id=1369054039]
 
-[node name="Bushes_Hazel_04" parent="Hunting/Layers/Layer1/Scenery" unique_id=905679919 instance=ExtResource("22_wpere")]
-transform = Transform3D(5.272537, 0, 0, 0, 5.662947, 0, 0, 0, 6.458748, 16.116451, -10.532715, -54.438843)
-
-[node name="Bushes_02" parent="Hunting/Layers/Layer1/Scenery" unique_id=1784757428 instance=ExtResource("23_0y5mk")]
-transform = Transform3D(16.23, 0, 0, 0, 9.137, 0, 0, 0, 14.154064, -25.200819, 0.4814148, -63.40497)
-
-[node name="Bushes_04" parent="Hunting/Layers/Layer1/Scenery" unique_id=1596708901 instance=ExtResource("24_migfk")]
-transform = Transform3D(1.3024864, 0, 8.677682, 0, 5.771369, 0, -6.942549, 0, 1.6280134, -9.691305, 0, -57.739807)
-
-[node name="Bushes_03" parent="Hunting/Layers/Layer1/Scenery" unique_id=786010851 instance=ExtResource("25_rqp36")]
-transform = Transform3D(8.708366, 0, 0, 0, 8.512881, 0, 0, 0, 9.989158, 2.6234264, 0, -55.46216)
+[node name="Bushes_05" parent="Hunting/Layers/Layer1/Scenery" unique_id=1770265328 instance=ExtResource("25_rqp36")]
+transform = Transform3D(8.708366, 0, 0, 0, 8.512881, 0, 0, 0, 9.989158, -22.314957, 0, -31.43775)
 
 [node name="Trees_Spruce_9" parent="Hunting/Layers/Layer1/Scenery" unique_id=1914017453 instance=ExtResource("2_5wmey")]
 transform = Transform3D(0.07418677, 0, 0.15842189, 0, 0.1749319, 0, -0.15842189, 0, 0.07418677, -2.2875123, 0, 13.124407)
@@ -487,8 +583,14 @@ transform = Transform3D(1.2096038, 0, 0, 0, 0.86767745, 0, 0, 0, 1.5254154, 2.63
 [node name="Bushes_Hazel_02" parent="Hunting/Layers/Layer1/Scenery" unique_id=1691463479 instance=ExtResource("22_wpere")]
 transform = Transform3D(3.0305557, 0, 0, 0, 3.0723875, 0, 0, 0, 4.505851, 19.391197, -5.0775447, 2.4006348)
 
+[node name="Trees_Oak_2b5" parent="Hunting/Layers/Layer1/Scenery" unique_id=543236437 instance=ExtResource("17_1mg15")]
+transform = Transform3D(1.4393529, 0, 0, 0, 1.168981, 0, 0, 0, 1.3867846, 14.771942, 0, -32.67926)
+
 [node name="Bushes_Hazel_03" parent="Hunting/Layers/Layer1/Scenery" unique_id=1686050887 instance=ExtResource("22_wpere")]
 transform = Transform3D(2.1236894, 0, 3.2144656, 0, 3.0723875, 0, -2.1619928, 0, 3.1575158, -17.994469, -5.0775447, 2.4006348)
+
+[node name="Bushes_Hazel_06" parent="Hunting/Layers/Layer1/Scenery" unique_id=5629014 instance=ExtResource("22_wpere")]
+transform = Transform3D(2.1236894, 0, 3.2144656, 0, 3.0723875, 0, -2.1619928, 0, 3.1575158, -22.584032, -5.0775447, -26.480022)
 
 [node name="Stump_A" type="MeshInstance3D" parent="Hunting/Layers/Layer1/Scenery" unique_id=849168505]
 transform = Transform3D(1.0821114, 0, 0, 0, 1.0821114, 0, 0, 0, 1.0821114, 0, 0, 0)
@@ -1040,14 +1142,11 @@ transform = Transform3D(2.302703, 0, 0, 0, 2.1379654, 0, 0, 0, 2.064245, -12.249
 [node name="Trees_Spruce_13" parent="Hunting/Layers/Layer2/Scenery" unique_id=470876315 instance=ExtResource("2_5wmey")]
 transform = Transform3D(2.0642061, 0, 0, 0, 1.3956275, 0, 0, 0, 1.7068609, -2.2733765, 0, -37.012817)
 
-[node name="Trees_Spruce_14" parent="Hunting/Layers/Layer2/Scenery" unique_id=1198825907 instance=ExtResource("18_tgekm")]
-transform = Transform3D(2.2900949, 0, 0, 0, 2.1331992, 0, 0, 0, 1.8672283, 14.772278, 0, -28.067383)
-
 [node name="Trees_Oak_2b5" parent="Hunting/Layers/Layer2/Scenery" unique_id=1761595087 instance=ExtResource("17_1mg15")]
 transform = Transform3D(0.55416447, 0, 1.0447059, 0, 0.8617364, 0, -1.2444311, 0, 0.46522373, -6.6992035, 0, -32.45569)
 
 [node name="Trees_Oak_2b6" parent="Hunting/Layers/Layer2/Scenery" unique_id=1095601124 instance=ExtResource("17_1mg15")]
-transform = Transform3D(-0.98250586, 0, 0.5051925, 0, 0.8915256, 0, -0.5880775, 0, -0.8440292, 7.2517166, 0, -44.9718)
+transform = Transform3D(-0.98250586, 0, 0.5051925, 0, 0.8915256, 0, -0.5880775, 0, -0.8440292, 7.191231, 0, -38.400757)
 
 [node name="Trees_Oak_9" parent="Hunting/Layers/Layer2/Scenery" unique_id=719198915 instance=ExtResource("18_nxlrf")]
 transform = Transform3D(1.7502162, 0, 0, 0, 1.2262318, 0, 0, 0, 1.6203836, 7.8220367, 0, -31.469849)
@@ -1056,7 +1155,7 @@ transform = Transform3D(1.7502162, 0, 0, 0, 1.2262318, 0, 0, 0, 1.6203836, 7.822
 transform = Transform3D(0.6377844, 0, 0.770215, 0, 0.85676104, 0, -0.770215, 0, 0.6377844, 6.872612, 0, -25.631104)
 
 [node name="Flat_Tree_Spruce_small2" parent="Hunting/Layers/Layer2/Scenery" unique_id=1123932854 instance=ExtResource("20_lvfwj")]
-transform = Transform3D(0.9177689, 0, 0, 0, 0.6463857, 0, 0, 0, 0.6883269, -9.116394, 0, -41.835754)
+transform = Transform3D(0.9177689, 0, 0, 0, 0.6463857, 0, 0, 0, 0.6883269, -10.749303, 0, -30.05597)
 
 [node name="Flat_Tree_Spruce_medium" parent="Hunting/Layers/Layer2/Scenery" unique_id=1437711272 instance=ExtResource("21_wpere")]
 transform = Transform3D(1, 0, 0, 0, 0.82978994, 0, 0, 0, 1, 10.615784, 0, -40.52295)
@@ -1403,8 +1502,20 @@ transform = Transform3D(0.17885725, 0, 0.8203413, 0, 0.51835275, 0, -0.7605615, 
 [node name="Flat_Grass_large6" parent="Hunting/Layers/Layer2/Scenery/GrassPatch6" unique_id=522828386 instance=ExtResource("25_7qtr2")]
 transform = Transform3D(0.17885725, 0, 0.8203413, 0, 0.51835275, 0, -0.7605615, 0, 0.19291535, -4.7188163, 0, 3.9277904)
 
+[node name="Trees_Spruce_15" parent="Hunting/Layers/Layer2/Scenery" unique_id=622545577 instance=ExtResource("18_tgekm")]
+transform = Transform3D(1.755924, 0, 0, 0, 2.0609756, 0, 0, 0, 1.5981764, 13.670044, 0, -23.193638)
+
+[node name="Trees_Oak_2b7" parent="Hunting/Layers/Layer2/Scenery" unique_id=536158069 instance=ExtResource("17_1mg15")]
+transform = Transform3D(1.4393529, 0, 0, 0, 1.168981, 0, 0, 0, 1.3867846, 15.688109, 0, -25.93215)
+
+[node name="Bushes_Hazel_05" parent="Hunting/Layers/Layer2/Scenery" unique_id=1197283140 instance=ExtResource("22_wpere")]
+transform = Transform3D(2.8145506, 0, -1.6706394, 0, 3.0723875, 0, 1.1236426, 0, 4.184693, 16.649284, -5.0775447, -33.244286)
+
+[node name="Trees_Spruce_14" parent="Hunting/Layers/Layer2/Scenery" unique_id=1198825907 instance=ExtResource("18_tgekm")]
+transform = Transform3D(2.2900949, 0, 0, 0, 2.1331992, 0, 0, 0, 1.8672283, 14.772278, 0, -28.067383)
+
 [node name="ForestLayer" parent="Hunting/Layers/Layer2" unique_id=896540419 instance=ExtResource("5_io07b")]
-transform = Transform3D(0.135, 0, 0, 0, 0.135, 0, 0, 0, 0.135, 0, 0, -25.63374)
+transform = Transform3D(0.135, 0, 0, 0, 0.135, 0, 0, 0, 0.135, -3.125, 0, -25.634)
 
 [node name="TownEntrance" parent="." unique_id=166290659 instance=ExtResource("2_xboel")]
 transform = Transform3D(1.83, 0, 0, 0, 1.83, 0, 0, 0, 1.83, 15.999237, 0.9467151, -24.59068)
@@ -1416,6 +1527,25 @@ transform = Transform3D(1.0000004, 0, 0, 0, 1.0000004, 0, 0, 0, 2.5479913, 0, 0,
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=933111413]
 environment = SubResource("Environment_wpere")
+
+[node name="town_sign" type="MeshInstance3D" parent="." unique_id=1988052711]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.174616, 0, -28.836275)
+mesh = SubResource("ArrayMesh_migfk")
+metadata/extras = {
+"poliigon_props": {}
+}
+
+[node name="Bushes_Hazel_04" parent="." unique_id=905679919 instance=ExtResource("22_wpere")]
+transform = Transform3D(5.272537, 0, 0, 0, 5.662947, 0, 0, 0, 6.458748, 16.116451, -10.532715, -47.61937)
+
+[node name="Bushes_02" parent="." unique_id=1784757428 instance=ExtResource("23_0y5mk")]
+transform = Transform3D(16.23, 0, 0, 0, 9.137, 0, 0, 0, 14.154064, -25.200819, 0.4814148, -48.460392)
+
+[node name="Bushes_04" parent="." unique_id=1596708901 instance=ExtResource("24_migfk")]
+transform = Transform3D(1.3024864, 0, 8.677682, 0, 5.771369, 0, -6.942549, 0, 1.6280134, -9.08683, 0, -50.004704)
+
+[node name="Bushes_03" parent="." unique_id=786010851 instance=ExtResource("25_rqp36")]
+transform = Transform3D(8.708366, 0, 0, 0, 8.512881, 0, 0, 0, 9.989158, 2.6234264, 0, -44.9151)
 
 [editable path="Hunting/Layers/Layer2/ForestLayer"]
 [editable path="TownEntrance"]

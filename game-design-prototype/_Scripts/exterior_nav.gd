@@ -20,8 +20,10 @@ func _ready() -> void:
 	if location == "homestead":
 		if start == "forest":
 			pos = Vector3(13, 1, 3)
-		elif start == "main menu":
-			pos = Vector3(-10, 1, 3)
+		elif start == "mainmenu" or start == "houseinterior":
+			pos = Vector3(-8.5, 1, 3)
+		elif start == "storehouseinterior":
+			pos = Vector3(0, 1, 3)
 	elif location == "forest":
 		if start == "homestead":
 			pos = Vector3(-16, 1, 3)
@@ -44,3 +46,7 @@ func _werewolf_transform(phase:int) -> void:
 		Werewolf.werewolf.global_position = Vector3(pos.x, pos.y + 1, pos.z)
 		
 		Player.player.queue_free()
+		
+		if LocationHandler.location == "town":
+			TownValues.update_fear(1)
+			TownValues.update_trust(-1)

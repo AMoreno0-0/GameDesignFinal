@@ -9,7 +9,7 @@ func _ready() -> void:
 	var rand_item:int
 	if LocationHandler.location == "butcher":
 		curr_shop = ButcherInfo.new()
-	elif LocationHandler.location == "general store":
+	elif LocationHandler.location == "generalstore":
 		curr_shop = GSInfo.new()
 	for child in get_children():
 		if name == "BuySell":
@@ -28,4 +28,5 @@ func _on_button_pressed(button_name:String) -> void:
 		"BuyButton":
 			print("bought")
 		"SellButton":
+			TownValues.update_trust(1)
 			print("sold")

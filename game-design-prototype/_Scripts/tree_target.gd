@@ -4,17 +4,17 @@ const meat = preload("res://_Scenes/WerewolfMeat.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	$CanvasLayer.visible = false
+	$PlaceMeat.visible = false
 	$Area3D/Hang.visible = false
-	$CanvasLayer/Raw.pressed.connect(_on_meat_button_pressed.bind("raw"))
-	$CanvasLayer/Smoked.pressed.connect(_on_meat_button_pressed.bind("smoked"))
-	$CanvasLayer/Brined.pressed.connect(_on_meat_button_pressed.bind("brined"))
-	$CanvasLayer/Salted.pressed.connect(_on_meat_button_pressed.bind("salted"))
+	$PlaceMeat/Raw.pressed.connect(_on_meat_button_pressed.bind("raw"))
+	$PlaceMeat/Smoked.pressed.connect(_on_meat_button_pressed.bind("smoked"))
+	$PlaceMeat/Brined.pressed.connect(_on_meat_button_pressed.bind("brined"))
+	$PlaceMeat/Salted.pressed.connect(_on_meat_button_pressed.bind("salted"))
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("interact") and $Area3D/Hang.visible == true:
-		$CanvasLayer.visible = true
+		$PlaceMeat.visible = true
 	
 #func hang_meat(size:int) -> void:
 
@@ -28,6 +28,7 @@ func _on_body_entered(body:Node3D) -> void:
 func _on_body_exited(body:Node3D) -> void:
 	if body.is_in_group("player"):
 		$Area3D/Hang.visible = false
+		$PlaceMeat.visible = false
 
 func _on_meat_button_pressed(type:String) -> void:
 	for item in PlayerInventory.inventory:
@@ -37,4 +38,5 @@ func _on_meat_button_pressed(type:String) -> void:
 			add_child(placed_meat)
 			var pos:Vector3 = Player.player.global_position
 			placed_meat.global_position = Vector3(pos.x, pos.y, pos.z - 2)
-			
+			if PlayerInventory.inventory[item][1] == 0:
+				$PlaceMeat.visible = false
