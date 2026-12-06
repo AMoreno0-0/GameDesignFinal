@@ -1,5 +1,5 @@
 extends Node
-var inventory:Dictionary
+var inventory:Dictionary = {"gold": 20} # Starting gold (for testing, may change later)
 signal inventory_updated(item_name: String, new_count: int)
 	
 func _add_item(item:Item):

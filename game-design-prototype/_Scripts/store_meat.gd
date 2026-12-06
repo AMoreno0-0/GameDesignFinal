@@ -1,0 +1,39 @@
+extends Node3D
+
+var hover:bool = false
+@export var meat_type:String
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	$AddMeat.visible = false
+	$AddMeat/MeatCount.visible = false
+	$OpenButton.visible = false
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("left_click") and $OpenButton.visible == false:
+		if hover:
+			$OpenButton.visible = true
+
+func _on_mouse_entered() -> void:
+	hover = true
+
+func _on_mouse_exited() -> void:
+	hover = false
+
+func _on_open_pressed() -> void:
+	if $OpenButton/Open.text == "Open":
+		$OpenButton/Open.text = "Close"
+		$AddMeat.visible = true
+		$AddMeat/MeatCount.visible = true
+	else:
+		$OpenButton.visible = false
+		$AddMeat.visible = false
+		$AddMeat/MeatCount.visible = false
+
+func _on_add_pressed() -> void:
+	for item in PlayerInventory.inventory:
+		if item == "raw" and PlayerInventory.inventory[item][1] > 0:
+			StorehouseInventory._add_item(Meat.new(meat_type, 2, false))
+			PlayerInventory._delete_item(Meat.new("raw", 2, false))
+			TickManager._start_meat_timer(item, "storehouse_inventory")
+			$AddMeat/MeatCount.text = meat_type[0].to_upper() + meat_type.substr(1) + " Meat: " + str(StorehouseInventory.inventory[meat_type][1])

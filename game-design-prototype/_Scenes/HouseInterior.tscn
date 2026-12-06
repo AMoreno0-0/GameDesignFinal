@@ -1,68 +1,271 @@
 [gd_scene format=3 uid="uid://hpb6o00a5wkq"]
 
 [ext_resource type="Script" uid="uid://cphh1mmje3r2e" path="res://_Scripts/homestead.gd" id="1_ipmjr"]
+[ext_resource type="PackedScene" uid="uid://dgfpjmoy8uxlr" path="res://Assets/interior__free__zappypixel/GLB format free/pot.03.glb" id="2_cx0bs"]
+[ext_resource type="PackedScene" uid="uid://dojrio83r4e7j" path="res://Assets/interior__free__zappypixel/FBX format free/stool.01.fbx" id="3_o5pch"]
+[ext_resource type="PackedScene" uid="uid://5jnxg11swbmi" path="res://Assets/interior__free__zappypixel/FBX format free/bowl.04.fbx" id="4_ix8q3"]
+[ext_resource type="PackedScene" uid="uid://d0oufxosq5f8y" path="res://Assets/interior__free__zappypixel/FBX format free/ladle.02.fbx" id="5_nvofk"]
+[ext_resource type="PackedScene" uid="uid://l7gpiorf0phr" path="res://Assets/interior__free__zappypixel/FBX format free/bottle.06.fbx" id="6_e4f58"]
+[ext_resource type="PackedScene" uid="uid://0s7pd41h0bq5" path="res://Assets/interior__free__zappypixel/FBX format free/table.01.fbx" id="7_51p1d"]
+[ext_resource type="PackedScene" uid="uid://4hy5q5b2dyeo" path="res://_Scenes/SceneExit.tscn" id="8_nvofk"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
-size = Vector2(119.5, 90)
+[sub_resource type="BoxMesh" id="BoxMesh_ipmjr"]
+size = Vector3(1, 1.3135376, 4.0112915)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
-size = Vector2(78, 65)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3nypu"]
+albedo_color = Color(0.2185728, 0.04872538, 0, 1)
 
-[node name="HouseInterior" type="Node2D" unique_id=1229902584]
+[sub_resource type="BoxMesh" id="BoxMesh_cx0bs"]
+size = Vector3(0.3320923, 2.7677002, 4.0129395)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+size = Vector3(1, 2.7677002, 1.6275635)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ipmjr"]
+albedo_color = Color(0.8476009, 0.2800963, 0.20621866, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_o5pch"]
+size = Vector3(0.73657227, 0.13256836, 1.2813721)
+
+[sub_resource type="BoxMesh" id="BoxMesh_57qmd"]
+size = Vector3(0.8347168, 0.3942871, 0.07745361)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cx0bs"]
+albedo_color = Color(0.4236668, 0.20261598, 0.07065479, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3nypu"]
+size = Vector3(0.8347168, 0.61206055, 0.07745361)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yf5fn"]
+size = Vector3(1, 1, 1.5921631)
+
+[sub_resource type="Sky" id="Sky_itrj8"]
+
+[sub_resource type="Environment" id="Environment_ipmjr"]
+background_mode = 1
+background_color = Color(0.30093226, 0.36785346, 0.50990057, 1)
+sky = SubResource("Sky_itrj8")
+ambient_light_source = 2
+ambient_light_color = Color(0.36516905, 0.3437405, 0.27985367, 1)
+ambient_light_energy = 0.12
+reflected_light_source = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ix8q3"]
+size = Vector3(3.50708, 2.6901855, 5.1896973)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yf5fn"]
+size = Vector3(1, 2.0141602, 0.17578125)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ix8q3"]
+transparency = 1
+albedo_color = Color(0.28235295, 0.11372549, 0.011764706, 1)
+
+[node name="HouseInterior" type="Node3D" unique_id=372684281]
 script = ExtResource("1_ipmjr")
 
-[node name="Polygon2D" type="Polygon2D" parent="." unique_id=713199882]
-position = Vector2(81, 3)
-color = Color(0.36980873, 0.24295369, 0.13971299, 1)
-polygon = PackedVector2Array(358, 109, 360, 413, 814, 413, 810, 106)
+[node name="Room" type="Node3D" parent="." unique_id=1239052187]
 
-[node name="Polygon2D2" type="Polygon2D" parent="." unique_id=547502160]
-color = Color(0.2971451, 0.19349757, 0.10665562, 1)
-polygon = PackedVector2Array(438, 113, 199, 232, 202, 559, 441, 413)
+[node name="Floor" type="MeshInstance3D" parent="Room" unique_id=302159477]
+transform = Transform3D(2.8200052, 1.0082607e-05, -0.7071683, -0.00035379414, 0.09892845, 5.5429104e-05, 2.8204958, 2.3277462e-06, 0.70704526, 0.13281223, 0.038886726, 0.5789286)
+mesh = SubResource("BoxMesh_ipmjr")
+surface_material_override/0 = SubResource("StandardMaterial3D_3nypu")
 
-[node name="Polygon2D3" type="Polygon2D" parent="." unique_id=1172629916]
-color = Color(0.2525515, 0.16012481, 0.0847728, 1)
-polygon = PackedVector2Array(201, 556, 441, 413, 892, 418, 740, 560)
+[node name="LeftWall" type="MeshInstance3D" parent="Room" unique_id=1724175980]
+transform = Transform3D(0.2906486, 0, -0.7071067, 0, 0.99999994, 0, 0.2906486, 0, 0.7071067, -1.2165332, 1.3838501, -0.7765776)
+mesh = SubResource("BoxMesh_cx0bs")
 
-[node name="Stove" type="Area2D" parent="." unique_id=2061902059]
-position = Vector2(329, 424)
+[node name="BackWall" type="MeshInstance3D" parent="Room" unique_id=1215729561]
+transform = Transform3D(2.828427, 0, -0.061518285, 0, 1.0029999, 0, 2.828427, 0, 0.061518285, 1.5095328, 1.3838501, -0.78471136)
+mesh = SubResource("BoxMesh_g4v7s")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Stove" unique_id=1587405447]
-position = Vector2(16.25, 23)
-shape = SubResource("RectangleShape2D_g4v7s")
+[node name="Bed" type="MeshInstance3D" parent="." unique_id=1425280043]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 1.3179626, 0.44197023, 1.4309459)
+material_override = SubResource("StandardMaterial3D_ipmjr")
+mesh = SubResource("BoxMesh_o5pch")
 
-[node name="ColorRect" type="ColorRect" parent="Stove" unique_id=1444858964]
-offset_left = -44.0
-offset_top = -23.0
-offset_right = 74.0
-offset_bottom = 70.0
-mouse_filter = 2
-color = Color(0.5449743, 0.54497427, 0.54497427, 1)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bed" unique_id=1296887007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0029661655, -0.13903809, 0.6835097)
+mesh = SubResource("BoxMesh_57qmd")
+surface_material_override/0 = SubResource("StandardMaterial3D_cx0bs")
 
-[node name="CookUI" type="CanvasLayer" parent="Stove" unique_id=626449469]
-visible = false
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Bed" unique_id=1266995295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0070667267, -0.030151367, -0.6850066)
+mesh = SubResource("BoxMesh_3nypu")
+surface_material_override/0 = SubResource("StandardMaterial3D_cx0bs")
 
-[node name="Button" type="Button" parent="Stove/CookUI" unique_id=1578347784]
-offset_left = 432.0
-offset_top = 403.0
-offset_right = 479.0
-offset_bottom = 434.0
+[node name="Area3D" type="Area3D" parent="Bed" unique_id=358144752]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bed/Area3D" unique_id=607855820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3841858e-07, 0, 0.006042242)
+shape = SubResource("BoxShape3D_yf5fn")
+
+[node name="SleepButton" type="CanvasLayer" parent="Bed" unique_id=762347307]
+
+[node name="Sleep" type="Button" parent="Bed/SleepButton" unique_id=741699301]
+offset_left = 738.0
+offset_top = 267.0
+offset_right = 788.0
+offset_bottom = 298.0
+text = "Sleep"
+metadata/_edit_use_anchors_ = true
+
+[node name="Label3D" type="Label3D" parent="Bed/SleepButton" unique_id=451872325]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=122254816]
+transform = Transform3D(1, 0, 0, 0, 0.9039653, 0.42760584, 0, -0.42760584, 0.9039653, 0, 2.4118795, 4.8054633)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=830602618]
+environment = SubResource("Environment_ipmjr")
+
+[node name="AreaLight3D" type="AreaLight3D" parent="." unique_id=420461431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0131872, 2.607935, 3.8496642)
+light_color = Color(0.6824519, 0.5914242, 0.4270227, 1)
+area_range = 532.434
+area_attenuation = -0.701
+
+[node name="Cauldron" parent="." unique_id=1168886251 instance=ExtResource("2_cx0bs")]
+transform = Transform3D(1.4036069, 0, 1.4036069, 0, 1.985, 0, -1.4036069, 0, 1.4036069, -1.7526088, 0, 0.54813886)
+
+[node name="CookButton" type="CanvasLayer" parent="Cauldron" unique_id=626449469]
+
+[node name="Cook" type="Button" parent="Cauldron/CookButton" unique_id=1578347784]
+offset_left = 382.0
+offset_top = 208.0
+offset_right = 429.0
+offset_bottom = 239.0
 text = "Cook"
+metadata/_edit_use_anchors_ = true
 
-[node name="Bed" type="Area2D" parent="." unique_id=311754086]
+[node name="Label3D" type="Label3D" parent="Cauldron/CookButton" unique_id=469607639]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Bed" unique_id=1346807252]
-position = Vector2(772, 466)
-shape = SubResource("RectangleShape2D_yf5fn")
+[node name="Area3D" type="Area3D" parent="Cauldron" unique_id=1851064913]
+transform = Transform3D(0, 0, -0.50377834, 0, 0.50377834, 0, 0.50377834, 0, 0, 0.0312528, 0.2316285, -0.05564028)
 
-[node name="ColorRect" type="ColorRect" parent="Bed" unique_id=2058660832]
-offset_left = 733.0
-offset_top = 435.0
-offset_right = 811.0
-offset_bottom = 500.0
-color = Color(1, 0, 0, 1)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cauldron/Area3D" unique_id=914022852]
+shape = SubResource("BoxShape3D_g4v7s")
 
-[connection signal="mouse_entered" from="Stove" to="." method="_on_stove_mouse_entered"]
-[connection signal="mouse_exited" from="Stove" to="." method="_on_stove_mouse_exited"]
-[connection signal="mouse_entered" from="Bed" to="." method="_on_bed_mouse_entered"]
-[connection signal="mouse_exited" from="Bed" to="." method="_on_bed_mouse_exited"]
+[node name="CookUI" type="CanvasLayer" parent="Cauldron" unique_id=353018593]
+
+[node name="Raw" type="Button" parent="Cauldron/CookUI" unique_id=867980387]
+offset_left = 433.0
+offset_top = 208.0
+offset_right = 478.33002
+offset_bottom = 239.0
+theme_override_font_sizes/font_size = 16
+text = "Raw"
+metadata/_edit_use_anchors_ = true
+
+[node name="Smoked" type="Button" parent="Cauldron/CookUI" unique_id=1231913687]
+offset_left = 432.0
+offset_top = 245.0
+offset_right = 510.81
+offset_bottom = 276.0
+theme_override_font_sizes/font_size = 16
+text = "Smoked"
+metadata/_edit_use_anchors_ = true
+
+[node name="Brined" type="Button" parent="Cauldron/CookUI" unique_id=1819968689]
+offset_left = 432.0
+offset_top = 282.0
+offset_right = 494.235
+offset_bottom = 313.0
+theme_override_font_sizes/font_size = 16
+text = "Brined"
+metadata/_edit_use_anchors_ = true
+
+[node name="Salted" type="Button" parent="Cauldron/CookUI" unique_id=9500980]
+offset_left = 432.0
+offset_top = 319.0
+offset_right = 494.25
+offset_bottom = 350.0
+theme_override_font_sizes/font_size = 16
+text = "Salted"
+metadata/_edit_use_anchors_ = true
+
+[node name="stool_01" parent="." unique_id=1350887137 instance=ExtResource("3_o5pch")]
+transform = Transform3D(0.615, 0, 0, 0, 0.615, 0, 0, 0, 0.615, -0.86920786, 0, 0.7475686)
+
+[node name="stool_02" parent="." unique_id=1460485994 instance=ExtResource("3_o5pch")]
+transform = Transform3D(0.615, 0, 0, 0, 0.615, 0, 0, 0, 0.615, 0.53252864, 0, -0.3318618)
+
+[node name="bowl_04" parent="." unique_id=2115835328 instance=ExtResource("4_ix8q3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7913959, 0.83815503, -0.768878)
+
+[node name="ladle_02" parent="." unique_id=1459231891 instance=ExtResource("5_nvofk")]
+transform = Transform3D(-0.41464424, 0, 0.2797776, 0, 0.62603885, 0, -0.26320753, 0, -0.44074804, 1.1331083, 0.84840584, -0.61995554)
+
+[node name="bottle_06" parent="." unique_id=1571553957 instance=ExtResource("6_e4f58")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6240587, 0.86154, -1.2124746)
+
+[node name="Table" parent="." unique_id=1943808617 instance=ExtResource("7_51p1d")]
+transform = Transform3D(0.4884208, 0, -0.35447967, 0, 0.6658936, 0, 0.4884208, 0, 0.35447967, 0.9080516, 0, -0.82522774)
+
+[node name="EatButton" type="CanvasLayer" parent="Table" unique_id=822287034]
+
+[node name="Eat" type="Button" parent="Table/EatButton" unique_id=16932576]
+offset_left = 681.0
+offset_top = 207.0
+offset_right = 728.0
+offset_bottom = 238.0
+text = "Eat"
+metadata/_edit_use_anchors_ = true
+
+[node name="Area3D" type="Area3D" parent="Table" unique_id=2010715001]
+transform = Transform3D(0, 0, -0.50377834, 0, 0.50377834, 0, 0.50377834, 0, 0, 0.0312528, 0.2316285, -0.05564028)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Table/Area3D" unique_id=478843534]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 1, 0.21203613, 1.2150748, 0.015258551)
+shape = SubResource("BoxShape3D_ix8q3")
+
+[node name="EatUI" type="CanvasLayer" parent="Table" unique_id=443399449]
+
+[node name="Big" type="Button" parent="Table/EatUI" unique_id=907145435]
+offset_left = 734.0
+offset_top = 206.0
+offset_right = 772.7
+offset_bottom = 237.0
+theme_override_font_sizes/font_size = 16
+text = "Big"
+metadata/_edit_use_anchors_ = true
+
+[node name="Small" type="Button" parent="Table/EatUI" unique_id=18944627]
+offset_left = 734.0
+offset_top = 244.0
+offset_right = 789.53
+offset_bottom = 275.0
+theme_override_font_sizes/font_size = 16
+text = "Small"
+metadata/_edit_use_anchors_ = true
+
+[node name="Door" type="MeshInstance3D" parent="." unique_id=223580659]
+transform = Transform3D(0.70710677, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.70710677, -0.9443603, 1.1127416, -0.97454524)
+mesh = SubResource("BoxMesh_yf5fn")
+surface_material_override/0 = SubResource("StandardMaterial3D_ix8q3")
+
+[node name="SceneExit" parent="Door" unique_id=663604600 instance=ExtResource("8_nvofk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.036438942, 0.010448337, -0.09438443)
+destination_name = "homestead"
+destination_scene = "uid://cmdx5mvhprmqa"
+
+[node name="CollisionShape2D" parent="Door/SceneExit" index="0" unique_id=1945269344]
+transform = Transform3D(1, 0, 0, 0, 2.0438304, 0, 0, 0, 1, 0, 0, 0)
+
+[connection signal="mouse_entered" from="Bed/Area3D" to="." method="_on_bed_mouse_entered"]
+[connection signal="mouse_exited" from="Bed/Area3D" to="." method="_on_bed_mouse_exited"]
+[connection signal="pressed" from="Bed/SleepButton/Sleep" to="." method="_on_sleep_pressed"]
+[connection signal="button_down" from="Cauldron/CookButton/Cook" to="." method="_on_cook_button_down"]
+[connection signal="mouse_entered" from="Cauldron/Area3D" to="." method="_on_cauldron_mouse_entered"]
+[connection signal="mouse_exited" from="Cauldron/Area3D" to="." method="_on_cauldron_mouse_exited"]
+[connection signal="button_down" from="Cauldron/CookUI/Raw" to="." method="_on_raw_button_down"]
+[connection signal="button_down" from="Cauldron/CookUI/Smoked" to="." method="_on_smoked_button_down"]
+[connection signal="button_down" from="Cauldron/CookUI/Brined" to="." method="_on_brined_button_down"]
+[connection signal="button_down" from="Cauldron/CookUI/Salted" to="." method="_on_salted_button_down"]
+[connection signal="pressed" from="Table/EatButton/Eat" to="." method="_on_eat_pressed"]
+[connection signal="mouse_entered" from="Table/Area3D" to="." method="_on_table_mouse_entered"]
+[connection signal="mouse_exited" from="Table/Area3D" to="." method="_on_table_mouse_exited"]
+[connection signal="pressed" from="Table/EatUI/Big" to="." method="_on_big_pressed"]
+[connection signal="pressed" from="Table/EatUI/Small" to="." method="_on_small_pressed"]
+
+[editable path="Door/SceneExit"]

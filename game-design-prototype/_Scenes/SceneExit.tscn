@@ -2,18 +2,14 @@
 
 [ext_resource type="Script" uid="uid://d2m8wbnle80we" path="res://_Scripts/scene_exit.gd" id="1_g2b7r"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_llj4y"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 
-[node name="SceneExit" type="Area2D" unique_id=36798204]
+[node name="SceneExit" type="Area3D" unique_id=663604600]
 script = ExtResource("1_g2b7r")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=961688744]
-shape = SubResource("RectangleShape2D_llj4y")
+[node name="CollisionShape2D" type="CollisionShape3D" parent="." unique_id=1945269344]
+shape = SubResource("BoxShape3D_g4v7s")
 
-[node name="Enter" type="Label" parent="." unique_id=178338981]
-z_index = 5
-offset_right = 40.0
-offset_bottom = 23.0
-theme_override_font_sizes/font_size = 32
+[node name="Enter" type="Label3D" parent="." unique_id=392180680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66281843, -0.5016389)
 text = "Press [E] to Enter"
-horizontal_alignment = 1

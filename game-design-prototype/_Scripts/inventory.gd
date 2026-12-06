@@ -2,21 +2,26 @@ extends CanvasLayer
 
 func _ready() -> void:
 	PlayerInventory.inventory_updated.connect(_on_inventory_updated)
+	
+	# Displays the starting amount of gold on game start (for testing, may change later)
+	for item_name in PlayerInventory.inventory:
+		_on_inventory_updated(item_name, PlayerInventory.inventory[item_name])
 
 func _on_inventory_updated(item_name: String, count: int) -> void:
-	var count_str := str(count)
 	match item_name:
+		"gold":
+			$Gold.text = "Gold: " + str(count)
 		"raw":
-			$RawMeat.text = "Raw Meat: " + count_str
+			$RawMeat.text = "Raw Meat: " + str(count)
 		"smoked":
-			$SmokedMeat.text = "Smoked Meat: " + count_str
+			$SmokedMeat.text = "Smoked Meat: " + str(count)
 		"brined":
-			$BrinedMeat.text = "Brined Meat: " + count_str
+			$BrinedMeat.text = "Brined Meat: " + str(count)
 		"salted":
-			$SaltedMeat.text = "Salted Meat: " + count_str
+			$SaltedMeat.text = "Salted Meat: " + str(count)
 		"cooked":
-			$CookedMeat.text = "Cooked Meat: " + count_str
+			$CookedMeat.text = "Cooked Meat: " + str(count)
 		"salt":
-			$Salt.text = "Salt: " + count_str
+			$Salt.text = "Salt: " + str(count)
 		"brine":
-			$Brine.text = "Brine: " + count_str
+			$Brine.text = "Brine: " + str(count)

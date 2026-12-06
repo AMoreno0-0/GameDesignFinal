@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://bxl3sxb87ekig"]
+
+[ext_resource type="Script" uid="uid://cie2xck5x5342" path="res://_Scripts/store_meat.gd" id="1_oaond"]
+[ext_resource type="ArrayMesh" uid="uid://b3i667brg4tjr" path="res://Assets/LowPolyRiversideTown_v1.0/LowPolyRiversideTown_v1.0/OBJ/barrel_stack.obj" id="1_rqpoq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oaond"]
+size = Vector3(1.5425415, 1.7487793, 1)
+
+[node name="BrineBarrels" type="Node3D" unique_id=1731542221]
+script = ExtResource("1_oaond")
+meat_type = "brined"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1549282885]
+mesh = ExtResource("1_rqpoq")
+
+[node name="OpenButton" type="CanvasLayer" parent="." unique_id=708423472]
+
+[node name="Open" type="Button" parent="OpenButton" unique_id=1587952349]
+offset_left = 382.0
+offset_top = 208.0
+offset_right = 429.0
+offset_bottom = 239.0
+text = "Open"
+metadata/_edit_use_anchors_ = true
+
+[node name="barrel" type="Area3D" parent="." unique_id=1097171118]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="barrel" unique_id=2045070482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.017913818, 0.8253398, 0)
+shape = SubResource("BoxShape3D_oaond")
+
+[node name="AddMeat" type="CanvasLayer" parent="." unique_id=1464490969]
+
+[node name="MeatCount" type="Label3D" parent="AddMeat" unique_id=1565755625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5466785, 1.7686304, 0)
+text = "Brined Meat:"
+
+[node name="Add" type="Button" parent="AddMeat" unique_id=292310606]
+offset_left = 350.0
+offset_top = 210.0
+offset_right = 433.0
+offset_bottom = 241.0
+text = "Add Meat"
+metadata/_edit_use_anchors_ = true
+
+[connection signal="button_down" from="OpenButton/Open" to="." method="_on_open_button_down"]
+[connection signal="pressed" from="OpenButton/Open" to="." method="_on_open_pressed"]
+[connection signal="mouse_entered" from="barrel" to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="barrel" to="." method="_on_mouse_exited"]
+[connection signal="pressed" from="AddMeat/Add" to="." method="_on_add_pressed"]

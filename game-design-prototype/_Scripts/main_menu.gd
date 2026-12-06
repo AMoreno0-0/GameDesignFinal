@@ -1,7 +1,9 @@
 extends CanvasLayer
 
 func _on_start_button_button_down() -> void:
-	TimerGlobal.start_timer(1.0)
+	TickManager.start()   # starts the game clock (speed: TickManager's test_mode)
+	LocationHandler.start = "mainmenu"
+	LocationHandler.location = "homestead"
 	get_tree().change_scene_to_file("res://_Scenes/Homestead.tscn")
 
 func _on_quit_button_button_down() -> void:
