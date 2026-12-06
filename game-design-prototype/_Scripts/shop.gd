@@ -64,15 +64,19 @@ func _select_slot(index:int) -> void:
 
 func _refresh() -> void:
 	sell_items.clear()
+	
 	for key in PlayerInventory.inventory:
 		var entry:Array = PlayerInventory.inventory[key]
 		var item:Item = entry[0]
 		if entry[1] > 0 and item.price > 0 and ((curr_shop is ButcherInfo and item is Meat) or (curr_shop is GSInfo and item is Preservative)):
 			sell_items.append(item)
+			
 	var items:Array[Item] = sell_items if selling else slot_items
+	
 	if page * slots.size() >= items.size():
 		page = 0
 		selected_index = -1
+		
 	for i in range(slots.size()):
 		var index:int = page * slots.size() + i
 		var slot:Button = slots[i]
@@ -86,6 +90,7 @@ func _refresh() -> void:
 			if item is Meat:
 				title += " (Large)" if item.size == 2 else " (Small)"
 			slot.text = "%s: %d gold" % [title, item.price]
+			
 	next_button.visible = items.size() > slots.size()
 	status.text = ("Select owned item, then Sell" if selling else "Select merchandise, then Buy") + " | Gold: " + str(PlayerInventory.inventory["gold"][1])
 
@@ -102,6 +107,7 @@ func _inventory_changed(_item_name:String, _count:int) -> void:
 
 func _on_button_pressed(button_name:String) -> void:
 	var wants_sell:bool = button_name == "SellButton"
+	
 	if wants_sell != selling:
 		selling = wants_sell
 		page = 0
@@ -109,13 +115,18 @@ func _on_button_pressed(button_name:String) -> void:
 		selection = ""
 		_refresh()
 		return
+		
 	if selected_index < 0:
 		return
+		
 	var items:Array[Item] = sell_items if selling else slot_items
 	var index:int = page * slots.size() + selected_index
+	
 	if index >= items.size():
 		return
+		
 	var item:Item = items[index]
+	
 	if selling:
 		if PlayerInventory._sell_item(item):
 			TownValues.update_trust(1)
