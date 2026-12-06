@@ -4,6 +4,7 @@ var info:ShopInfo
 var inventory:Array[String]
 var selection:String
 var curr_shop:ShopInfo
+
 var slot_items:Array[Item] = []
 var slots:Array[Button] = []
 var selected_index:int = -1
@@ -14,22 +15,25 @@ var next_button:Button
 var status:Label
 
 func _ready() -> void:
-	# Both layers retain this script; only BuySell controls transactions.
+	
 	if name != "BuySell":
 		return
+		
 	if LocationHandler.location == "butcher" or get_parent().name == "ButcherInterior":
 		curr_shop = ButcherInfo.new()
 	elif LocationHandler.location == "generalstore" or get_parent().name == "GeneralStoreInterior":
 		curr_shop = GSInfo.new()
 	else:
 		return
+		
 	for child in get_children():
 		if child is Button:
 			child.pressed.connect(_on_button_pressed.bind(String(child.name)))
 	var merchandise:Array[Item] = curr_shop.possible_inventory
-	# Animals have zero prices; offer raw meat without changing ButcherInfo.
+	
 	if curr_shop is ButcherInfo:
 		merchandise = [Meat.new("raw", 1, false), Meat.new("raw", 2, false)]
+		
 	for child in get_parent().get_node("ColorRect/Inventory").get_children():
 		if child is Button:
 			var rand_item:int = randi_range(0, merchandise.size() - 1)
@@ -40,6 +44,7 @@ func _ready() -> void:
 			child.add_theme_font_size_override("font_size", 20)
 			child.toggle_mode = true
 			child.pressed.connect(_select_slot.bind(slots.size() - 1))
+			
 	status = Label.new()
 	status.position = Vector2(35, 480)
 	add_child(status)
@@ -116,7 +121,6 @@ func _on_button_pressed(button_name:String) -> void:
 			TownValues.update_trust(1)
 			status.text = "Sold " + item.name
 	else:
-		# New object for each purchase, especially for meat timers.
 		var purchased:Item
 		if item is Meat:
 			purchased = Meat.new(item.name, item.size, item.hunted)

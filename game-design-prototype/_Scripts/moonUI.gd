@@ -41,8 +41,8 @@ func _ready() -> void:
 	$Calendar/Full.position = $Calendar/FullMarker.position
 	$Calendar.visible = false
   
-  ###
-  clock_label = _get_or_make_label("Clock", Rect2(610, 6, 380, 50), 40)
+  	###
+	clock_label = _get_or_make_label("Clock", Rect2(610, 6, 380, 50), 40)
 	countdown_label = _get_or_make_label("Countdown", Rect2(560, 54, 430, 36), 26)
 	TickManager.time_changed.connect(_on_time_changed)
 	TickManager.phase_updated.connect(_on_phase_updated)
