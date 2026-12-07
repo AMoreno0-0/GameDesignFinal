@@ -25,3 +25,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		leaving = true
 		LocationHandler.change_location("town", "res://_Scenes/Town.tscn")
 		get_viewport().set_input_as_handled()
+
+func _on_leave_pressed() -> void:
+	LocationHandler.change_location("town", "res://_Scenes/Town.tscn")

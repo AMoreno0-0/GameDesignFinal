@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://fvh66oohjysa"]
 
 [ext_resource type="Script" uid="uid://c2fth4tro58vy" path="res://_Scripts/player_controller.gd" id="1_k40lu"]
-[ext_resource type="PackedScene" path="res://Assets/Characters/Rogue/Rogue.glb" id="2_rogue"]
-[ext_resource type="Script" path="res://_Scripts/player_visual.gd" id="3_visual"]
+[ext_resource type="PackedScene" uid="uid://diunxbgthx1vl" path="res://Assets/Characters/Rogue/Rogue.glb" id="2_rogue"]
+[ext_resource type="Script" uid="uid://kg74tsqo5iwn" path="res://_Scripts/player_visual.gd" id="3_visual"]
 [ext_resource type="AnimationLibrary" path="res://Assets/Characters/Rogue/rogue_locomotion.tres" id="4_animations"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
@@ -17,19 +17,16 @@ deceleration = 100000
 transform = Transform3D(0.34, 0, 0, 0, 0.34, 0, 0, 0, 0.34, 0, -0.17507741, 0)
 shape = SubResource("BoxShape3D_g4v7s")
 
-[node name="Visual" type="Node3D" parent="."]
-position = Vector3(0, -0.3450774, 0)
-scale = Vector3(0.2, 0.2, 0.2)
+[node name="Visual" type="Node3D" parent="." unique_id=2005489690]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, -0.3450774, 0)
 script = ExtResource("3_visual")
 
-[node name="Rogue" parent="Visual" instance=ExtResource("2_rogue")]
+[node name="Rogue" parent="Visual" unique_id=1181451342 instance=ExtResource("2_rogue")]
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Visual"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Visual" unique_id=1162612876]
 root_node = NodePath("../Rogue")
-libraries = {
-&"": ExtResource("4_animations")
-}
-autoplay = "Idle_A"
+libraries/ = ExtResource("4_animations")
+autoplay = &"Idle_A"
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1616056260]
 transform = Transform3D(1, 0, 0, 0, 0.97329915, 0.2295405, 0, -0.2295405, 0.97329915, 0, 0.35932574, 1.2257297)

@@ -1,19 +1,18 @@
 [gd_scene format=3 uid="uid://c3alf0jtf63qo"]
 
-[ext_resource type="Script" path="res://_Scripts/shop_interior.gd" id="1_1hhsj"]
-[ext_resource type="PackedScene" path="res://Assets/interior__free__zappypixel/GLB format free/table.01.glb" id="2_7ibsl"]
-[ext_resource type="PackedScene" path="res://Assets/interior__free__zappypixel/GLB format free/shelf.01.glb" id="3_8kud4"]
-[ext_resource type="PackedScene" path="res://Assets/interior__free__zappypixel/GLB format free/bottle.02.glb" id="4_xs07x"]
-[ext_resource type="PackedScene" path="res://Assets/interior__free__zappypixel/GLB format free/box.05.glb" id="5_qu28i"]
-[ext_resource type="PackedScene" path="res://Assets/interior__free__zappypixel/GLB format free/pot.03.glb" id="6_ayoyb"]
-[ext_resource type="PackedScene" path="res://Assets/interior__free__zappypixel/GLB format free/bottle.06.glb" id="7_phvhd"]
-[ext_resource type="PackedScene" path="res://Assets/interior__free__zappypixel/GLB format free/paper.01.glb" id="8_2230u"]
-[ext_resource type="PackedScene" path="res://Assets/interior__free__zappypixel/GLB format free/bowl.04.glb" id="9_g77dd"]
-[ext_resource type="PackedScene" path="res://Assets/interior__free__zappypixel/GLB format free/candlestick.01.glb" id="10_8x5l2"]
-[ext_resource type="PackedScene" path="res://Assets/Characters/Shopkeepers/Mage.glb" id="11_nln12"]
-[ext_resource type="AnimationLibrary" path="res://Assets/Characters/Rogue/rogue_locomotion.tres" id="12_1f8j5"]
-
+[ext_resource type="Script" uid="uid://csj3lgm8qa72f" path="res://_Scripts/shop_interior.gd" id="1_1hhsj"]
 [ext_resource type="Script" uid="uid://craijbyetnk5y" path="res://_Scripts/shop.gd" id="1_xeqv5"]
+[ext_resource type="PackedScene" uid="uid://bt2ybac4ad74q" path="res://Assets/interior__free__zappypixel/GLB format free/table.01.glb" id="2_7ibsl"]
+[ext_resource type="PackedScene" uid="uid://dkejrev1lbe5q" path="res://Assets/interior__free__zappypixel/GLB format free/shelf.01.glb" id="3_8kud4"]
+[ext_resource type="PackedScene" uid="uid://buncltqm4lml6" path="res://Assets/interior__free__zappypixel/GLB format free/bottle.02.glb" id="4_xs07x"]
+[ext_resource type="PackedScene" uid="uid://cbhoov6s81d6k" path="res://Assets/interior__free__zappypixel/GLB format free/box.05.glb" id="5_qu28i"]
+[ext_resource type="PackedScene" uid="uid://dgfpjmoy8uxlr" path="res://Assets/interior__free__zappypixel/GLB format free/pot.03.glb" id="6_ayoyb"]
+[ext_resource type="PackedScene" uid="uid://cxn47t8y8227o" path="res://Assets/interior__free__zappypixel/GLB format free/bottle.06.glb" id="7_phvhd"]
+[ext_resource type="PackedScene" uid="uid://dtv5bwu0572ew" path="res://Assets/interior__free__zappypixel/GLB format free/paper.01.glb" id="8_2230u"]
+[ext_resource type="PackedScene" uid="uid://drt3xqhimhr6" path="res://Assets/interior__free__zappypixel/GLB format free/bowl.04.glb" id="9_g77dd"]
+[ext_resource type="PackedScene" uid="uid://csqnt7u4yuq1m" path="res://Assets/interior__free__zappypixel/GLB format free/candlestick.01.glb" id="10_8x5l2"]
+[ext_resource type="PackedScene" uid="uid://cc2ljpyu3sw5d" path="res://Assets/Characters/Shopkeepers/Mage.glb" id="11_nln12"]
+[ext_resource type="AnimationLibrary" path="res://Assets/Characters/Rogue/rogue_locomotion.tres" id="12_1f8j5"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wrck4"]
 albedo_color = Color(0.32941177, 0.27450982, 0.22745098, 1)
@@ -250,7 +249,7 @@ mesh = SubResource("BoxMesh_dkiq6")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 2.7, -2.72)
 mesh = SubResource("BoxMesh_66sib")
 
-[node name="Counter" type="Node3D" parent="." unique_id=1367277443 instance=ExtResource("2_7ibsl")]
+[node name="Counter" parent="." unique_id=1367277443 instance=ExtResource("2_7ibsl")]
 transform = Transform3D(2.157378, 0, 0, 0, 0.8437898, 0, 0, 0, 0.8765526, -0.9873591, -3.0176275e-07, 0.15000007)
 
 [node name="CounterFront" type="MeshInstance3D" parent="." unique_id=1001552491]
@@ -285,10 +284,10 @@ mesh = SubResource("BoxMesh_xa87s")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.49, 0.73)
 mesh = SubResource("BoxMesh_dwdk3")
 
-[node name="LeftShelf" type="Node3D" parent="." unique_id=973302144 instance=ExtResource("3_8kud4")]
+[node name="LeftShelf" parent="." unique_id=973302144 instance=ExtResource("3_8kud4")]
 transform = Transform3D(1.0469946, 0, 0, 0, 6.8572783, 0, 0, 0, 1.4188224, -3.3, -2.0436282e-07, -2.7902915)
 
-[node name="RightShelf" type="Node3D" parent="." unique_id=1820591589 instance=ExtResource("3_8kud4")]
+[node name="RightShelf" parent="." unique_id=1820591589 instance=ExtResource("3_8kud4")]
 transform = Transform3D(1.0469946, 0, 0, 0, 6.8572783, 0, 0, 0, 1.4188224, 2.35, -2.0436282e-07, -2.7902915)
 
 [node name="LeftDisplayShelf" type="MeshInstance3D" parent="." unique_id=1067112545]
@@ -299,49 +298,49 @@ mesh = SubResource("BoxMesh_rcl0l")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35, 1.4, -2.2)
 mesh = SubResource("BoxMesh_gkd1e")
 
-[node name="ShelfGoods" type="Node3D" parent="." unique_id=1596053789 instance=ExtResource("4_xs07x")]
+[node name="ShelfGoods" parent="." unique_id=1596053789 instance=ExtResource("4_xs07x")]
 transform = Transform3D(0.7397305, 0, 0, 0, 0.9869919, 0, 0, 0, 0.72118384, -3.7999837, 1.4516909, -2.2)
 
-[node name="@Node3D@51" type="Node3D" parent="." unique_id=1921288678 instance=ExtResource("4_xs07x")]
+[node name="@Node3D@51" parent="." unique_id=1921288678 instance=ExtResource("4_xs07x")]
 transform = Transform3D(0.7397305, 0, 0, 0, 0.9869919, 0, 0, 0, 0.72118384, -3.2999837, 1.4516909, -2.2)
 
-[node name="@Node3D@52" type="Node3D" parent="." unique_id=268385926 instance=ExtResource("4_xs07x")]
+[node name="@Node3D@52" parent="." unique_id=268385926 instance=ExtResource("4_xs07x")]
 transform = Transform3D(0.7397305, 0, 0, 0, 0.9869919, 0, 0, 0, 0.72118384, -2.7999837, 1.4516909, -2.2)
 
-[node name="@Node3D@53" type="Node3D" parent="." unique_id=515381500 instance=ExtResource("4_xs07x")]
+[node name="@Node3D@53" parent="." unique_id=515381500 instance=ExtResource("4_xs07x")]
 transform = Transform3D(0.7397305, 0, 0, 0, 0.9869919, 0, 0, 0, 0.72118384, 1.8500162, 1.4516909, -2.2)
 
-[node name="@Node3D@54" type="Node3D" parent="." unique_id=1379167066 instance=ExtResource("4_xs07x")]
+[node name="@Node3D@54" parent="." unique_id=1379167066 instance=ExtResource("4_xs07x")]
 transform = Transform3D(0.7397305, 0, 0, 0, 0.9869919, 0, 0, 0, 0.72118384, 2.350016, 1.4516909, -2.2)
 
-[node name="@Node3D@55" type="Node3D" parent="." unique_id=2015496922 instance=ExtResource("4_xs07x")]
+[node name="@Node3D@55" parent="." unique_id=2015496922 instance=ExtResource("4_xs07x")]
 transform = Transform3D(0.7397305, 0, 0, 0, 0.9869919, 0, 0, 0, 0.72118384, 2.850016, 1.4516909, -2.2)
 
-[node name="StockCrate" type="Node3D" parent="." unique_id=2039582521 instance=ExtResource("5_qu28i")]
+[node name="StockCrate" parent="." unique_id=2039582521 instance=ExtResource("5_qu28i")]
 transform = Transform3D(0.7645685, 0, 0, 0, 1.6407999, 0, 0, 0, 1.0817364, -3.9980364, 0, -0.9282233)
 
-[node name="StackedCrate" type="Node3D" parent="." unique_id=330062971 instance=ExtResource("5_qu28i")]
+[node name="StackedCrate" parent="." unique_id=330062971 instance=ExtResource("5_qu28i")]
 transform = Transform3D(0.62964463, 0, 0, 0, 1.2032533, 0, 0, 0, 0.87891084, -3.9983828, 0.75, -0.92293143)
 
-[node name="CounterPot" type="Node3D" parent="." unique_id=1764414867 instance=ExtResource("6_ayoyb")]
+[node name="CounterPot" parent="." unique_id=1764414867 instance=ExtResource("6_ayoyb")]
 transform = Transform3D(0.90661, 0, 0, 0, 1.2062614, 0, 0, 0, 0.9124572, 0.6025731, 1.0814964, 0.10433962)
 
-[node name="CounterBottle" type="Node3D" parent="." unique_id=1086412521 instance=ExtResource("7_phvhd")]
+[node name="CounterBottle" parent="." unique_id=1086412521 instance=ExtResource("7_phvhd")]
 transform = Transform3D(1.5037863, 0, 0, 0, 1.4406275, 0, 0, 0, 1.4301857, 1.0499971, 1.08, 0.1)
 
-[node name="Ledger" type="Node3D" parent="." unique_id=324625864 instance=ExtResource("8_2230u")]
+[node name="Ledger" parent="." unique_id=324625864 instance=ExtResource("8_2230u")]
 transform = Transform3D(0.9344123, 0, 0, 0, 0.23657387, 0, 0, 0, 0.6700164, -1.8015655, 1.0904057, 0.32370958)
 
-[node name="CounterBowl" type="Node3D" parent="." unique_id=2146246984 instance=ExtResource("9_g77dd")]
+[node name="CounterBowl" parent="." unique_id=2146246984 instance=ExtResource("9_g77dd")]
 transform = Transform3D(0.8102775, 0, 0, 0, 2.08324, 0, 0, 0, 0.72024673, -2.65, 1.09, 0.15)
 
-[node name="Candle" type="Node3D" parent="." unique_id=6026614 instance=ExtResource("10_8x5l2")]
+[node name="Candle" parent="." unique_id=6026614 instance=ExtResource("10_8x5l2")]
 transform = Transform3D(0.51498514, 0, 0, 0, 1.1286491, 0, 0, 0, 0.5543264, -3.0929027, 1.08, 0.1)
 
 [node name="Shopkeeper" type="Node3D" parent="." unique_id=2119107099]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.35, -0.85)
 
-[node name="Model" type="Node3D" parent="Shopkeeper" unique_id=2145488037 instance=ExtResource("11_nln12")]
+[node name="Model" parent="Shopkeeper" unique_id=2145488037 instance=ExtResource("11_nln12")]
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Shopkeeper" unique_id=9199460]
 root_node = NodePath("../Model")
@@ -372,7 +371,6 @@ script = ExtResource("1_xeqv5")
 
 [node name="BuyButton" type="Button" parent="BuySell" unique_id=1117872646]
 anchors_preset = -1
-anchor_right = 0.0
 offset_left = 33.0
 offset_top = 542.0
 offset_right = 253.0
@@ -382,7 +380,6 @@ text = "Buy"
 
 [node name="SellButton" type="Button" parent="BuySell" unique_id=1083476413]
 anchors_preset = -1
-anchor_right = 0.0
 offset_left = 303.0
 offset_top = 542.0
 offset_right = 523.0
@@ -402,44 +399,52 @@ script = ExtResource("1_xeqv5")
 
 [node name="Slot1" type="Button" parent="ColorRect/Inventory" unique_id=322989444]
 anchors_preset = -1
-anchor_right = 0.0
 offset_left = 900.0
 offset_top = 153.0
 offset_right = 1110.0
 offset_bottom = 243.0
 theme_override_font_sizes/font_size = 28
-text_overrun_behavior = 3
 text = "Slot1"
+text_overrun_behavior = 3
 
 [node name="Slot2" type="Button" parent="ColorRect/Inventory" unique_id=1538850706]
 anchors_preset = -1
-anchor_right = 0.0
 offset_left = 900.0
 offset_top = 271.0
 offset_right = 1110.0
 offset_bottom = 361.0
 theme_override_font_sizes/font_size = 28
-text_overrun_behavior = 3
 text = "Slot2"
+text_overrun_behavior = 3
 
 [node name="Slot3" type="Button" parent="ColorRect/Inventory" unique_id=1487375139]
 anchors_preset = -1
-anchor_right = 0.0
 offset_left = 900.0
 offset_top = 389.0
 offset_right = 1110.0
 offset_bottom = 479.0
 theme_override_font_sizes/font_size = 28
-text_overrun_behavior = 3
 text = "Slot3"
+text_overrun_behavior = 3
 
 [node name="Slot4" type="Button" parent="ColorRect/Inventory" unique_id=175884056]
 anchors_preset = -1
-anchor_right = 0.0
 offset_left = 900.0
 offset_top = 507.0
 offset_right = 1110.0
 offset_bottom = 597.0
 theme_override_font_sizes/font_size = 28
-text_overrun_behavior = 3
 text = "Slot4"
+text_overrun_behavior = 3
+
+[node name="Leave" type="CanvasLayer" parent="." unique_id=818570442]
+
+[node name="Leave" type="Button" parent="Leave" unique_id=464793085]
+offset_left = 23.0
+offset_top = 15.0
+offset_right = 166.0
+offset_bottom = 90.0
+theme_override_font_sizes/font_size = 48
+text = "Leave"
+
+[connection signal="pressed" from="Leave/Leave" to="." method="_on_leave_pressed"]
