@@ -19,11 +19,6 @@
 [ext_resource type="Texture2D" uid="uid://t7nf12dgo31o" path="res://Assets/Meat/salted.png" id="17_3v3sl"]
 [ext_resource type="Texture2D" uid="uid://dbxc7v6vumy35" path="res://Assets/Meat/smoked.png" id="18_s6y40"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
-size = Vector2(39.891243, 40.210533)
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s8xrf"]
 bg_color = Color(0.6627451, 0.6627451, 0.6627451, 1)
 corner_radius_top_left = 4
@@ -45,9 +40,16 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(39.891243, 40.210533)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+
 [node name="Ui" type="Node2D" unique_id=558917484]
+visible = false
 
 [node name="MainUI" type="Node2D" parent="." unique_id=333046257]
+visible = false
 
 [node name="Pause Menu" type="CanvasLayer" parent="MainUI" unique_id=1624243014]
 visible = false
@@ -92,6 +94,7 @@ theme_override_font_sizes/font_size = 58
 text = "Quit"
 
 [node name="Map" type="CanvasLayer" parent="MainUI" unique_id=2049895931]
+visible = false
 
 [node name="MapButton" type="Button" parent="MainUI/Map" unique_id=1370039175]
 offset_left = 16.0
@@ -102,12 +105,99 @@ theme_override_font_sizes/font_size = 50
 text = "Map"
 
 [node name="Inventory" type="CanvasLayer" parent="MainUI" unique_id=841404417]
+visible = false
 script = ExtResource("4_ildp1")
 
-[node name="Hunger" type="CanvasLayer" parent="MainUI" unique_id=884456469]
-script = ExtResource("5_apbyn")
+[node name="Gold" type="RichTextLabel" parent="MainUI/Inventory" unique_id=605232833]
+offset_left = 22.0
+offset_top = 170.0
+offset_right = 318.725
+offset_bottom = 249.42
+scale = Vector2(0.7, 0.7)
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 30
+text = "Gold:"
+
+[node name="RawMeat" type="RichTextLabel" parent="MainUI/Inventory" unique_id=1119902859]
+offset_left = 23.0
+offset_top = 206.0
+offset_right = 319.725
+offset_bottom = 285.41998
+scale = Vector2(0.7, 0.7)
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 30
+text = "Raw Meat:"
+
+[node name="SmokedMeat" type="RichTextLabel" parent="MainUI/Inventory" unique_id=525413115]
+offset_left = 23.0
+offset_top = 241.0
+offset_right = 319.725
+offset_bottom = 320.41998
+scale = Vector2(0.7, 0.7)
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 30
+text = "Smoked Meat:"
+
+[node name="BrinedMeat" type="RichTextLabel" parent="MainUI/Inventory" unique_id=441467548]
+offset_left = 23.0
+offset_top = 283.00003
+offset_right = 319.725
+offset_bottom = 362.42
+scale = Vector2(0.7, 0.7)
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 30
+text = "Brined Meat:"
+
+[node name="SaltedMeat" type="RichTextLabel" parent="MainUI/Inventory" unique_id=1556887747]
+offset_left = 23.0
+offset_top = 322.0
+offset_right = 319.725
+offset_bottom = 401.41998
+scale = Vector2(0.7, 0.7)
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 30
+text = "Salted Meat:"
+
+[node name="CookedMeat" type="RichTextLabel" parent="MainUI/Inventory" unique_id=665680983]
+offset_left = 22.0
+offset_top = 360.0
+offset_right = 318.725
+offset_bottom = 439.41998
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 21
+text = "Cooked Meat: "
+
+[node name="Salt" type="RichTextLabel" parent="MainUI/Inventory" unique_id=1438933719]
+offset_left = 25.0
+offset_top = 394.0
+offset_right = 225.0
+offset_bottom = 454.0
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 21
+text = "Salt:"
+
+[node name="Brine" type="RichTextLabel" parent="MainUI/Inventory" unique_id=1542726980]
+offset_left = 23.0
+offset_top = 429.0
+offset_right = 319.72504
+offset_bottom = 508.41998
+scale = Vector2(0.7, 0.7)
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 30
+text = "Brine:"
+
+[node name="Firewood" type="RichTextLabel" parent="MainUI/Inventory" unique_id=1803716749]
+offset_left = 23.0
+offset_top = 463.0
+offset_right = 319.72504
+offset_bottom = 542.4199
+scale = Vector2(0.7, 0.7)
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 30
+text = "Hunger:"
 
 [node name="TownValues" type="CanvasLayer" parent="MainUI" unique_id=1262821120]
+visible = false
 script = ExtResource("5_npgfv")
 
 [node name="Fear" type="RichTextLabel" parent="MainUI/TownValues" unique_id=603665939]
@@ -130,105 +220,32 @@ mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 30
 text = "Trust:"
 
-[node name="Node2D_Inventory#Gold" type="RichTextLabel" parent="." unique_id=605232833]
-offset_left = 22.0
-offset_top = 170.0
-offset_right = 318.725
-offset_bottom = 249.42
-scale = Vector2(0.7, 0.7)
-mouse_filter = 2
-theme_override_font_sizes/normal_font_size = 30
-text = "Gold:"
+[node name="Hunger" type="Node2D" parent="MainUI" unique_id=1334882063]
+script = ExtResource("5_apbyn")
 
-[node name="Node2D_Inventory#RawMeat" type="RichTextLabel" parent="." unique_id=1119902859]
+[node name="HungerBar" type="ProgressBar" parent="MainUI/Hunger" unique_id=1109884190]
+custom_minimum_size = Vector2(250, 24)
 offset_left = 23.0
-offset_top = 206.0
-offset_right = 319.725
-offset_bottom = 285.41998
-scale = Vector2(0.7, 0.7)
-mouse_filter = 2
-theme_override_font_sizes/normal_font_size = 30
-text = "Raw Meat:"
+offset_top = 104.0
+offset_right = 273.0
+offset_bottom = 131.0
+theme_override_styles/background = SubResource("StyleBoxFlat_s8xrf")
+theme_override_styles/fill = SubResource("StyleBoxFlat_l54ta")
+value = 100.0
+show_percentage = false
 
-[node name="Node2D_Inventory#SmokedMeat" type="RichTextLabel" parent="." unique_id=525413115]
-offset_left = 23.0
-offset_top = 241.0
-offset_right = 319.725
-offset_bottom = 320.41998
-scale = Vector2(0.7, 0.7)
-mouse_filter = 2
-theme_override_font_sizes/normal_font_size = 30
-text = "Smoked Meat:"
-
-[node name="Node2D_Inventory#BrinedMeat" type="RichTextLabel" parent="." unique_id=441467548]
-offset_left = 23.0
-offset_top = 283.00003
-offset_right = 319.725
-offset_bottom = 362.42
-scale = Vector2(0.7, 0.7)
-mouse_filter = 2
-theme_override_font_sizes/normal_font_size = 30
-text = "Brined Meat:"
-
-[node name="Node2D_Inventory#SaltedMeat" type="RichTextLabel" parent="." unique_id=1556887747]
-offset_left = 23.0
-offset_top = 322.0
-offset_right = 319.725
-offset_bottom = 401.41998
-scale = Vector2(0.7, 0.7)
-mouse_filter = 2
-theme_override_font_sizes/normal_font_size = 30
-text = "Salted Meat:"
-
-[node name="Node2D_Inventory#CookedMeat" type="RichTextLabel" parent="." unique_id=665680983]
-offset_left = 22.0
-offset_top = 360.0
-offset_right = 318.725
-offset_bottom = 439.41998
-mouse_filter = 2
-theme_override_font_sizes/normal_font_size = 21
-text = "Cooked Meat: "
-
-[node name="Node2D_Inventory#Salt" type="RichTextLabel" parent="." unique_id=1438933719]
-offset_left = 25.0
-offset_top = 394.0
-offset_right = 225.0
-offset_bottom = 454.0
-mouse_filter = 2
-theme_override_font_sizes/normal_font_size = 21
-text = "Salt:"
-
-[node name="Node2D_Inventory#Brine" type="RichTextLabel" parent="." unique_id=1542726980]
-offset_left = 23.0
-offset_top = 429.0
-offset_right = 319.72504
-offset_bottom = 508.41998
-scale = Vector2(0.7, 0.7)
-mouse_filter = 2
-theme_override_font_sizes/normal_font_size = 30
-text = "Brine:"
-
-[node name="Node2D_Inventory#Firewood" type="RichTextLabel" parent="." unique_id=1803716749]
-offset_left = 23.0
-offset_top = 463.0
-offset_right = 319.72504
-offset_bottom = 542.4199
-scale = Vector2(0.7, 0.7)
-mouse_filter = 2
-theme_override_font_sizes/normal_font_size = 30
-text = "Hunger:"
-
-[node name="Node2D_Hunger#Hunger" type="RichTextLabel" parent="." unique_id=849032249]
-offset_left = 23.0
-offset_top = 75.99999
-offset_right = 319.725
-offset_bottom = 155.41998
-scale = Vector2(0.7, 0.7)
-mouse_filter = 2
-theme_override_font_sizes/normal_font_size = 30
-text = "Hunger:"
+[node name="WolfBar" type="ProgressBar" parent="MainUI/Hunger" unique_id=1666121094]
+custom_minimum_size = Vector2(250, 24)
+offset_left = 24.0
+offset_top = 141.0
+offset_right = 274.0
+offset_bottom = 168.0
+theme_override_styles/background = SubResource("StyleBoxFlat_s8xrf")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ildp1")
+show_percentage = false
 
 [node name="MoonUI" type="Node2D" parent="." unique_id=241588795]
+visible = false
 script = ExtResource("4_wuvig")
 
 [node name="Calendar" type="ColorRect" parent="MoonUI" unique_id=1561188110]
@@ -384,16 +401,6 @@ position = Vector2(17.534986, 20.631561)
 scale = Vector2(0.05496719, 0.4457895)
 texture = ExtResource("13_3pss7")
 
-[node name="ReferenceRect" type="ReferenceRect" parent="MoonUI/Calendar" unique_id=811314319]
-layout_mode = 0
-offset_left = 700.0
-offset_top = 136.0
-offset_right = 756.0
-offset_bottom = 190.29001
-border_color = Color(0.52093464, 0.67321205, 1, 1)
-border_width = 3.0
-editor_only = false
-
 [node name="ReferenceRect" type="ReferenceRect" parent="MoonUI" unique_id=1726382915]
 offset_left = 700.0
 offset_top = 136.0
@@ -418,58 +425,98 @@ shape = SubResource("CircleShape2D_g4v7s")
 [node name="Marker2D" type="Marker2D" parent="MoonUI" unique_id=397069152]
 position = Vector2(756, 157)
 
-[node name="ColorRect" type="ColorRect" parent="MoonUI" unique_id=818167284]
+[node name="SpoilTracker" type="ColorRect" parent="MoonUI" unique_id=818167284]
 offset_left = 700.0
 offset_top = 206.0
 offset_right = 1140.0
 offset_bottom = 253.07004
 color = Color(0.43298155, 0.28420192, 0.20380744, 1)
 
-[node name="Raw" type="Sprite2D" parent="MoonUI/ColorRect" unique_id=336063304]
+[node name="RichTextLabel" type="RichTextLabel" parent="MoonUI/SpoilTracker" unique_id=1902747947]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 9.0
+offset_right = 94.0
+offset_bottom = 38.0
+theme_override_font_sizes/normal_font_size = 20
+text = "0"
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="MoonUI/SpoilTracker" unique_id=404292208]
+layout_mode = 0
+offset_left = 132.0
+offset_top = 10.0
+offset_right = 172.0
+offset_bottom = 42.0
+theme_override_font_sizes/normal_font_size = 20
+text = "0"
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="MoonUI/SpoilTracker" unique_id=251899083]
+layout_mode = 0
+offset_left = 225.0
+offset_top = 10.0
+offset_right = 266.0
+offset_bottom = 40.0
+theme_override_font_sizes/normal_font_size = 20
+text = "0"
+
+[node name="RichTextLabel4" type="RichTextLabel" parent="MoonUI/SpoilTracker" unique_id=155334249]
+layout_mode = 0
+offset_left = 314.0
+offset_top = 10.0
+offset_right = 356.0
+offset_bottom = 38.0
+theme_override_font_sizes/normal_font_size = 20
+text = "0"
+
+[node name="RichTextLabel5" type="RichTextLabel" parent="MoonUI/SpoilTracker" unique_id=1330140251]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 10.0
+offset_right = 444.0
+offset_bottom = 40.0
+theme_override_font_sizes/normal_font_size = 20
+text = "0"
+
+[node name="Raw" type="Sprite2D" parent="MoonUI/SpoilTracker" unique_id=336063304]
 position = Vector2(31, 24)
 scale = Vector2(0.04, 0.04)
 texture = ExtResource("16_3pss7")
 
-[node name="Smoked" type="Sprite2D" parent="MoonUI/ColorRect" unique_id=1335314146]
+[node name="Smoked" type="Sprite2D" parent="MoonUI/SpoilTracker" unique_id=1335314146]
 position = Vector2(108.99998, 24)
 scale = Vector2(0.065, 0.065)
 texture = ExtResource("18_s6y40")
 
-[node name="Brined" type="Sprite2D" parent="MoonUI/ColorRect" unique_id=1519823045]
+[node name="Brined" type="Sprite2D" parent="MoonUI/SpoilTracker" unique_id=1519823045]
 position = Vector2(203, 23.999998)
 scale = Vector2(0.105, 0.105)
 texture = ExtResource("14_adcp8")
 
-[node name="Salted" type="Sprite2D" parent="MoonUI/ColorRect" unique_id=372379896]
+[node name="Salted" type="Sprite2D" parent="MoonUI/SpoilTracker" unique_id=372379896]
 position = Vector2(292, 24)
 scale = Vector2(0.14, 0.14)
 texture = ExtResource("17_3v3sl")
 
-[node name="Cooked" type="Sprite2D" parent="MoonUI/ColorRect" unique_id=1170123963]
+[node name="Cooked" type="Sprite2D" parent="MoonUI/SpoilTracker" unique_id=1170123963]
 position = Vector2(379, 24)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("15_x67d3")
 
-[node name="Node2D_Hunger#HungerBar" type="ProgressBar" parent="." unique_id=1109884190]
-custom_minimum_size = Vector2(250, 24)
-offset_left = 23.0
-offset_top = 104.0
-offset_right = 273.0
-offset_bottom = 131.0
-theme_override_styles/background = SubResource("StyleBoxFlat_s8xrf")
-theme_override_styles/fill = SubResource("StyleBoxFlat_l54ta")
-value = 100.0
-show_percentage = false
+[node name="Day" type="RichTextLabel" parent="MoonUI" unique_id=1589644696]
+offset_left = 695.0
+offset_top = -22.0
+offset_right = 1038.0
+offset_bottom = 127.0
+theme_override_font_sizes/normal_font_size = 79
+text = "Day"
 
-[node name="Node2D_Hunger#WolfBar" type="ProgressBar" parent="." unique_id=1666121094]
-custom_minimum_size = Vector2(250, 24)
-offset_left = 24.0
-offset_top = 141.0
-offset_right = 274.0
-offset_bottom = 168.0
-theme_override_styles/background = SubResource("StyleBoxFlat_s8xrf")
-theme_override_styles/fill = SubResource("StyleBoxFlat_ildp1")
-show_percentage = false
+[node name="Time" type="RichTextLabel" parent="MoonUI" unique_id=445373878]
+offset_left = 701.0
+offset_top = 89.0
+offset_right = 842.0
+offset_bottom = 150.0
+theme_override_font_sizes/normal_font_size = 29
+text = "Morning"
 
 [connection signal="button_down" from="MainUI/Pause Menu/Continue" to="MainUI/Pause Menu" method="_on_start_button_button_down"]
 [connection signal="button_down" from="MainUI/Pause Menu/Quit Button" to="MainUI/Pause Menu" method="_on_quit_button_button_down"]

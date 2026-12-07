@@ -341,13 +341,13 @@ shadow_mesh = SubResource("ArrayMesh_a64jb")
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lvfwj"]
 
-[sub_resource type="Sky" id="Sky_jxu2k"]
+[sub_resource type="Sky" id="Sky_migfk"]
 sky_material = SubResource("ProceduralSkyMaterial_lvfwj")
 
 [sub_resource type="Environment" id="Environment_wpere"]
 background_mode = 1
 background_color = Color(0.44876593, 0.67731017, 0.81637377, 1)
-sky = SubResource("Sky_jxu2k")
+sky = SubResource("Sky_migfk")
 ambient_light_source = 3
 ambient_light_color = Color(0.07247477, 0.4828515, 0.7697969, 1)
 reflected_light_source = 2
