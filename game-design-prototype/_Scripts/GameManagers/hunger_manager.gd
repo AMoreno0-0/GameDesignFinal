@@ -13,7 +13,7 @@ const MAX_WOLF_FULLNESS := 100.0
 @export var starving_threshold := 20.0
 @export var satiation_scale := 25.0      # Meat.satiation 1.0 -> 25 player fullness
 
-@export var raid_threshold := 10.0       # wolf heads for the village below this (percent)
+@export var raid_threshold := 20.0       # wolf heads for the village below this (percent)
 @export var wolf_satiation_scale := 30.0 # Meat.satiation 1.0 -> 30 wolf fullness
 
 # How strongly each phase speeds up hunger (moon_phase_handler uses these names)

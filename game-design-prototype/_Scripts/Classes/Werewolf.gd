@@ -33,6 +33,7 @@ func has_meat_anywhere() -> bool:
 # These match a SceneExit's destination_name.
 func scenes_with_meat() -> Array[String]:
 	var scenes: Array[String] = []
+	scenes.append("res://_Scenes/Town.tscn")
 	for spot_id in stash:
 		if stash[spot_id].is_empty():
 			continue

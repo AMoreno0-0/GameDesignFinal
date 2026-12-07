@@ -46,6 +46,9 @@ func _check_werewolf() -> void:
 	for body in get_overlapping_bodies():
 		if body.is_in_group("werewolf"):
 			wolf_here = true
+			if name == "GSEntrance":
+				PauseHandler.set_paused(true)
+				GameOver.get_node("Game Over").visible = true
 	if not wolf_here:
 		_wolf_used = false
 		return

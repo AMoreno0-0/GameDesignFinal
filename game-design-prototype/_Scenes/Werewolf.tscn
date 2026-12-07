@@ -8,7 +8,7 @@
 [node name="Werewolf" type="CharacterBody3D" unique_id=466347252 groups=["werewolf"]]
 script = ExtResource("1_xy3sh")
 
-[node name="CollisionShape2D" type="CollisionShape3D" parent="." unique_id=1990945345]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1990945345]
 transform = Transform3D(0.34, 0, 0, 0, 0.34, 0, 0, 0, 0.34, 0, -0.15890309, 0)
 shape = SubResource("BoxShape3D_xy3sh")
 

@@ -7,7 +7,6 @@ func _ready() -> void:
 	$AddMeat.visible = false
 	$AddMeat/MeatCount.visible = false
 	$OpenButton.visible = false
-	$TakeButton.visible = false
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -26,12 +25,10 @@ func _on_open_pressed() -> void:
 		$OpenButton/Open.text = "Close"
 		$AddMeat.visible = true
 		$AddMeat/MeatCount.visible = true
-		$TakeButton.visible = true
 	else:
 		$OpenButton.visible = false
 		$AddMeat.visible = false
 		$AddMeat/MeatCount.visible = false
-		$TakeButton.visible = false
 
 func _on_add_pressed() -> void:
 	for item in PlayerInventory.inventory:

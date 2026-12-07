@@ -53,8 +53,6 @@ func time_changed(time:int) -> void:
 func change_moon_ui(phase_index:int) -> void:
 	moon_moving = true
 	phase_name = MoonPhaseHandler.phase[phase_index]
-	print(phase_index)
-	print(phase_name)
 	$Moon.texture = moon_sprites[phase_name][0]
 	var move_x:float = 55.0 if phase_name != "waning gibbous" else -385.0
 	var target:Vector2 = Vector2($ReferenceRect.position.x + move_x, $ReferenceRect.position.y)
@@ -79,7 +77,6 @@ func _process(delta: float) -> void:
 
 func _on_phase_clicked(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event.is_action_pressed("left_click"):
-		print("clicked")
 		match mouse_pos.x:
 			var x when x >= moon_sprites["new"][1] and x < moon_sprites["waxing crescent"][1]:
 				_view_meat("new")
@@ -104,15 +101,13 @@ func _view_meat(phase:String) -> void:
 	var i:int = 0
 	
 	for child in $SpoilTracker.get_children():
-		if child is RichTextLabel:
-			var count: int
-			count = PlayerInventory.count_spoiling_on(meat_types[i], phase) + StorehouseInventory.count_spoiling_on(meat_types[i], phase)
-			#var count: int = 0
-			#if TickManager.meat_tracker.has(phase) and TickManager.meat_tracker[phase].has(meat_types[i]):
-			#	count = TickManager.meat_tracker[phase][meat_types[i]][1]
+		if child is RichTextLabel and child.name != "MeatSpoil":
+			var count: int = 0
+			if TickManager.meat_tracker.has(phase) and TickManager.meat_tracker[phase].has(meat_types[i]):
+				count = TickManager.meat_tracker[phase][meat_types[i]][1]
 			
-			#child.text = str(count)
-			#i += 1
+			child.text = str(count)
+			i += 1
 
 
   

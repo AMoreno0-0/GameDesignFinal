@@ -3,6 +3,8 @@ extends Node
 var layer:int = 0
 var layer_exit:Area3D
 var curr_layer:Node3D
+var player_tween:Tween
+var wolf_tween:Tween
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Werewolf.wants_to_reach.connect(_on_wolf_wants_to_reach)
@@ -33,7 +35,12 @@ func _on_wolf_wants_to_reach(target_z: float) -> void:
 	if index != layer:
 		_change_layer(index)
 	if is_instance_valid(Werewolf.werewolf):
-		Werewolf.werewolf.global_position.z = target_z
+		if wolf_tween and wolf_tween.is_valid():
+			wolf_tween.kill()
+			
+		wolf_tween = create_tween()
+		wolf_tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		wolf_tween.tween_property(Werewolf.werewolf, "global_position:z", target_z, 0.4)
 	
 func _change_layer(index:int) -> void:
 	if index < 0 or index > get_child_count() - 1:
@@ -56,8 +63,15 @@ func _change_layer(index:int) -> void:
 	var z_change:int = -30 if layer < index else 30
 	
 	if is_instance_valid(Player.player):
-		Player.player.global_position.z += z_change
+		var target_player_z:float = Player.player.global_position.z + z_change
 		animal_z = int(Player.player.global_position.z) - 2
+		
+		if player_tween and player_tween.is_valid():
+			player_tween.kill()
+			
+		player_tween = create_tween()
+		player_tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		player_tween.tween_property(Player.player, "global_position:z", target_player_z, 0.3)
 		
 	layer = index
 	get_parent().spawn_animals(animal_z)

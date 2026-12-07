@@ -20,10 +20,6 @@ func _add_item(item:Item):
 func remove_one(item_name: String):
 	var item_pieces = inventory.get(item_name, [])
 	if item_pieces.size() == 0:
-		print(item_name)
-		print(inventory.get(item_name))
-		print("pieces" + str(item_pieces))
-		print("inventory" + str(inventory))
 		return null #prevents item counts from going below zero 
 		
 	#removes meat closest to spoiling 

@@ -24,16 +24,7 @@ func _init(item_name:String, item_size:int, was_hunted:bool, item_price:int = 0)
 				item_price = 4
 			else:
 				item_price = 1
-		"smoked":
-			item_price = 2
-		"brined":
-			item_price = 3
-		"salted":
-			item_price = 4
-		"cooked":	
-			item_price = 5
-			freshness = 6
-			#1800
+			freshness = 1
 		"smoked":
 			item_price = 2
 			freshness = 2

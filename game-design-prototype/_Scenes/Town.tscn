@@ -720,7 +720,7 @@ metadata/extras = {
 "poliigon_props": {}
 }
 
-[node name="SceneExit" parent="tall_townhouse" unique_id=663604600 groups=["village"] instance=ExtResource("1_be0i5")]
+[node name="GSEntrance" parent="tall_townhouse" unique_id=663604600 groups=["village"] instance=ExtResource("1_be0i5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.529, 2.772)
 destination_name = "general store"
 destination_scene = "uid://c3alf0jtf63qo"

@@ -6,7 +6,6 @@ extends Node
 func change_location(destination: String, scene_path: String) -> void:
 	location = destination.strip_edges().to_lower().replace(" ", "")
 	start = get_tree().current_scene.name.strip_edges().to_lower().replace(" ", "")
-	print(start)
 	if location == "town":
 		TickManager.phases_away_from_town = 0
 		TickManager.town_visited += 1

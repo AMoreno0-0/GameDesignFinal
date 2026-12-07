@@ -6,7 +6,7 @@ var phases_away_from_town: int = 0
 var town_visited: int = 0
 var clock: Timer
 var time_of_day: String
-var test_time: int = 40      
+var test_time: int = 60      
 var real_time: int = 300     
 var time_gates: Array
 var gate_index: int = 0
@@ -27,7 +27,7 @@ signal ticked(game_minutes: float)
 var is_werewolf_night := false
 
 func _ready() -> void:
-	time_gates = [40, 30, 20, 10] if test_mode else [300, 225, 150, 75]
+	time_gates = [60, 45, 30, 15] if test_mode else [300, 225, 150, 75]
 	clock = Timer.new()
 	add_child(clock)
 	clock.timeout.connect(_on_timeout)

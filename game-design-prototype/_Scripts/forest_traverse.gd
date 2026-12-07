@@ -28,7 +28,6 @@ func _process(delta: float) -> void:
 func spawn_animals(z:int) -> void:
 	spawns.clear()
 	for i in range(randi_range(layer+2, layer+4)):
-		print("spawn")
 		var rng = RandomNumberGenerator.new()
 		var animal_sizes = [1, 2]
 		var weights = PackedFloat32Array([2, 1])

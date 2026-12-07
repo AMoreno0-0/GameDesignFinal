@@ -93,6 +93,7 @@ theme_override_font_sizes/font_size = 58
 text = "Quit"
 
 [node name="Map" type="CanvasLayer" parent="MainUI" unique_id=2049895931]
+visible = false
 
 [node name="MapButton" type="Button" parent="MainUI/Map" unique_id=1370039175]
 offset_left = 24.0
@@ -243,7 +244,6 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_ildp1")
 show_percentage = false
 
 [node name="MoonUI" type="Node2D" parent="." unique_id=241588795]
-visible = false
 z_index = 5
 script = ExtResource("4_wuvig")
 
@@ -511,7 +511,7 @@ position = Vector2(379, 24)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("15_x67d3")
 
-[node name="RichTextLabel6" type="RichTextLabel" parent="MoonUI/SpoilTracker" unique_id=1509422496]
+[node name="MeatSpoil" type="RichTextLabel" parent="MoonUI/SpoilTracker" unique_id=1509422496]
 layout_mode = 0
 offset_left = -68.0
 offset_top = -1.0

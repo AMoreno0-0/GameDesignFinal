@@ -26,6 +26,7 @@ func _physics_process(_delta: float) -> void:
 			var dx := target.global_position.x - global_position.x
 			if absf(dx) > 0.1:
 				velocity.x = signf(dx) * speed
+				
 	move_and_slide()
 
 func _pick_target() -> Node3D:
