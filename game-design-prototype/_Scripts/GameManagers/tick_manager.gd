@@ -160,6 +160,40 @@ func real_seconds_per_day() -> float:
 #		active_timers.erase(meat)
 #		timer.queue_free()
 
+
+
+
+#var phases_away_from_town:int
+#var town_visited:int
+#signal phase_updated(phase: int)
+
+#func _ready() -> void:
+	#timer = Timer.new()
+	#timer.wait_time = 300.0
+	#timer.one_shot = false
+	#timer.timeout.connect(_on_timer_timeout)
+	#add_child(timer) 
+	#phases_away_from_town = 0
+	#town_visited = 0
+
+#func start_timer(duration: float = 300.0) -> void:
+	#timer.start(duration)
+
+#func _on_timer_timeout() -> void:
+	#if MoonPhaseHandler.moon_index == 7:
+		#MoonPhaseHandler.moon_index = 0
+	#else:
+		#MoonPhaseHandler.moon_index += 1
+	
+	#Ui.get_node("MoonUI").change_moon_ui(MoonPhaseHandler.moon_index)
+	
+	#phase_updated.emit(MoonPhaseHandler.moon_index)
+	#if town_visited == 0:
+		#phases_away_from_town += 1
+	#if phases_away_from_town % 3 == 0: 
+		#TownValues.update_trust(-1)
+
+
 #extends Node2D
 
 #var timer:Timer

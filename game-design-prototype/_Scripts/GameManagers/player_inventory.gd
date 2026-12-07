@@ -30,3 +30,46 @@ func _init() -> void:
 #	
 #	inventory[item.name] = [item, curr_count]
 #	inventory_updated.emit(item.name, curr_count)
+
+var gold: int = 10
+func _buy_item(item:Item) -> bool:
+	if item.price <= 0 or gold < item.price:
+		return false
+	gold -= item.price
+	_add_item(item)
+	inventory_updated.emit("gold", gold)
+	return true
+
+
+#func _buy_item(item:Item) -> bool:
+#	if item.name == "gold" or item.price <= 0 or inventory["gold"][1] < item.price:
+#		return false
+#		
+#	_add_item(item)
+#	inventory_updated.emit("gold", inventory["gold"][1])
+#	return true
+
+func _sell_item(item:Item) -> bool:
+	var pieces = inventory.get(item.name, [])
+	if item.price <= 0 or not pieces.has(item):
+		return false
+	pieces.erase(item)
+	inventory_updated.emit(item.name, pieces.size())
+	gold += item.price
+	inventory_updated.emit("gold", gold)
+	return true 
+#	if item.name == "gold" or not inventory.has(item.name) or inventory[item.name][1] <= 0 or item.price <= 0:
+#		return false
+#		
+	# Cancel one existing spoil timer for the sold meat category.
+#	if item is Meat:
+#		for meat in TickManager.active_timers.keys():
+#			if meat == item:
+#				TickManager.active_timers[meat].queue_free()
+#				TickManager.active_timers.erase(meat)
+#				break
+				
+#	_delete_item(item)
+#	inventory["gold"][1] += item.price
+#	inventory_updated.emit("gold", inventory["gold"][1])
+#	return true

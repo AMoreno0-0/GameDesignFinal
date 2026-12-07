@@ -19,3 +19,7 @@ func _on_inventory_updated(item_name: String, count: int) -> void:
 			$Salt.text = "Salt: " + str(count)
 		"brine":
 			$Brine.text = "Brine: " + str(count)
+		"gold":
+			$Gold.text = "Gold: " + str(count)
+		"firewood":
+			$Firewood.text = "Firewood: " + str(count)

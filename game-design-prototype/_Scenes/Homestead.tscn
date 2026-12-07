@@ -273,7 +273,7 @@ metadata/extras = {
 
 [node name="SceneExit" parent="homestead/house" unique_id=663604600 instance=ExtResource("2_cu61t")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.761, 3)
-destination_name = "home interior"
+destination_name = "house interior"
 destination_scene = "uid://hpb6o00a5wkq"
 
 [node name="SceneExit" type="Area3D" parent="homestead" unique_id=82533882 groups=["village"]]
@@ -296,19 +296,19 @@ metadata/_edit_use_anchors_ = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5753937, 0, -6.663574)
 
 [node name="Trees_Spruce_14" parent="homestead/Scenery" unique_id=691005374 instance=ExtResource("9_88une")]
-transform = Transform3D(1, 0, 0, 0, 0.7766142, 0, 0, 0, 1, 12.165268, 0, 9.152222)
+transform = Transform3D(1, 0, 0, 0, 0.7766142, 0, 0, 0, 1, 12.165268, 0, 4.9198914)
 
 [node name="Trees_Oak_1" parent="homestead/Scenery" unique_id=28262243 instance=ExtResource("10_8lmt3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1122665, 0, 13.88562)
 
 [node name="Trees_Oak_8" parent="homestead/Scenery" unique_id=2095011830 instance=ExtResource("10_8lmt3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.072807, 0, 8.317871)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.065483, 0, 6.3010254)
 
 [node name="Trees_Oak_2" parent="homestead/Scenery" unique_id=1681360142 instance=ExtResource("10_8lmt3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.847229, 0, -1.7491455)
 
 [node name="Trees_Oak_2b" parent="homestead/Scenery" unique_id=660591783 instance=ExtResource("11_pclns")]
-transform = Transform3D(1.3675389, 0, 0, 0, 1.2172899, 0, 0, 0, 1.1447855, 14.382751, 0, 0.4954834)
+transform = Transform3D(1.3675389, 0, 0, 0, 1.2172899, 0, 0, 0, 1.1447855, 14.382751, 0, -0.13964844)
 
 [node name="Trees_Oak_2b2" parent="homestead/Scenery" unique_id=160866392 instance=ExtResource("11_pclns")]
 transform = Transform3D(1.0191561, 0, 0, 0, 0.87396574, 0, 0, 0, 0.61305743, -11.728485, 0, -1.7148438)
@@ -338,7 +338,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.589983, 0, -0.2952881)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2068386, 0, -2.937622)
 
 [node name="Trees_Birch_04_autumn3" parent="homestead/Scenery" unique_id=1761375697 instance=ExtResource("15_7q2kf")]
-transform = Transform3D(0.864154, 0, 0, 0, 0.83227384, 0, 0, 0, 0.88879627, 14.630442, 0, 11.843262)
+transform = Transform3D(0.864154, 0, 0, 0, 0.83227384, 0, 0, 0, 0.88879627, 17.75677, 0, 7.480255)
 
 [node name="Trees_Spruce_11" parent="homestead/Scenery" unique_id=1732883908 instance=ExtResource("9_88une")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.086816, 0, -5.464926)
@@ -350,7 +350,13 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.3
 transform = Transform3D(-1.3675389, 0, -1.0008033e-07, 0, 1.2172899, 0, 1.1955406e-07, 0, -1.1447856, -13.894175, 0, -12.623982)
 
 [node name="Trees_Oak_2b5" parent="homestead/Scenery" unique_id=432360556 instance=ExtResource("11_pclns")]
-transform = Transform3D(-1.3675389, 0, -1.0008033e-07, 0, 1.2172899, 0, 1.1955406e-07, 0, -1.1447856, 15.80007, 0, 9.747478)
+transform = Transform3D(-1.3675389, 0, -1.0008033e-07, 0, 1.2172899, 0, 1.1955406e-07, 0, -1.1447856, 15.80007, 0, 5.515147)
+
+[node name="Trees_Oak_2b6" parent="homestead/Scenery" unique_id=785536589 instance=ExtResource("11_pclns")]
+transform = Transform3D(-1.3675389, 0, -1.0008033e-07, 0, 1.2172899, 0, 1.1955406e-07, 0, -1.1447856, 11.482336, 0, 4.8800154)
+
+[node name="Trees_Oak_2b7" parent="homestead/Scenery" unique_id=1575006319 instance=ExtResource("11_pclns")]
+transform = Transform3D(-1.3675389, 0, -1.0008033e-07, 0, 1.2172899, 0, 1.1955406e-07, 0, -1.1447856, 14.011267, 0, 4.8800154)
 
 [node name="Trees_Oak_2b4" parent="homestead/Scenery" unique_id=945283704 instance=ExtResource("11_pclns")]
 transform = Transform3D(-1.019156, 0, -5.359518e-08, 0, 0.8739656, 0, 8.909745e-08, 0, -0.6130574, 12.217062, 0, -10.413657)

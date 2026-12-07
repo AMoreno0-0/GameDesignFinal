@@ -21,9 +21,14 @@ func _on_mouse_exited() -> void:
 	hover = false
 
 func _on_open_pressed() -> void:
-	$OpenButton.visible = false
-	$AddMeat.visible = true
-	$AddMeat/MeatCount.visible = true
+	if $OpenButton/Open.text == "Open":
+		$OpenButton/Open.text = "Close"
+		$AddMeat.visible = true
+		$AddMeat/MeatCount.visible = true
+	else:
+		$OpenButton.visible = false
+		$AddMeat.visible = false
+		$AddMeat/MeatCount.visible = false
 
 func _on_add_pressed() -> void: #turns raw meat into preserved meat
 	var piece = PlayerInventory.remove_one("raw") as Meat #takes a raw piece from the player

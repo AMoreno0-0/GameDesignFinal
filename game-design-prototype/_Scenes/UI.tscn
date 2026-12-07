@@ -4,6 +4,25 @@
 [ext_resource type="Script" uid="uid://c7q14ierd80y" path="res://_Scripts/inventory.gd" id="4_ildp1"]
 [ext_resource type="Script" uid="uid://b2bb80qdu1fgi" path="res://_Scripts/moonUI.gd" id="4_wuvig"]
 [ext_resource type="Script" uid="uid://2g4vd0c00lom" path="res://_Scripts/hunger.gd" id="5_apbyn"]
+[ext_resource type="Script" uid="uid://cw1geap2p8jgx" path="res://_Scripts/values.gd" id="5_npgfv"]
+[ext_resource type="Texture2D" uid="uid://xv8psl7xpc3h" path="res://Assets/Moon/no_background/first_quarter.png" id="6_h2m4g"]
+[ext_resource type="Texture2D" uid="uid://dc6wqrnphspmp" path="res://Assets/Moon/no_background/full.png" id="7_18pvv"]
+[ext_resource type="Texture2D" uid="uid://cxhd2b3npesn" path="res://Assets/Moon/no_background/new.png" id="8_rcrxi"]
+[ext_resource type="Texture2D" uid="uid://b2sgmdump3vwg" path="res://Assets/Moon/no_background/third_quarter.png" id="9_ahiig"]
+[ext_resource type="Texture2D" uid="uid://dgfpsmdom07j2" path="res://Assets/Moon/no_background/waning_crescent.png" id="10_as0yx"]
+[ext_resource type="Texture2D" uid="uid://dc5m4ultscv0k" path="res://Assets/Moon/no_background/waning_gibbous.png" id="11_adcp8"]
+[ext_resource type="Texture2D" uid="uid://drxiaolbkn3ge" path="res://Assets/Moon/no_background/waxing_crescent.png" id="12_x67d3"]
+[ext_resource type="Texture2D" uid="uid://bcig883ug4muo" path="res://Assets/Moon/no_background/waxing_gibbous.png" id="13_3pss7"]
+[ext_resource type="Texture2D" uid="uid://cyhw2s8d7oc4x" path="res://Assets/Meat/brined.png" id="14_adcp8"]
+[ext_resource type="Texture2D" uid="uid://s6co3b8uuxrd" path="res://Assets/Meat/cooked.png" id="15_x67d3"]
+[ext_resource type="Texture2D" uid="uid://bxnxce8s88m5i" path="res://Assets/Meat/raw.png" id="16_3pss7"]
+[ext_resource type="Texture2D" uid="uid://t7nf12dgo31o" path="res://Assets/Meat/salted.png" id="17_3v3sl"]
+[ext_resource type="Texture2D" uid="uid://dbxc7v6vumy35" path="res://Assets/Meat/smoked.png" id="18_s6y40"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(39.891243, 40.210533)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s8xrf"]
 bg_color = Color(0.6627451, 0.6627451, 0.6627451, 1)
@@ -28,13 +47,13 @@ corner_radius_bottom_left = 4
 
 [node name="Ui" type="Node2D" unique_id=558917484]
 
-[node name="Node2D" type="Node2D" parent="." unique_id=333046257]
+[node name="MainUI" type="Node2D" parent="." unique_id=333046257]
 
-[node name="Pause Menu" type="CanvasLayer" parent="Node2D" unique_id=1624243014]
+[node name="Pause Menu" type="CanvasLayer" parent="MainUI" unique_id=1624243014]
 visible = false
 script = ExtResource("1_ildp1")
 
-[node name="Pause" type="RichTextLabel" parent="Node2D/Pause Menu" unique_id=1071599017]
+[node name="Pause" type="RichTextLabel" parent="MainUI/Pause Menu" unique_id=1071599017]
 anchors_preset = -1
 anchor_left = 0.2
 anchor_top = 0.2
@@ -50,7 +69,7 @@ theme_override_font_sizes/normal_font_size = 62
 text = "Pause Menu"
 horizontal_alignment = 1
 
-[node name="Continue" type="Button" parent="Node2D/Pause Menu" unique_id=2145018016]
+[node name="Continue" type="Button" parent="MainUI/Pause Menu" unique_id=2145018016]
 anchors_preset = -1
 offset_left = 344.0
 offset_top = 223.0
@@ -59,7 +78,7 @@ offset_bottom = 310.0
 theme_override_font_sizes/font_size = 58
 text = "Continue"
 
-[node name="Quit Button" type="Button" parent="Node2D/Pause Menu" unique_id=62536886]
+[node name="Quit Button" type="Button" parent="MainUI/Pause Menu" unique_id=62536886]
 anchors_preset = -1
 anchor_left = 0.2
 anchor_top = 0.2
@@ -72,38 +91,46 @@ offset_bottom = 308.4
 theme_override_font_sizes/font_size = 58
 text = "Quit"
 
-[node name="Moon" type="CanvasLayer" parent="Node2D" unique_id=185253125]
-script = ExtResource("4_wuvig")
+[node name="Map" type="CanvasLayer" parent="MainUI" unique_id=2049895931]
 
-[node name="RichTextLabel" type="RichTextLabel" parent="Node2D/Moon" unique_id=478762252]
-offset_left = 19.0
-offset_top = -9.0
-offset_right = 597.0
-offset_bottom = 98.0
-mouse_filter = 2
-theme_override_font_sizes/normal_font_size = 69
-text = "new"
-metadata/_edit_use_anchors_ = true
-
-[node name="Hunger" type="RichTextLabel" parent="Node2D/Moon" unique_id=1218520274]
-offset_right = 40.0
-offset_bottom = 40.0
-mouse_filter = 2
-
-[node name="Map" type="CanvasLayer" parent="Node2D" unique_id=2049895931]
-
-[node name="MapButton" type="Button" parent="Node2D/Map" unique_id=1370039175]
-offset_left = 1005.0
-offset_top = 6.0
-offset_right = 1138.0
-offset_bottom = 83.0
+[node name="MapButton" type="Button" parent="MainUI/Map" unique_id=1370039175]
+offset_left = 16.0
+offset_top = 11.0
+offset_right = 149.0
+offset_bottom = 88.0
 theme_override_font_sizes/font_size = 50
 text = "Map"
 
-[node name="Inventory" type="CanvasLayer" parent="Node2D" unique_id=841404417]
+[node name="Inventory" type="CanvasLayer" parent="MainUI" unique_id=841404417]
 script = ExtResource("4_ildp1")
 
-[node name="Gold" type="RichTextLabel" parent="Node2D/Inventory" unique_id=605232833]
+[node name="Hunger" type="CanvasLayer" parent="MainUI" unique_id=884456469]
+script = ExtResource("5_apbyn")
+
+[node name="TownValues" type="CanvasLayer" parent="MainUI" unique_id=1262821120]
+script = ExtResource("5_npgfv")
+
+[node name="Fear" type="RichTextLabel" parent="MainUI/TownValues" unique_id=603665939]
+offset_left = 1017.0
+offset_top = 263.0
+offset_right = 1313.7251
+offset_bottom = 342.41998
+scale = Vector2(0.7, 0.7)
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 30
+text = "Fear:"
+
+[node name="Trust" type="RichTextLabel" parent="MainUI/TownValues" unique_id=338035938]
+offset_left = 1017.0
+offset_top = 291.0
+offset_right = 1313.725
+offset_bottom = 370.42004
+scale = Vector2(0.7, 0.7)
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 30
+text = "Trust:"
+
+[node name="Node2D_Inventory#Gold" type="RichTextLabel" parent="." unique_id=605232833]
 offset_left = 22.0
 offset_top = 170.0
 offset_right = 318.725
@@ -113,7 +140,7 @@ mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 30
 text = "Gold:"
 
-[node name="RawMeat" type="RichTextLabel" parent="Node2D/Inventory" unique_id=1119902859]
+[node name="Node2D_Inventory#RawMeat" type="RichTextLabel" parent="." unique_id=1119902859]
 offset_left = 23.0
 offset_top = 206.0
 offset_right = 319.725
@@ -123,7 +150,7 @@ mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 30
 text = "Raw Meat:"
 
-[node name="SmokedMeat" type="RichTextLabel" parent="Node2D/Inventory" unique_id=525413115]
+[node name="Node2D_Inventory#SmokedMeat" type="RichTextLabel" parent="." unique_id=525413115]
 offset_left = 23.0
 offset_top = 241.0
 offset_right = 319.725
@@ -133,7 +160,7 @@ mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 30
 text = "Smoked Meat:"
 
-[node name="BrinedMeat" type="RichTextLabel" parent="Node2D/Inventory" unique_id=441467548]
+[node name="Node2D_Inventory#BrinedMeat" type="RichTextLabel" parent="." unique_id=441467548]
 offset_left = 23.0
 offset_top = 283.00003
 offset_right = 319.725
@@ -143,7 +170,7 @@ mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 30
 text = "Brined Meat:"
 
-[node name="SaltedMeat" type="RichTextLabel" parent="Node2D/Inventory" unique_id=1556887747]
+[node name="Node2D_Inventory#SaltedMeat" type="RichTextLabel" parent="." unique_id=1556887747]
 offset_left = 23.0
 offset_top = 322.0
 offset_right = 319.725
@@ -153,7 +180,7 @@ mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 30
 text = "Salted Meat:"
 
-[node name="CookedMeat" type="RichTextLabel" parent="Node2D/Inventory" unique_id=665680983]
+[node name="Node2D_Inventory#CookedMeat" type="RichTextLabel" parent="." unique_id=665680983]
 offset_left = 22.0
 offset_top = 360.0
 offset_right = 318.725
@@ -162,7 +189,7 @@ mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 21
 text = "Cooked Meat: "
 
-[node name="Salt" type="RichTextLabel" parent="Node2D/Inventory" unique_id=1438933719]
+[node name="Node2D_Inventory#Salt" type="RichTextLabel" parent="." unique_id=1438933719]
 offset_left = 25.0
 offset_top = 394.0
 offset_right = 225.0
@@ -171,7 +198,7 @@ mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 21
 text = "Salt:"
 
-[node name="Brine" type="RichTextLabel" parent="Node2D/Inventory" unique_id=1542726980]
+[node name="Node2D_Inventory#Brine" type="RichTextLabel" parent="." unique_id=1542726980]
 offset_left = 23.0
 offset_top = 429.0
 offset_right = 319.72504
@@ -181,7 +208,7 @@ mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 30
 text = "Brine:"
 
-[node name="Firewood" type="RichTextLabel" parent="Node2D/Inventory" unique_id=1803716749]
+[node name="Node2D_Inventory#Firewood" type="RichTextLabel" parent="." unique_id=1803716749]
 offset_left = 23.0
 offset_top = 463.0
 offset_right = 319.72504
@@ -191,10 +218,7 @@ mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 30
 text = "Hunger:"
 
-[node name="Hunger" type="CanvasLayer" parent="Node2D" unique_id=884456469]
-script = ExtResource("5_apbyn")
-
-[node name="Hunger" type="RichTextLabel" parent="Node2D/Hunger" unique_id=849032249]
+[node name="Node2D_Hunger#Hunger" type="RichTextLabel" parent="." unique_id=849032249]
 offset_left = 23.0
 offset_top = 75.99999
 offset_right = 319.725
@@ -204,7 +228,229 @@ mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 30
 text = "Hunger:"
 
-[node name="HungerBar" type="ProgressBar" parent="Node2D/Hunger" unique_id=1109884190]
+[node name="MoonUI" type="Node2D" parent="." unique_id=241588795]
+script = ExtResource("4_wuvig")
+
+[node name="Calendar" type="ColorRect" parent="MoonUI" unique_id=1561188110]
+offset_left = 700.0
+offset_top = 136.00005
+offset_right = 740.0
+offset_bottom = 176.00005
+scale = Vector2(11.006566, 1.3571428)
+mouse_filter = 2
+color = Color(0.060910724, 0.09650964, 0.19624802, 1)
+
+[node name="NewMarker" type="Marker2D" parent="MoonUI/Calendar" unique_id=476664643]
+position = Vector2(17.5, 20)
+
+[node name="WaxCMarker" type="Marker2D" parent="MoonUI/Calendar" unique_id=701332550]
+position = Vector2(22.5, 20)
+
+[node name="FirstQMarker" type="Marker2D" parent="MoonUI/Calendar" unique_id=1683609092]
+position = Vector2(27.5, 20)
+
+[node name="WaxGMarker" type="Marker2D" parent="MoonUI/Calendar" unique_id=125093729]
+position = Vector2(32.5, 20)
+
+[node name="FullMarker" type="Marker2D" parent="MoonUI/Calendar" unique_id=1299947997]
+position = Vector2(37.5, 20)
+
+[node name="WanGMarker" type="Marker2D" parent="MoonUI/Calendar" unique_id=999222214]
+position = Vector2(2.5, 20)
+
+[node name="ThirdQMarker" type="Marker2D" parent="MoonUI/Calendar" unique_id=1215313443]
+position = Vector2(7.5, 20)
+
+[node name="WanCMarker" type="Marker2D" parent="MoonUI/Calendar" unique_id=2095936805]
+position = Vector2(12.5, 20)
+
+[node name="FirstQuarter" type="Sprite2D" parent="MoonUI/Calendar" unique_id=707539759]
+position = Vector2(12.628822, 20.631561)
+scale = Vector2(0.05496719, 0.4457895)
+texture = ExtResource("6_h2m4g")
+
+[node name="Full" type="Sprite2D" parent="MoonUI/Calendar" unique_id=1051967685]
+position = Vector2(22.44115, 19.894714)
+scale = Vector2(0.05496719, 0.4457895)
+texture = ExtResource("7_18pvv")
+
+[node name="New" type="Sprite2D" parent="MoonUI/Calendar" unique_id=1110156013]
+position = Vector2(2.6347885, 20.631561)
+scale = Vector2(0.05496719, 0.4457895)
+texture = ExtResource("8_rcrxi")
+
+[node name="ThirdQuarter" type="Sprite2D" parent="MoonUI/Calendar" unique_id=1934703972]
+position = Vector2(32.344326, 20.631561)
+scale = Vector2(0.05496719, 0.4457895)
+texture = ExtResource("9_ahiig")
+
+[node name="WaningCrescent" type="Sprite2D" parent="MoonUI/Calendar" unique_id=1733719916]
+position = Vector2(37.159634, 19.157867)
+scale = Vector2(0.05496719, 0.4457895)
+texture = ExtResource("10_as0yx")
+
+[node name="WaningGibbous" type="Sprite2D" parent="MoonUI/Calendar" unique_id=819040813]
+position = Vector2(27.438168, 19.894714)
+scale = Vector2(0.05496719, 0.4457895)
+texture = ExtResource("11_adcp8")
+
+[node name="WaxingCrescent" type="Sprite2D" parent="MoonUI/Calendar" unique_id=373834845]
+position = Vector2(7.6318054, 19.894714)
+scale = Vector2(0.05496719, 0.4457895)
+texture = ExtResource("12_x67d3")
+
+[node name="WaxingGibbous" type="Sprite2D" parent="MoonUI/Calendar" unique_id=134745355]
+position = Vector2(17.534986, 20.631561)
+scale = Vector2(0.05496719, 0.4457895)
+texture = ExtResource("13_3pss7")
+
+[node name="Area2D" type="Area2D" parent="MoonUI/Calendar" unique_id=1480953564]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MoonUI/Calendar/Area2D" unique_id=866769268]
+position = Vector2(20.03051, 20.421028)
+scale = Vector2(1, 0.9999999)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="ColorRect" type="ColorRect" parent="MoonUI/Calendar" unique_id=302011197]
+layout_mode = 0
+offset_left = 700.0
+offset_top = 136.00005
+offset_right = 740.0
+offset_bottom = 176.00005
+scale = Vector2(11.006566, 1.3571428)
+color = Color(0.060910724, 0.09650964, 0.19624802, 1)
+
+[node name="NewMarker" type="Marker2D" parent="MoonUI/Calendar/ColorRect" unique_id=294453796]
+position = Vector2(17.5, 20)
+
+[node name="WaxCMarker" type="Marker2D" parent="MoonUI/Calendar/ColorRect" unique_id=355210872]
+position = Vector2(22.5, 20)
+
+[node name="FirstQMarker" type="Marker2D" parent="MoonUI/Calendar/ColorRect" unique_id=998641888]
+position = Vector2(27.5, 20)
+
+[node name="WaxGMarker" type="Marker2D" parent="MoonUI/Calendar/ColorRect" unique_id=1900026530]
+position = Vector2(32.5, 20)
+
+[node name="FullMarker" type="Marker2D" parent="MoonUI/Calendar/ColorRect" unique_id=1409705446]
+position = Vector2(37.5, 20)
+
+[node name="WanGMarker" type="Marker2D" parent="MoonUI/Calendar/ColorRect" unique_id=696281520]
+position = Vector2(2.5, 20)
+
+[node name="ThirdQMarker" type="Marker2D" parent="MoonUI/Calendar/ColorRect" unique_id=1700490677]
+position = Vector2(7.5, 20)
+
+[node name="WanCMarker" type="Marker2D" parent="MoonUI/Calendar/ColorRect" unique_id=828677651]
+position = Vector2(12.5, 20)
+
+[node name="FirstQuarter" type="Sprite2D" parent="MoonUI/Calendar/ColorRect" unique_id=295310419]
+position = Vector2(12.628822, 20.631561)
+scale = Vector2(0.05496719, 0.4457895)
+texture = ExtResource("6_h2m4g")
+
+[node name="Full" type="Sprite2D" parent="MoonUI/Calendar/ColorRect" unique_id=2008309941]
+position = Vector2(22.44115, 19.894714)
+scale = Vector2(0.05496719, 0.4457895)
+texture = ExtResource("7_18pvv")
+
+[node name="New" type="Sprite2D" parent="MoonUI/Calendar/ColorRect" unique_id=704296894]
+position = Vector2(2.6347885, 20.631561)
+scale = Vector2(0.05496719, 0.4457895)
+texture = ExtResource("8_rcrxi")
+
+[node name="ThirdQuarter" type="Sprite2D" parent="MoonUI/Calendar/ColorRect" unique_id=956019111]
+position = Vector2(32.344326, 20.631561)
+scale = Vector2(0.05496719, 0.4457895)
+texture = ExtResource("9_ahiig")
+
+[node name="WaningCrescent" type="Sprite2D" parent="MoonUI/Calendar/ColorRect" unique_id=145795924]
+position = Vector2(37.159634, 19.157867)
+scale = Vector2(0.05496719, 0.4457895)
+texture = ExtResource("10_as0yx")
+
+[node name="WaningGibbous" type="Sprite2D" parent="MoonUI/Calendar/ColorRect" unique_id=1416924092]
+position = Vector2(27.438168, 19.894714)
+scale = Vector2(0.05496719, 0.4457895)
+texture = ExtResource("11_adcp8")
+
+[node name="WaxingCrescent" type="Sprite2D" parent="MoonUI/Calendar/ColorRect" unique_id=676596527]
+position = Vector2(7.6318054, 19.894714)
+scale = Vector2(0.05496719, 0.4457895)
+texture = ExtResource("12_x67d3")
+
+[node name="WaxingGibbous" type="Sprite2D" parent="MoonUI/Calendar/ColorRect" unique_id=1849260484]
+position = Vector2(17.534986, 20.631561)
+scale = Vector2(0.05496719, 0.4457895)
+texture = ExtResource("13_3pss7")
+
+[node name="ReferenceRect" type="ReferenceRect" parent="MoonUI/Calendar" unique_id=811314319]
+layout_mode = 0
+offset_left = 700.0
+offset_top = 136.0
+offset_right = 756.0
+offset_bottom = 190.29001
+border_color = Color(0.52093464, 0.67321205, 1, 1)
+border_width = 3.0
+editor_only = false
+
+[node name="ReferenceRect" type="ReferenceRect" parent="MoonUI" unique_id=1726382915]
+offset_left = 700.0
+offset_top = 136.0
+offset_right = 756.0
+offset_bottom = 190.29001
+mouse_filter = 2
+border_color = Color(0.52093464, 0.67321205, 1, 1)
+border_width = 3.0
+editor_only = false
+
+[node name="Moon" type="Sprite2D" parent="MoonUI" unique_id=544257954]
+position = Vector2(1075, 66)
+scale = Vector2(1.63, 1.63)
+texture = ExtResource("11_adcp8")
+
+[node name="Area2D" type="Area2D" parent="MoonUI/Moon" unique_id=588288801]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MoonUI/Moon/Area2D" unique_id=885726278]
+scale = Vector2(3.775, 3.775)
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="Marker2D" type="Marker2D" parent="MoonUI" unique_id=397069152]
+position = Vector2(756, 157)
+
+[node name="ColorRect" type="ColorRect" parent="MoonUI" unique_id=818167284]
+offset_left = 700.0
+offset_top = 206.0
+offset_right = 1140.0
+offset_bottom = 253.07004
+color = Color(0.43298155, 0.28420192, 0.20380744, 1)
+
+[node name="Raw" type="Sprite2D" parent="MoonUI/ColorRect" unique_id=336063304]
+position = Vector2(31, 24)
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("16_3pss7")
+
+[node name="Smoked" type="Sprite2D" parent="MoonUI/ColorRect" unique_id=1335314146]
+position = Vector2(108.99998, 24)
+scale = Vector2(0.065, 0.065)
+texture = ExtResource("18_s6y40")
+
+[node name="Brined" type="Sprite2D" parent="MoonUI/ColorRect" unique_id=1519823045]
+position = Vector2(203, 23.999998)
+scale = Vector2(0.105, 0.105)
+texture = ExtResource("14_adcp8")
+
+[node name="Salted" type="Sprite2D" parent="MoonUI/ColorRect" unique_id=372379896]
+position = Vector2(292, 24)
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("17_3v3sl")
+
+[node name="Cooked" type="Sprite2D" parent="MoonUI/ColorRect" unique_id=1170123963]
+position = Vector2(379, 24)
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("15_x67d3")
+
+[node name="Node2D_Hunger#HungerBar" type="ProgressBar" parent="." unique_id=1109884190]
 custom_minimum_size = Vector2(250, 24)
 offset_left = 23.0
 offset_top = 104.0
@@ -215,7 +461,7 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_l54ta")
 value = 100.0
 show_percentage = false
 
-[node name="WolfBar" type="ProgressBar" parent="Node2D/Hunger" unique_id=1666121094]
+[node name="Node2D_Hunger#WolfBar" type="ProgressBar" parent="." unique_id=1666121094]
 custom_minimum_size = Vector2(250, 24)
 offset_left = 24.0
 offset_top = 141.0
@@ -225,5 +471,7 @@ theme_override_styles/background = SubResource("StyleBoxFlat_s8xrf")
 theme_override_styles/fill = SubResource("StyleBoxFlat_ildp1")
 show_percentage = false
 
-[connection signal="button_down" from="Node2D/Pause Menu/Continue" to="Node2D/Pause Menu" method="_on_start_button_button_down"]
-[connection signal="button_down" from="Node2D/Pause Menu/Quit Button" to="Node2D/Pause Menu" method="_on_quit_button_button_down"]
+[connection signal="button_down" from="MainUI/Pause Menu/Continue" to="MainUI/Pause Menu" method="_on_start_button_button_down"]
+[connection signal="button_down" from="MainUI/Pause Menu/Quit Button" to="MainUI/Pause Menu" method="_on_quit_button_button_down"]
+[connection signal="input_event" from="MoonUI/Calendar/Area2D" to="MoonUI" method="_on_phase_clicked"]
+[connection signal="input_event" from="MoonUI/Moon/Area2D" to="MoonUI" method="_on_moon_clicked"]
