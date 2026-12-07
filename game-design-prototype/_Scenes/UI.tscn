@@ -46,7 +46,6 @@ size = Vector2(39.891243, 40.210533)
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 
 [node name="Ui" type="Node2D" unique_id=558917484]
-visible = false
 
 [node name="MainUI" type="Node2D" parent="." unique_id=333046257]
 visible = false
@@ -94,13 +93,12 @@ theme_override_font_sizes/font_size = 58
 text = "Quit"
 
 [node name="Map" type="CanvasLayer" parent="MainUI" unique_id=2049895931]
-visible = false
 
 [node name="MapButton" type="Button" parent="MainUI/Map" unique_id=1370039175]
-offset_left = 16.0
-offset_top = 11.0
-offset_right = 149.0
-offset_bottom = 88.0
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 157.0
+offset_bottom = 93.0
 theme_override_font_sizes/font_size = 50
 text = "Map"
 
@@ -194,27 +192,27 @@ offset_bottom = 542.4199
 scale = Vector2(0.7, 0.7)
 mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 30
-text = "Hunger:"
+text = "Firewood:"
 
 [node name="TownValues" type="CanvasLayer" parent="MainUI" unique_id=1262821120]
 visible = false
 script = ExtResource("5_npgfv")
 
 [node name="Fear" type="RichTextLabel" parent="MainUI/TownValues" unique_id=603665939]
-offset_left = 1017.0
-offset_top = 263.0
-offset_right = 1313.7251
-offset_bottom = 342.41998
+offset_left = 21.000061
+offset_top = 493.0
+offset_right = 317.72516
+offset_bottom = 572.42
 scale = Vector2(0.7, 0.7)
 mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 30
 text = "Fear:"
 
 [node name="Trust" type="RichTextLabel" parent="MainUI/TownValues" unique_id=338035938]
-offset_left = 1017.0
-offset_top = 291.0
-offset_right = 1313.725
-offset_bottom = 370.42004
+offset_left = 21.000061
+offset_top = 521.0
+offset_right = 317.72504
+offset_bottom = 600.42004
 scale = Vector2(0.7, 0.7)
 mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 30
@@ -246,6 +244,7 @@ show_percentage = false
 
 [node name="MoonUI" type="Node2D" parent="." unique_id=241588795]
 visible = false
+z_index = 5
 script = ExtResource("4_wuvig")
 
 [node name="Calendar" type="ColorRect" parent="MoonUI" unique_id=1561188110]
@@ -401,6 +400,16 @@ position = Vector2(17.534986, 20.631561)
 scale = Vector2(0.05496719, 0.4457895)
 texture = ExtResource("13_3pss7")
 
+[node name="RichTextLabel" type="RichTextLabel" parent="MoonUI/Calendar" unique_id=652879824]
+layout_mode = 0
+offset_left = -6.2689867
+offset_top = 3.6841774
+offset_right = 45.013393
+offset_bottom = 36.43269
+scale = Vector2(0.13, 1.035)
+theme_override_font_sizes/normal_font_size = 11
+text = "Current Phase:"
+
 [node name="ReferenceRect" type="ReferenceRect" parent="MoonUI" unique_id=1726382915]
 offset_left = 700.0
 offset_top = 136.0
@@ -426,10 +435,10 @@ shape = SubResource("CircleShape2D_g4v7s")
 position = Vector2(756, 157)
 
 [node name="SpoilTracker" type="ColorRect" parent="MoonUI" unique_id=818167284]
-offset_left = 700.0
-offset_top = 206.0
-offset_right = 1140.0
-offset_bottom = 253.07004
+offset_left = 702.0
+offset_top = 199.0
+offset_right = 1142.0
+offset_bottom = 246.07004
 color = Color(0.43298155, 0.28420192, 0.20380744, 1)
 
 [node name="RichTextLabel" type="RichTextLabel" parent="MoonUI/SpoilTracker" unique_id=1902747947]
@@ -502,6 +511,14 @@ position = Vector2(379, 24)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("15_x67d3")
 
+[node name="RichTextLabel6" type="RichTextLabel" parent="MoonUI/SpoilTracker" unique_id=1509422496]
+layout_mode = 0
+offset_left = -68.0
+offset_top = -1.0
+offset_right = 17.0
+offset_bottom = 52.0
+text = "Meat to Spoil:"
+
 [node name="Day" type="RichTextLabel" parent="MoonUI" unique_id=1589644696]
 offset_left = 695.0
 offset_top = -22.0
@@ -519,6 +536,8 @@ theme_override_font_sizes/normal_font_size = 29
 text = "Morning"
 
 [connection signal="button_down" from="MainUI/Pause Menu/Continue" to="MainUI/Pause Menu" method="_on_start_button_button_down"]
+[connection signal="pressed" from="MainUI/Pause Menu/Continue" to="MainUI/Pause Menu" method="_on_continue_pressed"]
 [connection signal="button_down" from="MainUI/Pause Menu/Quit Button" to="MainUI/Pause Menu" method="_on_quit_button_button_down"]
+[connection signal="pressed" from="MainUI/Pause Menu/Quit Button" to="MainUI/Pause Menu" method="_on_quit_button_pressed"]
 [connection signal="input_event" from="MoonUI/Calendar/Area2D" to="MoonUI" method="_on_phase_clicked"]
 [connection signal="input_event" from="MoonUI/Moon/Area2D" to="MoonUI" method="_on_moon_clicked"]

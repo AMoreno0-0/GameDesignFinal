@@ -139,6 +139,7 @@ text = "Cook"
 metadata/_edit_use_anchors_ = true
 
 [node name="Label3D" type="Label3D" parent="Cauldron/CookButton" unique_id=469607639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5994805, 1.1545714, 1.153583)
 
 [node name="Area3D" type="Area3D" parent="Cauldron" unique_id=1851064913]
 transform = Transform3D(0, 0, -0.50377834, 0, 0.50377834, 0, 0.50377834, 0, 0, 0.0312528, 0.2316285, -0.05564028)

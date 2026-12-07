@@ -13,11 +13,11 @@ func _ready() -> void:
 	$Bed/SleepButton.visible = false
 	
 	$Cauldron/Area3D.mouse_entered.connect(_on_mouse_entered.bind("cauldron"))
-	$Cauldron/Area3D.mouse_exited.connect(_on_mouse_entered.bind("cauldron"))
+	$Cauldron/Area3D.mouse_exited.connect(_on_mouse_exited.bind("cauldron"))
 	$Bed/Area3D.mouse_entered.connect(_on_mouse_entered.bind("bed"))
-	$Bed/Area3D.mouse_exited.connect(_on_mouse_entered.bind("bed"))
+	$Bed/Area3D.mouse_exited.connect(_on_mouse_exited.bind("bed"))
 	$Table/Area3D.mouse_entered.connect(_on_mouse_entered.bind("table"))
-	$Table/Area3D.mouse_exited.connect(_on_mouse_entered.bind("table"))
+	$Table/Area3D.mouse_exited.connect(_on_mouse_exited.bind("table"))
 	
 	$Cauldron/CookUI/Raw.pressed.connect(_on_cook_meat_pressed.bind("raw"))
 	$Cauldron/CookUI/Smoked.pressed.connect(_on_cook_meat_pressed.bind("smoked"))
@@ -26,13 +26,13 @@ func _ready() -> void:
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if Input.is_action_pressed("left_click"):
+	if Input.is_action_just_pressed("left_click"):
 		if cauldron_hover:
-			$Cauldron/CookButton.visible = true
+			$Cauldron/CookButton.visible = not $Cauldron/CookButton.visible
 		elif bed_hover:
-			$Bed/SleepButton.visible = true
+			$Bed/SleepButton.visible = not $Bed/SleepButton.visible
 		elif table_hover:
-			$Table/EatButton.visible = true
+			$Table/EatButton.visible = not $Table/EatButton.visible
 			
 func _on_mouse_entered(object:String) -> void:
 	match object:
@@ -53,12 +53,17 @@ func _on_mouse_exited(object:String) -> void:
 			table_hover = false
 
 func _on_cook_button_down() -> void: #Updated to fit with item_storage.gd
-	if PlayerInventory.has_any(['raw', 'smoked', 'brined', 'salted']):
-		$Cauldron/CookUI.visible = true
-	if $Cauldron/CookUI.visible == false:
-		$Cauldron/CookButton/Label3D.text = "No meat available to cook"
-		$Cauldron/CookButton/Label3D.visible = true
-	
+	if $Cauldron/CookButton/Cook.text == "Cook":
+		$Cauldron/CookButton/Cook.text = "Close"
+		if PlayerInventory.has_any(['raw', 'smoked', 'brined', 'salted']):
+			$Cauldron/CookUI.visible = true
+		else:
+			$Cauldron/CookButton/Label3D.text = "No meat available to cook"
+			$Cauldron/CookButton/Label3D.visible = true
+	else:
+		$Cauldron/CookUI.visible = false
+		$Cauldron/CookButton/Cook.visible = false
+		$Cauldron/CookButton/Label3D.visible = false
 	
 	#for item in PlayerInventory.inventory.values():
 	#	if item[0] is Meat and item[1] > 0:
@@ -78,25 +83,27 @@ func _on_cook_meat_pressed(type:String) -> void: #Cooks one piece of a chosen ki
 	#PlayerInventory._add_item(Meat.new("cooked", 1, false))
 
 func _on_eat_pressed() -> void:
-	if PlayerInventory.count_items("cooked") > 0:
-		if $Table/EatButton/Eat.text == "Eat":
-			$Table/EatButton/Eat.text = "Close"
-			$Table/EatUI.visible = true
-		elif $Table/EatButton/Eat.text == "Close":
-			$Table/EatUI/Eat.visible = false
+	for item in PlayerInventory.inventory:
+		if item == "cooked" and PlayerInventory.inventory[item].size() > 0:
+			if $Table/EatButton/Eat.text == "Eat":
+				$Table/EatButton/Eat.text = "Close"
+				$Table/EatUI.visible = true
+			elif $Table/EatButton/Eat.text == "Close":
+				$Table/EatUI/Eat.visible = false
 
 func _on_big_pressed() -> void:
 	$Table/EatButton.visible = false
-	if PlayerInventory.remove_one("cooked") == null:
-		return #Only eat if there is cooked meat to take 
-	HungerManager.eat(1.0)
+	var meat:Meat = Meat.new("cooked", 2, false)
+	PlayerInventory._delete_item(meat)
+	HungerManager.eat(1.0, meat)
 
 func _on_small_pressed() -> void:
 	$Table/EatButton.visible = false
-	if PlayerInventory.remove_one("cooked") == null:
-		return #Only eat if there is cooked meat to take 
-	HungerManager.eat(0.5)
+	var meat:Meat = Meat.new("cooked", 2, false)
+	PlayerInventory._delete_item(Meat.new("cooked", 1, false))
+	HungerManager.eat(0.5, meat)
 
 func _on_sleep_pressed() -> void:
-	TickManager.clock.timeout.emit()
+	if Ui.get_node("MoonUI").moon_moving == false:
+		TickManager.clock.timeout.emit()
 	

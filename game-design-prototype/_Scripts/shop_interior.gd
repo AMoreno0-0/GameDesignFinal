@@ -15,6 +15,7 @@ func _ready() -> void:
 	pose.play("Idle_A")
 	pose.seek(0.25, true)
 	pose.pause()
+	#UiManager.show_ui(false)
 
 func _exit_tree() -> void:
 	if is_instance_valid(Ui):
@@ -27,4 +28,5 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func _on_leave_pressed() -> void:
+	#UiManager.show_ui(true)
 	LocationHandler.change_location("town", "res://_Scenes/Town.tscn")

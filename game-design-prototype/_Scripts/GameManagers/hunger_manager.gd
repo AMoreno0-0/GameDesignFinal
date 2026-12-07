@@ -48,8 +48,15 @@ func _on_ticked(game_minutes: float) -> void:
 
 # ---- player ----
 
-func eat(meat_satiation: float) -> void:
+func eat(meat_satiation: float, meat: Meat) -> void:
 	set_fullness(fullness + meat_satiation * satiation_scale)
+
+	for phase in TickManager.meat_tracker:
+		if TickManager.meat_tracker[phase].has(meat.name):
+			TickManager.meat_tracker[phase][meat.name][1] -= 1
+			if TickManager.meat_tracker[phase][meat.name][1] <= 0:
+				TickManager.meat_tracker[phase].erase(meat.name)
+			break
 
 func set_fullness(v: float) -> void:
 	fullness = clampf(v, 0.0, MAX_FULLNESS)

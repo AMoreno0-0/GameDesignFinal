@@ -12,6 +12,7 @@ var phase_coords:Dictionary
 var mouse_pos:Vector2
 var phase_name:String
 var phase_index:int
+var moon_moving:bool
 
 ###
 
@@ -50,15 +51,18 @@ func time_changed(time:int) -> void:
 	$Day.text = "Day " + str(TickManager.days)
 	
 func change_moon_ui(phase_index:int) -> void:
+	moon_moving = true
 	phase_name = MoonPhaseHandler.phase[phase_index]
 	print(phase_index)
 	print(phase_name)
 	$Moon.texture = moon_sprites[phase_name][0]
-	var move_x:float = 55.0 if phase_name != "full" else -385.0
+	var move_x:float = 55.0 if phase_name != "waning gibbous" else -385.0
 	var target:Vector2 = Vector2($ReferenceRect.position.x + move_x, $ReferenceRect.position.y)
 	
 	var tween := create_tween()
 	tween.tween_property($ReferenceRect, "position", target, 0.3)
+	await tween.finished
+	moon_moving = false
 
 func _on_moon_clicked(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event.is_action_pressed("left_click"):

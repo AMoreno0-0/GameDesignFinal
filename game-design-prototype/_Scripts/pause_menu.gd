@@ -13,8 +13,8 @@ func _set_paused(value: bool) -> void:
 	visible = value
 	PauseHandler.set_paused(value)
 
-func _on_start_button_button_down() -> void:
+func _on_continue_pressed() -> void:
 	_set_paused(false)
 
-func _on_quit_button_button_down() -> void:
+func _on_quit_button_pressed() -> void:
 	get_tree().quit()

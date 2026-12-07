@@ -30,7 +30,10 @@ func _spot_id() -> String:
 	return str(get_path())
 
 func _player_has_meat() -> bool:
-	return PlayerInventory.has_any(MEAT_TYPES)
+	for type in MEAT_TYPES:
+		if PlayerInventory.inventory.has(type) and PlayerInventory.inventory[type].size() > 0:
+			return true
+	return false
 
 func _update_prompt() -> void:
 	$Area3D/Hang.visible = player_near and _player_has_meat()
@@ -48,16 +51,12 @@ func _on_body_exited(body: Node3D) -> void:
 		_update_prompt()
 
 func _on_meat_button_pressed(type: String) -> void:
-	var piece = PlayerInventory.remove_one(type) as Meat
-	if piece == null:
-		return 
-	
-	var satiation: float = piece.satiation
-	
-	#if not PlayerInventory.inventory.has(type) or PlayerInventory.inventory[type][1] <= 0:
-	#	return
-	#var satiation: float = PlayerInventory.inventory[type][0].satiation
-	#PlayerInventory._delete_item(Meat.new(type, 2, false))
+	if not PlayerInventory.inventory.has(type) or PlayerInventory.inventory[type].size() <= 0:
+		return
+	var satiation: float = PlayerInventory.inventory[type][0].satiation
+	PlayerInventory._delete_item(Meat.new(type, 2, false))
+  
+  ###
 	Werewolf.set_aside(_spot_id(), satiation)
 	_spawn_meat(satiation, Werewolf.meat_at(_spot_id()).size() - 1)
 	_update_prompt()

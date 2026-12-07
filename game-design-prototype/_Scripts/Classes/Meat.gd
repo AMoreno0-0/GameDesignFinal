@@ -3,7 +3,7 @@ class_name Meat
 
 var hunted:bool
 var size:int
-var freshness:float
+var freshness:int
 var hours_left: float
 var satiation:float
 
@@ -32,10 +32,20 @@ func _init(item_name:String, item_size:int, was_hunted:bool, item_price:int = 0)
 			item_price = 4
 		"cooked":	
 			item_price = 5
-	freshness = FRESHNESS_HOURS.get(item_name)
-	hours_left = freshness
-	
-	
+			freshness = 6
+			#1800
+		"smoked":
+			item_price = 2
+			freshness = 2
+		"brined":
+			item_price = 3
+			freshness = 3
+		"salted":
+			item_price = 4
+			freshness = 4
+		"cooked":	
+			item_price = 5
+			freshness = 6
 			
 	satiation = 1 if size == LARGE else 0.5
 	item_price += modifier[size]
@@ -43,9 +53,3 @@ func _init(item_name:String, item_size:int, was_hunted:bool, item_price:int = 0)
 	
 func _get_freshness():
 	return freshness
-	
-func _get_age(game_hours: float) -> bool:
-	hours_left -= game_hours
-	if hours_left <= 0.0:
-		return true
-	return false

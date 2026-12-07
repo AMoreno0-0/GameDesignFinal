@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://drt3xqhimhr6" path="res://Assets/interior__free__zappypixel/GLB format free/bowl.04.glb" id="8_kog0i"]
 [ext_resource type="PackedScene" uid="uid://csqnt7u4yuq1m" path="res://Assets/interior__free__zappypixel/GLB format free/candlestick.01.glb" id="9_oyut6"]
 [ext_resource type="PackedScene" uid="uid://bvxm31byr6mqb" path="res://Assets/Characters/Shopkeepers/Barbarian.glb" id="10_2qi1k"]
-[ext_resource type="AnimationLibrary" uid="uid://cudvvbxm4vfqi" path="res://Assets/Characters/Rogue/rogue_locomotion.tres" id="11_gvovm"]
+[ext_resource type="AnimationLibrary" uid="uid://bshejp5jc7cyt" path="res://Assets/Characters/Rogue/rogue_locomotion.tres" id="11_gvovm"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_akpj0"]
 albedo_color = Color(0.32941177, 0.27450982, 0.22745098, 1)
@@ -389,9 +389,9 @@ text = "Sell"
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1413970331]
 offset_left = 882.0
-offset_top = 38.0
+offset_top = 168.0
 offset_right = 922.0
-offset_bottom = 175.0
+offset_bottom = 297.28217
 scale = Vector2(6.15, 12.05)
 
 [node name="Inventory" type="CanvasLayer" parent="ColorRect" unique_id=2002255089]
@@ -400,9 +400,9 @@ script = ExtResource("1_ll8dd")
 [node name="Slot1" type="Button" parent="ColorRect/Inventory" unique_id=500598818]
 anchors_preset = -1
 offset_left = 900.0
-offset_top = 153.0
+offset_top = 190.0
 offset_right = 1110.0
-offset_bottom = 243.0
+offset_bottom = 280.0
 theme_override_font_sizes/font_size = 28
 text = "Slot1"
 text_overrun_behavior = 3
@@ -410,9 +410,9 @@ text_overrun_behavior = 3
 [node name="Slot2" type="Button" parent="ColorRect/Inventory" unique_id=1279984631]
 anchors_preset = -1
 offset_left = 900.0
-offset_top = 271.0
+offset_top = 308.0
 offset_right = 1110.0
-offset_bottom = 361.0
+offset_bottom = 398.0
 theme_override_font_sizes/font_size = 28
 text = "Slot2"
 text_overrun_behavior = 3
@@ -420,9 +420,9 @@ text_overrun_behavior = 3
 [node name="Slot3" type="Button" parent="ColorRect/Inventory" unique_id=944458002]
 anchors_preset = -1
 offset_left = 900.0
-offset_top = 389.0
+offset_top = 426.0
 offset_right = 1110.0
-offset_bottom = 479.0
+offset_bottom = 516.0
 theme_override_font_sizes/font_size = 28
 text = "Slot3"
 text_overrun_behavior = 3
@@ -430,20 +430,20 @@ text_overrun_behavior = 3
 [node name="Slot4" type="Button" parent="ColorRect/Inventory" unique_id=1415338739]
 anchors_preset = -1
 offset_left = 900.0
-offset_top = 507.0
+offset_top = 544.0
 offset_right = 1110.0
-offset_bottom = 597.0
+offset_bottom = 634.0
 theme_override_font_sizes/font_size = 28
 text = "Slot4"
 text_overrun_behavior = 3
 
-[node name="Leave" type="CanvasLayer" parent="." unique_id=482380997]
+[node name="Leave" type="CanvasLayer" parent="." unique_id=1651053385]
 
-[node name="Leave" type="Button" parent="Leave" unique_id=913144881]
-offset_left = 23.0
-offset_top = 15.0
-offset_right = 166.0
-offset_bottom = 90.0
+[node name="Leave" type="Button" parent="Leave" unique_id=1162046246]
+offset_left = 160.0
+offset_top = 17.0
+offset_right = 303.0
+offset_bottom = 94.0
 theme_override_font_sizes/font_size = 48
 text = "Leave"
 
