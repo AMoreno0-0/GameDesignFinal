@@ -31,7 +31,6 @@ var _phase := "new"
 
 func _ready() -> void:
 	TickManager.phase_updated.connect(_on_phase_updated)
-	TickManager.ticked.connect(_on_ticked)
 	TickManager.werewolf_night_changed.connect(_on_werewolf_night_changed)
 	_phase = MoonPhaseHandler.phase[MoonPhaseHandler.moon_index]
 	is_wolf_night = TickManager.is_werewolf_night

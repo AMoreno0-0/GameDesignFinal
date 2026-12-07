@@ -18,6 +18,27 @@
 [ext_resource type="PackedScene" uid="uid://b73teiexlmwe" path="res://Assets/Free Forest Nature Pack/Grass/Flat_Grass_small.glb" id="15_wpnbt"]
 [ext_resource type="PackedScene" uid="uid://4587i04ir6fu" path="res://Assets/Free Forest Nature Pack/Grass/Flat_Grass_large.glb" id="16_7q2kf"]
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jxu2k"]
+
+[sub_resource type="Sky" id="Sky_jxu2k"]
+sky_material = SubResource("ProceduralSkyMaterial_jxu2k")
+
+[sub_resource type="Environment" id="Environment_wpnbt"]
+background_mode = 1
+background_color = Color(0.44876593, 0.67731017, 0.81637377, 1)
+sky = SubResource("Sky_jxu2k")
+ambient_light_source = 3
+ambient_light_color = Color(0.07247477, 0.4828515, 0.7697969, 1)
+reflected_light_source = 2
+tonemap_mode = 4
+ssao_enabled = true
+ssil_enabled = true
+fog_enabled = true
+fog_light_color = Color(0.72582346, 0.50215435, 0.22704107, 1)
+fog_sky_affect = 0.003
+volumetric_fog_density = 0.0351
+volumetric_fog_albedo = Color(0.5846034, 0.7660611, 0.760408, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7tfte"]
 resource_name = "plaster"
 cull_mode = 2
@@ -230,31 +251,13 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_84t1f")
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_57qmd"]
-
-[sub_resource type="Sky" id="Sky_jxu2k"]
-sky_material = SubResource("ProceduralSkyMaterial_57qmd")
-
-[sub_resource type="Environment" id="Environment_g4v7s"]
-background_mode = 1
-background_color = Color(0.44876593, 0.67731017, 0.81637377, 1)
-sky = SubResource("Sky_jxu2k")
-ambient_light_source = 3
-ambient_light_color = Color(0.07247477, 0.4828515, 0.7697969, 1)
-reflected_light_source = 2
-tonemap_mode = 4
-ssao_enabled = true
-ssil_enabled = true
-fog_enabled = true
-fog_light_color = Color(0.72582346, 0.50215435, 0.22704107, 1)
-fog_sky_affect = 0.003
-volumetric_fog_density = 0.0351
-volumetric_fog_albedo = Color(0.5846034, 0.7660611, 0.760408, 1)
-
 [node name="Homestead" type="Node3D" unique_id=26062105]
 
 [node name="homestead" type="Node3D" parent="." unique_id=1240894968]
 script = ExtResource("1_cu61t")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="homestead" unique_id=466128496]
+environment = SubResource("Environment_wpnbt")
 
 [node name="Sun" type="DirectionalLight3D" parent="homestead" unique_id=833865200]
 transform = Transform3D(0.5, 2.9802322e-08, 0.86602545, -0.86602545, 1.1920929e-07, 0.5, -8.940697e-08, -1, 1.1920929e-07, 0, 6.941207, 4.218802)
@@ -880,8 +883,5 @@ mesh = ExtResource("8_rucak")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5366516, 4.1940928)
 destination_name = "storehouse interior"
 destination_scene = "uid://bbqf40osw4bxy"
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1792488969]
-environment = SubResource("Environment_g4v7s")
 
 [editable path="homestead/house/SceneExit"]

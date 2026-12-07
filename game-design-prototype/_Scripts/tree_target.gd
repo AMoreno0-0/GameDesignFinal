@@ -12,7 +12,7 @@ func _ready() -> void:
 	$PlaceMeat.visible = false
 	$Area3D/Hang.visible = false
 	for type in MEAT_TYPES:
-		get_node("CanvasLayer/" + type.capitalize()).pressed.connect(_on_meat_button_pressed.bind(type))
+		get_node("PlaceMeat/" + type.capitalize()).pressed.connect(_on_meat_button_pressed.bind(type))
 
   # Put back the meat that was hung here earlier
 	var pieces: Array = Werewolf.meat_at(_spot_id())
@@ -35,7 +35,7 @@ func _player_has_meat() -> bool:
 func _update_prompt() -> void:
 	$Area3D/Hang.visible = player_near and _player_has_meat()
 	if not $Area3D/Hang.visible:
-		$CanvasLayer.visible = false
+		$PlaceMeat.visible = false
 
 func _on_body_entered(body: Node3D) -> void:
 	if body.is_in_group("player"):

@@ -98,5 +98,5 @@ func _on_small_pressed() -> void:
 	HungerManager.eat(0.5)
 
 func _on_sleep_pressed() -> void:
-	TickManager.timer.timeout.emit()
+	TickManager.clock.timeout.emit()
 	

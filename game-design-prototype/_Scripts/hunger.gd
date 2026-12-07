@@ -1,4 +1,4 @@
-extends CanvasLayer
+extends Node2D
 
 @onready var fullness_bar: ProgressBar = $HungerBar
 @onready var wolf_bar: ProgressBar = $WolfBar

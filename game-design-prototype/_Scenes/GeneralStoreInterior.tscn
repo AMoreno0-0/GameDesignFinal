@@ -1,78 +1,445 @@
 [gd_scene format=3 uid="uid://c3alf0jtf63qo"]
 
+[ext_resource type="Script" path="res://_Scripts/shop_interior.gd" id="1_1hhsj"]
+[ext_resource type="PackedScene" path="res://Assets/interior__free__zappypixel/GLB format free/table.01.glb" id="2_7ibsl"]
+[ext_resource type="PackedScene" path="res://Assets/interior__free__zappypixel/GLB format free/shelf.01.glb" id="3_8kud4"]
+[ext_resource type="PackedScene" path="res://Assets/interior__free__zappypixel/GLB format free/bottle.02.glb" id="4_xs07x"]
+[ext_resource type="PackedScene" path="res://Assets/interior__free__zappypixel/GLB format free/box.05.glb" id="5_qu28i"]
+[ext_resource type="PackedScene" path="res://Assets/interior__free__zappypixel/GLB format free/pot.03.glb" id="6_ayoyb"]
+[ext_resource type="PackedScene" path="res://Assets/interior__free__zappypixel/GLB format free/bottle.06.glb" id="7_phvhd"]
+[ext_resource type="PackedScene" path="res://Assets/interior__free__zappypixel/GLB format free/paper.01.glb" id="8_2230u"]
+[ext_resource type="PackedScene" path="res://Assets/interior__free__zappypixel/GLB format free/bowl.04.glb" id="9_g77dd"]
+[ext_resource type="PackedScene" path="res://Assets/interior__free__zappypixel/GLB format free/candlestick.01.glb" id="10_8x5l2"]
+[ext_resource type="PackedScene" path="res://Assets/Characters/Shopkeepers/Mage.glb" id="11_nln12"]
+[ext_resource type="AnimationLibrary" path="res://Assets/Characters/Rogue/rogue_locomotion.tres" id="12_1f8j5"]
+
 [ext_resource type="Script" uid="uid://craijbyetnk5y" path="res://_Scripts/shop.gd" id="1_xeqv5"]
 
-[node name="GeneralStoreInterior" type="Node3D" unique_id=864652298]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wrck4"]
+albedo_color = Color(0.32941177, 0.27450982, 0.22745098, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BoxMesh_j1i04"]
+material = SubResource("StandardMaterial3D_wrck4")
+size = Vector3(10, 0.24, 9)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hmdnp"]
+albedo_color = Color(0.5764706, 0.5058824, 0.41960785, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BoxMesh_8bu35"]
+material = SubResource("StandardMaterial3D_hmdnp")
+size = Vector3(10, 4.6, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yt8ij"]
+albedo_color = Color(0.46666667, 0.40784314, 0.32941177, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BoxMesh_bfbik"]
+material = SubResource("StandardMaterial3D_yt8ij")
+size = Vector3(0.2, 4.6, 6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fhxve"]
+albedo_color = Color(0.46666667, 0.40784314, 0.32941177, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BoxMesh_2hx3h"]
+material = SubResource("StandardMaterial3D_fhxve")
+size = Vector3(0.2, 4.6, 6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fi4q1"]
+albedo_color = Color(0.31764707, 0.21960784, 0.16078432, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BoxMesh_q8y7v"]
+material = SubResource("StandardMaterial3D_fi4q1")
+size = Vector3(0.16, 4.3, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dhc0c"]
+albedo_color = Color(0.31764707, 0.21960784, 0.16078432, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BoxMesh_5n40e"]
+material = SubResource("StandardMaterial3D_dhc0c")
+size = Vector3(0.16, 4.3, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1lg4g"]
+albedo_color = Color(0.31764707, 0.21960784, 0.16078432, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BoxMesh_ibvgg"]
+material = SubResource("StandardMaterial3D_1lg4g")
+size = Vector3(0.16, 4.3, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_urjfk"]
+albedo_color = Color(0.31764707, 0.21960784, 0.16078432, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BoxMesh_fbpt3"]
+material = SubResource("StandardMaterial3D_urjfk")
+size = Vector3(0.16, 4.3, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j43kp"]
+albedo_color = Color(0.31764707, 0.21960784, 0.16078432, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BoxMesh_m08kw"]
+material = SubResource("StandardMaterial3D_j43kp")
+size = Vector3(10, 0.15, 0.25)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c2yo8"]
+albedo_color = Color(0.31764707, 0.21960784, 0.16078432, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BoxMesh_nhpct"]
+material = SubResource("StandardMaterial3D_c2yo8")
+size = Vector3(10, 0.15, 0.25)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ikc3x"]
+albedo_color = Color(0.3372549, 0.4, 0.34117648, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BoxMesh_dkiq6"]
+material = SubResource("StandardMaterial3D_ikc3x")
+size = Vector3(1.35, 1.7, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qh1o0"]
+albedo_color = Color(0.76862746, 0.6392157, 0.41960785, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BoxMesh_66sib"]
+material = SubResource("StandardMaterial3D_qh1o0")
+size = Vector3(0.1, 1.5, 0.03)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mtji8"]
+albedo_color = Color(0.31764707, 0.21960784, 0.16078432, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BoxMesh_qbo5o"]
+material = SubResource("StandardMaterial3D_mtji8")
+size = Vector3(5.25, 0.93, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u2ley"]
+albedo_color = Color(0.5568628, 0.4392157, 0.31764707, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BoxMesh_7ugy0"]
+material = SubResource("StandardMaterial3D_u2ley")
+size = Vector3(0.025, 0.82, 0.025)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_75c77"]
+albedo_color = Color(0.5568628, 0.4392157, 0.31764707, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BoxMesh_i0kvq"]
+material = SubResource("StandardMaterial3D_75c77")
+size = Vector3(0.025, 0.82, 0.025)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4ham7"]
+albedo_color = Color(0.5568628, 0.4392157, 0.31764707, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BoxMesh_xks5g"]
+material = SubResource("StandardMaterial3D_4ham7")
+size = Vector3(0.025, 0.82, 0.025)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ws3fl"]
+albedo_color = Color(0.5568628, 0.4392157, 0.31764707, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BoxMesh_fkoua"]
+material = SubResource("StandardMaterial3D_ws3fl")
+size = Vector3(0.025, 0.82, 0.025)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oqabv"]
+albedo_color = Color(0.5568628, 0.4392157, 0.31764707, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BoxMesh_yuxcy"]
+material = SubResource("StandardMaterial3D_oqabv")
+size = Vector3(0.025, 0.82, 0.025)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_skiyx"]
+albedo_color = Color(0.5568628, 0.4392157, 0.31764707, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BoxMesh_xa87s"]
+material = SubResource("StandardMaterial3D_skiyx")
+size = Vector3(0.025, 0.82, 0.025)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n6bi7"]
+albedo_color = Color(0.5568628, 0.4392157, 0.31764707, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BoxMesh_dwdk3"]
+material = SubResource("StandardMaterial3D_n6bi7")
+size = Vector3(0.025, 0.82, 0.025)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r15w7"]
+albedo_color = Color(0.31764707, 0.21960784, 0.16078432, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BoxMesh_rcl0l"]
+material = SubResource("StandardMaterial3D_r15w7")
+size = Vector3(1.85, 0.1, 0.65)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_45nxt"]
+albedo_color = Color(0.31764707, 0.21960784, 0.16078432, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BoxMesh_gkd1e"]
+material = SubResource("StandardMaterial3D_45nxt")
+size = Vector3(1.85, 0.1, 0.65)
+
+[sub_resource type="Environment" id="Environment_agg6h"]
+background_mode = 1
+background_color = Color(0.1882353, 0.16078432, 0.13725491, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 0.9019608, 0.7921569, 1)
+ambient_light_energy = 0.35
+tonemap_mode = 2
+
+[node name="GeneralStoreInterior" type="Node3D" unique_id=2046925676]
+script = ExtResource("1_1hhsj")
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=825080857]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+mesh = SubResource("BoxMesh_j1i04")
+
+[node name="BackWall" type="MeshInstance3D" parent="." unique_id=1487514330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, -3)
+mesh = SubResource("BoxMesh_8bu35")
+
+[node name="LeftWall" type="MeshInstance3D" parent="." unique_id=496316646]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2.3, 0)
+mesh = SubResource("BoxMesh_bfbik")
+
+[node name="RightWall" type="MeshInstance3D" parent="." unique_id=949362025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2.3, 0)
+mesh = SubResource("BoxMesh_2hx3h")
+
+[node name="WallPost" type="MeshInstance3D" parent="." unique_id=252188420]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7, 2.15, -2.82)
+mesh = SubResource("BoxMesh_q8y7v")
+
+[node name="@MeshInstance3D@41" type="MeshInstance3D" parent="." unique_id=1556670888]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 2.15, -2.82)
+mesh = SubResource("BoxMesh_5n40e")
+
+[node name="@MeshInstance3D@42" type="MeshInstance3D" parent="." unique_id=778978180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2.15, -2.82)
+mesh = SubResource("BoxMesh_ibvgg")
+
+[node name="@MeshInstance3D@43" type="MeshInstance3D" parent="." unique_id=324791838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 2.15, -2.82)
+mesh = SubResource("BoxMesh_fbpt3")
+
+[node name="WallBeam" type="MeshInstance3D" parent="." unique_id=1033474358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -2.8)
+mesh = SubResource("BoxMesh_m08kw")
+
+[node name="@MeshInstance3D@44" type="MeshInstance3D" parent="." unique_id=655158480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, -2.8)
+mesh = SubResource("BoxMesh_nhpct")
+
+[node name="ShopBanner" type="MeshInstance3D" parent="." unique_id=1516878156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 2.7, -2.78)
+mesh = SubResource("BoxMesh_dkiq6")
+
+[node name="BannerStripe" type="MeshInstance3D" parent="." unique_id=883056953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 2.7, -2.72)
+mesh = SubResource("BoxMesh_66sib")
+
+[node name="Counter" type="Node3D" parent="." unique_id=1367277443 instance=ExtResource("2_7ibsl")]
+transform = Transform3D(2.157378, 0, 0, 0, 0.8437898, 0, 0, 0, 0.8765526, -0.9873591, -3.0176275e-07, 0.15000007)
+
+[node name="CounterFront" type="MeshInstance3D" parent="." unique_id=1001552491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.49, 0.65)
+mesh = SubResource("BoxMesh_qbo5o")
+
+[node name="CounterPanel" type="MeshInstance3D" parent="." unique_id=1243838090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0.49, 0.73)
+mesh = SubResource("BoxMesh_7ugy0")
+
+[node name="@MeshInstance3D@45" type="MeshInstance3D" parent="." unique_id=663985242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.45, 0.49, 0.73)
+mesh = SubResource("BoxMesh_i0kvq")
+
+[node name="@MeshInstance3D@46" type="MeshInstance3D" parent="." unique_id=1000167932]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 0.49, 0.73)
+mesh = SubResource("BoxMesh_xks5g")
+
+[node name="@MeshInstance3D@47" type="MeshInstance3D" parent="." unique_id=1343878146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.49, 0.73)
+mesh = SubResource("BoxMesh_fkoua")
+
+[node name="@MeshInstance3D@48" type="MeshInstance3D" parent="." unique_id=812249524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.49, 0.73)
+mesh = SubResource("BoxMesh_yuxcy")
+
+[node name="@MeshInstance3D@49" type="MeshInstance3D" parent="." unique_id=790922175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.49, 0.73)
+mesh = SubResource("BoxMesh_xa87s")
+
+[node name="@MeshInstance3D@50" type="MeshInstance3D" parent="." unique_id=1884336849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.49, 0.73)
+mesh = SubResource("BoxMesh_dwdk3")
+
+[node name="LeftShelf" type="Node3D" parent="." unique_id=973302144 instance=ExtResource("3_8kud4")]
+transform = Transform3D(1.0469946, 0, 0, 0, 6.8572783, 0, 0, 0, 1.4188224, -3.3, -2.0436282e-07, -2.7902915)
+
+[node name="RightShelf" type="Node3D" parent="." unique_id=1820591589 instance=ExtResource("3_8kud4")]
+transform = Transform3D(1.0469946, 0, 0, 0, 6.8572783, 0, 0, 0, 1.4188224, 2.35, -2.0436282e-07, -2.7902915)
+
+[node name="LeftDisplayShelf" type="MeshInstance3D" parent="." unique_id=1067112545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 1.4, -2.2)
+mesh = SubResource("BoxMesh_rcl0l")
+
+[node name="RightDisplayShelf" type="MeshInstance3D" parent="." unique_id=141691369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35, 1.4, -2.2)
+mesh = SubResource("BoxMesh_gkd1e")
+
+[node name="ShelfGoods" type="Node3D" parent="." unique_id=1596053789 instance=ExtResource("4_xs07x")]
+transform = Transform3D(0.7397305, 0, 0, 0, 0.9869919, 0, 0, 0, 0.72118384, -3.7999837, 1.4516909, -2.2)
+
+[node name="@Node3D@51" type="Node3D" parent="." unique_id=1921288678 instance=ExtResource("4_xs07x")]
+transform = Transform3D(0.7397305, 0, 0, 0, 0.9869919, 0, 0, 0, 0.72118384, -3.2999837, 1.4516909, -2.2)
+
+[node name="@Node3D@52" type="Node3D" parent="." unique_id=268385926 instance=ExtResource("4_xs07x")]
+transform = Transform3D(0.7397305, 0, 0, 0, 0.9869919, 0, 0, 0, 0.72118384, -2.7999837, 1.4516909, -2.2)
+
+[node name="@Node3D@53" type="Node3D" parent="." unique_id=515381500 instance=ExtResource("4_xs07x")]
+transform = Transform3D(0.7397305, 0, 0, 0, 0.9869919, 0, 0, 0, 0.72118384, 1.8500162, 1.4516909, -2.2)
+
+[node name="@Node3D@54" type="Node3D" parent="." unique_id=1379167066 instance=ExtResource("4_xs07x")]
+transform = Transform3D(0.7397305, 0, 0, 0, 0.9869919, 0, 0, 0, 0.72118384, 2.350016, 1.4516909, -2.2)
+
+[node name="@Node3D@55" type="Node3D" parent="." unique_id=2015496922 instance=ExtResource("4_xs07x")]
+transform = Transform3D(0.7397305, 0, 0, 0, 0.9869919, 0, 0, 0, 0.72118384, 2.850016, 1.4516909, -2.2)
+
+[node name="StockCrate" type="Node3D" parent="." unique_id=2039582521 instance=ExtResource("5_qu28i")]
+transform = Transform3D(0.7645685, 0, 0, 0, 1.6407999, 0, 0, 0, 1.0817364, -3.9980364, 0, -0.9282233)
+
+[node name="StackedCrate" type="Node3D" parent="." unique_id=330062971 instance=ExtResource("5_qu28i")]
+transform = Transform3D(0.62964463, 0, 0, 0, 1.2032533, 0, 0, 0, 0.87891084, -3.9983828, 0.75, -0.92293143)
+
+[node name="CounterPot" type="Node3D" parent="." unique_id=1764414867 instance=ExtResource("6_ayoyb")]
+transform = Transform3D(0.90661, 0, 0, 0, 1.2062614, 0, 0, 0, 0.9124572, 0.6025731, 1.0814964, 0.10433962)
+
+[node name="CounterBottle" type="Node3D" parent="." unique_id=1086412521 instance=ExtResource("7_phvhd")]
+transform = Transform3D(1.5037863, 0, 0, 0, 1.4406275, 0, 0, 0, 1.4301857, 1.0499971, 1.08, 0.1)
+
+[node name="Ledger" type="Node3D" parent="." unique_id=324625864 instance=ExtResource("8_2230u")]
+transform = Transform3D(0.9344123, 0, 0, 0, 0.23657387, 0, 0, 0, 0.6700164, -1.8015655, 1.0904057, 0.32370958)
+
+[node name="CounterBowl" type="Node3D" parent="." unique_id=2146246984 instance=ExtResource("9_g77dd")]
+transform = Transform3D(0.8102775, 0, 0, 0, 2.08324, 0, 0, 0, 0.72024673, -2.65, 1.09, 0.15)
+
+[node name="Candle" type="Node3D" parent="." unique_id=6026614 instance=ExtResource("10_8x5l2")]
+transform = Transform3D(0.51498514, 0, 0, 0, 1.1286491, 0, 0, 0, 0.5543264, -3.0929027, 1.08, 0.1)
+
+[node name="Shopkeeper" type="Node3D" parent="." unique_id=2119107099]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.35, -0.85)
+
+[node name="Model" type="Node3D" parent="Shopkeeper" unique_id=2145488037 instance=ExtResource("11_nln12")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Shopkeeper" unique_id=9199460]
+root_node = NodePath("../Model")
+libraries/ = ExtResource("12_1f8j5")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1562951203]
+transform = Transform3D(1, 0, 0, 0, 0.98861885, 0.15044199, 0, -0.15044199, 0.98861885, 0, 2.5, 6.2)
+current = true
+fov = 48.0
+
+[node name="@WorldEnvironment@57" type="WorldEnvironment" parent="." unique_id=1394254581]
+environment = SubResource("Environment_agg6h")
+
+[node name="@DirectionalLight3D@58" type="DirectionalLight3D" parent="." unique_id=362117755]
+transform = Transform3D(0.90630776, 0.24240388, -0.34618863, 0, 0.81915206, 0.57357645, 0.42261827, -0.5198368, 0.74240386, 0, 0, 0)
+light_color = Color(1, 0.9019608, 0.7764706, 1)
+light_energy = 0.65
+shadow_enabled = true
+
+[node name="@OmniLight3D@59" type="OmniLight3D" parent="." unique_id=750248191]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3, 1.8)
+light_color = Color(1, 0.8, 0.5411765, 1)
+light_energy = 0.5
+omni_range = 7.0
 
 [node name="BuySell" type="CanvasLayer" parent="." unique_id=526755102]
 script = ExtResource("1_xeqv5")
 
 [node name="BuyButton" type="Button" parent="BuySell" unique_id=1117872646]
 anchors_preset = -1
-anchor_right = 0.071
+anchor_right = 0.0
 offset_left = 33.0
-offset_top = 522.0
-offset_right = 252.0
+offset_top = 542.0
+offset_right = 253.0
 offset_bottom = 617.0
-theme_override_font_sizes/font_size = 63
+theme_override_font_sizes/font_size = 36
 text = "Buy"
 
 [node name="SellButton" type="Button" parent="BuySell" unique_id=1083476413]
 anchors_preset = -1
-anchor_right = 0.09
-offset_left = 419.0
-offset_top = 522.0
-offset_right = 638.0
+anchor_right = 0.0
+offset_left = 303.0
+offset_top = 542.0
+offset_right = 523.0
 offset_bottom = 617.0
-theme_override_font_sizes/font_size = 63
+theme_override_font_sizes/font_size = 36
 text = "Sell"
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=2007649943]
-offset_left = 800.99994
-offset_top = 38.000004
-offset_right = 840.99994
-offset_bottom = 78.0
-scale = Vector2(7.48, 14.44)
+offset_left = 882.0
+offset_top = 135.0
+offset_right = 922.0
+offset_bottom = 175.0
+scale = Vector2(6.15, 12.05)
 
 [node name="Inventory" type="CanvasLayer" parent="ColorRect" unique_id=1087840110]
 script = ExtResource("1_xeqv5")
 
 [node name="Slot1" type="Button" parent="ColorRect/Inventory" unique_id=322989444]
 anchors_preset = -1
-anchor_right = 0.071
-offset_left = 833.0
-offset_top = 60.0
-offset_right = 982.0
-offset_bottom = 155.0
-theme_override_font_sizes/font_size = 63
+anchor_right = 0.0
+offset_left = 900.0
+offset_top = 153.0
+offset_right = 1110.0
+offset_bottom = 243.0
+theme_override_font_sizes/font_size = 28
+text_overrun_behavior = 3
 text = "Slot1"
 
 [node name="Slot2" type="Button" parent="ColorRect/Inventory" unique_id=1538850706]
 anchors_preset = -1
-anchor_right = 0.071
-offset_left = 833.0
-offset_top = 200.0
-offset_right = 982.0
-offset_bottom = 295.0
-theme_override_font_sizes/font_size = 63
+anchor_right = 0.0
+offset_left = 900.0
+offset_top = 271.0
+offset_right = 1110.0
+offset_bottom = 361.0
+theme_override_font_sizes/font_size = 28
+text_overrun_behavior = 3
 text = "Slot2"
 
 [node name="Slot3" type="Button" parent="ColorRect/Inventory" unique_id=1487375139]
 anchors_preset = -1
-anchor_right = 0.071
-offset_left = 832.0
-offset_top = 344.0
-offset_right = 981.0
-offset_bottom = 439.0
-theme_override_font_sizes/font_size = 63
+anchor_right = 0.0
+offset_left = 900.0
+offset_top = 389.0
+offset_right = 1110.0
+offset_bottom = 479.0
+theme_override_font_sizes/font_size = 28
+text_overrun_behavior = 3
 text = "Slot3"
 
 [node name="Slot4" type="Button" parent="ColorRect/Inventory" unique_id=175884056]
 anchors_preset = -1
-anchor_right = 0.071
-offset_left = 832.0
-offset_top = 487.0
-offset_right = 981.0
-offset_bottom = 582.0
-theme_override_font_sizes/font_size = 63
+anchor_right = 0.0
+offset_left = 900.0
+offset_top = 507.0
+offset_right = 1110.0
+offset_bottom = 597.0
+theme_override_font_sizes/font_size = 28
+text_overrun_behavior = 3
 text = "Slot4"

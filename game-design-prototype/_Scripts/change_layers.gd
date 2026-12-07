@@ -54,8 +54,8 @@ func _change_layer(index:int) -> void:
 	
 	if is_instance_valid(Player.player):
 		Player.player.global_position.z += z_change
+		animal_z = int(Player.player.global_position.z) - 2
 		
-	animal_z = z_change - 2
 	layer = index
 	get_parent().spawn_animals(animal_z)
 	

@@ -16,7 +16,7 @@ func _ready() -> void:
 			Player.player.get_parent().remove_child(Player.player)
 		add_child(Player.player)
 		spawns[Player.player.global_position] = 0
-	spawn_animals(1)
+	spawn_animals(Player.player.global_position.z - 2)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -25,6 +25,7 @@ func _process(delta: float) -> void:
 func spawn_animals(z:int) -> void:
 	spawns.clear()
 	for i in range(randi_range(layer+2, layer+4)):
+		print("spawn")
 		var rng = RandomNumberGenerator.new()
 		var animal_sizes = [1, 2]
 		var weights = PackedFloat32Array([2, 1])
