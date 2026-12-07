@@ -13,7 +13,35 @@ func _add_item(item:Item):
 
 func _delete_item(item:Item):
 	var curr_count = inventory.get(item.name, [item, 0])[1]
+	if curr_count <= 0:
+		return
 	curr_count -= 1
 	
 	inventory[item.name] = [item, curr_count]
 	inventory_updated.emit(item.name, curr_count)
+
+func _buy_item(item:Item) -> bool:
+	if item.name == "gold" or item.price <= 0 or inventory["gold"][1] < item.price:
+		return false
+		
+	inventory["gold"][1] -= item.price
+	_add_item(item)
+	inventory_updated.emit("gold", inventory["gold"][1])
+	return true
+
+func _sell_item(item:Item) -> bool:
+	if item.name == "gold" or not inventory.has(item.name) or inventory[item.name][1] <= 0 or item.price <= 0:
+		return false
+		
+	# Cancel one existing spoil timer for the sold meat category.
+	if item is Meat:
+		for meat in TickManager.active_timers.keys():
+			if meat == item:
+				TickManager.active_timers[meat].queue_free()
+				TickManager.active_timers.erase(meat)
+				break
+				
+	_delete_item(item)
+	inventory["gold"][1] += item.price
+	inventory_updated.emit("gold", inventory["gold"][1])
+	return true
