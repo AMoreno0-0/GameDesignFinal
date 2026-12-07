@@ -3,7 +3,7 @@ const player_scene:PackedScene = preload("res://_Scenes/Player.tscn")
 const werewolf_scene:PackedScene = preload("res://_Scenes/Werewolf.tscn")
 
 # Called when the node enters the scene tree for the first time.
-func _ready() -> void:
+#func _ready() -> void:
   	#TickManager.phase_updated.connect(_werewolf_transform)
 	#if MoonPhaseHandler.phase[MoonPhaseHandler.moon_index] != "full":
 		#Player.player = player_scene.instantiate()

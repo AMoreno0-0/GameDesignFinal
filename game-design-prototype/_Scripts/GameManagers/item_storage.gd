@@ -69,7 +69,15 @@ func hours_until_spoil(item_name: String):
 				soonest = piece.hours_left
 	return soonest
 					
-				
+func count_spoiling_on(item_name: String, phase_name: String) -> int:
+	var total = 0
+	for piece in inventory.get(item_name, []):
+		if piece is Meat:
+			var days_ahead = int((TickManager.hours_into_day() + piece.hours_left) / 24.0)
+			var index = (MoonPhaseHandler.moon_index + days_ahead) % MoonPhaseHandler.phase.size()
+			if MoonPhaseHandler.phase[index] == phase_name:
+				total += 1
+	return total
 # ---- Other ----
 func count_items(item_name: String) -> int: #counts number of pieces by kind
 	var item_pieces = inventory.get(item_name, [])
