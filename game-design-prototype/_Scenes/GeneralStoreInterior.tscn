@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://drt3xqhimhr6" path="res://Assets/interior__free__zappypixel/GLB format free/bowl.04.glb" id="9_g77dd"]
 [ext_resource type="PackedScene" uid="uid://csqnt7u4yuq1m" path="res://Assets/interior__free__zappypixel/GLB format free/candlestick.01.glb" id="10_8x5l2"]
 [ext_resource type="PackedScene" uid="uid://cc2ljpyu3sw5d" path="res://Assets/Characters/Shopkeepers/Mage.glb" id="11_nln12"]
-[ext_resource type="AnimationLibrary" uid="uid://cudvvbxm4vfqi" path="res://Assets/Characters/Rogue/rogue_locomotion.tres" id="12_1f8j5"]
+[ext_resource type="AnimationLibrary" path="res://Assets/Characters/Rogue/rogue_locomotion.tres" id="12_1f8j5"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wrck4"]
 albedo_color = Color(0.32941177, 0.27450982, 0.22745098, 1)
