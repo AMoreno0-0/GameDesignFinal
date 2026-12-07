@@ -14,7 +14,7 @@ var phase_name:String
 var phase_index:int
 
 ###
-@onready var moon_label: RichTextLabel = $RichTextLabel
+
 var clock_label: Label
 var countdown_label: Label
 
