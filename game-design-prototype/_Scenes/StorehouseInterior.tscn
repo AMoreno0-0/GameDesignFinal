@@ -64,6 +64,15 @@ offset_top = 208.0
 offset_right = 519.0
 offset_bottom = 239.0
 
+[node name="TakeButton" type="CanvasLayer" parent="BrineBarrels" unique_id=1827416133]
+
+[node name="Take" type="Button" parent="BrineBarrels/TakeButton" unique_id=1596506333]
+offset_left = 385.0
+offset_top = 247.0
+offset_right = 474.0
+offset_bottom = 278.0
+text = "Take Meat"
+
 [node name="Camera3D" type="Camera3D" parent="." unique_id=215613601]
 transform = Transform3D(1, 0, 0, 0, 0.8938523, 0.44836164, 0, -0.44836164, 0.8938523, 0, 2.6139698, 5.101275)
 
@@ -83,6 +92,15 @@ offset_top = 208.0
 offset_right = 797.0
 offset_bottom = 239.0
 
+[node name="TakeButton" type="CanvasLayer" parent="MeatRack" unique_id=1378072826]
+
+[node name="Take" type="Button" parent="MeatRack/TakeButton" unique_id=636150804]
+offset_left = 661.0
+offset_top = 246.0
+offset_right = 750.0
+offset_bottom = 277.0
+text = "Take Meat"
+
 [node name="SaltingTable" parent="." unique_id=2143220988 instance=ExtResource("3_itrj8")]
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0.8481927, 0, 2.1473656)
 
@@ -94,6 +112,15 @@ offset_left = 635.0
 offset_top = 384.0
 offset_right = 718.0
 offset_bottom = 415.0
+
+[node name="TakeButton" type="CanvasLayer" parent="SaltingTable" unique_id=1807816615]
+
+[node name="Take" type="Button" parent="SaltingTable/TakeButton" unique_id=744625091]
+offset_left = 588.0
+offset_top = 418.0
+offset_right = 677.0
+offset_bottom = 449.0
+text = "Take Meat"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=698624013]
 environment = SubResource("Environment_g4v7s")
@@ -116,6 +143,10 @@ destination_scene = "uid://cmdx5mvhprmqa"
 
 [node name="CollisionShape2D" parent="Door/SceneExit" index="0" unique_id=1945269344]
 transform = Transform3D(1, 0, 0, 0, 2.0438304, 0, 0, 0, 1, 0, 0, 0)
+
+[connection signal="pressed" from="BrineBarrels/TakeButton/Take" to="BrineBarrels" method="_on_take_pressed"]
+[connection signal="pressed" from="MeatRack/TakeButton/Take" to="MeatRack" method="_on_take_pressed"]
+[connection signal="pressed" from="SaltingTable/TakeButton/Take" to="SaltingTable" method="_on_take_pressed"]
 
 [editable path="BrineBarrels"]
 [editable path="MeatRack"]

@@ -14,7 +14,10 @@ func _ready() -> void:
 		layer_exit.body_entered.connect(_on_body_entered)
 		layer_exit.body_exited.connect(_on_body_exited)
 	
-	_change_layer(0)
+	if LocationHandler.start == "homestead":
+		_change_layer(0)
+	else:
+		_change_layer(1)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

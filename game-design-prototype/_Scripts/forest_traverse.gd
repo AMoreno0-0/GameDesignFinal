@@ -10,13 +10,16 @@ var layer:int
 func _ready() -> void:
 	await get_tree().physics_frame
 
-	# At full moon there is no player in the forest, only the werewolf
+	var pos:float
 	if is_instance_valid(Player.player):
 		if Player.player.get_parent():
 			Player.player.get_parent().remove_child(Player.player)
 		add_child(Player.player)
 		spawns[Player.player.global_position] = 0
-	spawn_animals(Player.player.global_position.z - 2)
+		pos = Player.player.global_position.z - 2
+	if is_instance_valid(Werewolf.werewolf):
+		pos = Werewolf.werewolf.global_position.z - 2
+	spawn_animals(pos)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -76,7 +79,13 @@ func _find_valid_spawn(size:int, z:int) -> Vector3:
 	for i in range(attempts):
 		var loc = Vector3(randf_range(-11, 14), 1, z)
 		
-		if not spawns.has(loc):
+		var valid:bool = true
+		for spawn in spawns:
+			if loc.distance_to(spawn) < 4.0:
+				valid = false
+				break
+
+		if valid:
 			spawns[loc] = size
 			return loc
 			

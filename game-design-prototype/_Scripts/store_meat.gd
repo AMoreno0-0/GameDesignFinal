@@ -7,6 +7,7 @@ func _ready() -> void:
 	$AddMeat.visible = false
 	$AddMeat/MeatCount.visible = false
 	$OpenButton.visible = false
+	$TakeButton.visible = false
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -25,15 +26,23 @@ func _on_open_pressed() -> void:
 		$OpenButton/Open.text = "Close"
 		$AddMeat.visible = true
 		$AddMeat/MeatCount.visible = true
+		$TakeButton.visible = true
 	else:
 		$OpenButton.visible = false
 		$AddMeat.visible = false
 		$AddMeat/MeatCount.visible = false
+		$TakeButton.visible = false
 
 func _on_add_pressed() -> void:
 	for item in PlayerInventory.inventory:
-		if item == "raw" and PlayerInventory.inventory[item][1] > 0:
+		if item == "raw" and PlayerInventory.inventory[item].size() > 0:
 			StorehouseInventory._add_item(Meat.new(meat_type, 2, false))
 			PlayerInventory._delete_item(Meat.new("raw", 2, false))
-			TickManager._start_meat_timer(item, "storehouse_inventory")
-			$AddMeat/MeatCount.text = meat_type[0].to_upper() + meat_type.substr(1) + " Meat: " + str(StorehouseInventory.inventory[meat_type][1])
+			$AddMeat/MeatCount.text = meat_type[0].to_upper() + meat_type.substr(1) + " Meat: " + str(StorehouseInventory.inventory[meat_type].size())
+
+func _on_take_pressed() -> void:
+	var piece = StorehouseInventory.remove_one(meat_type) as Meat
+	if piece == null:
+		return
+	PlayerInventory._add_item(piece)
+	$AddMeat/MeatCount.text = meat_type.capitalize() + "Meat: " + str(StorehouseInventory.count_items(meat_type))
