@@ -437,13 +437,13 @@ theme_override_font_sizes/font_size = 28
 text = "Slot4"
 text_overrun_behavior = 3
 
-[node name="Leave" type="CanvasLayer" parent="." unique_id=482380997]
+[node name="Leave" type="CanvasLayer" parent="." unique_id=1651053385]
 
-[node name="Leave" type="Button" parent="Leave" unique_id=913144881]
-offset_left = 196.0
-offset_top = 9.0
-offset_right = 339.0
-offset_bottom = 84.0
+[node name="Leave" type="Button" parent="Leave" unique_id=1162046246]
+offset_left = 160.0
+offset_top = 17.0
+offset_right = 303.0
+offset_bottom = 94.0
 theme_override_font_sizes/font_size = 48
 text = "Leave"
 

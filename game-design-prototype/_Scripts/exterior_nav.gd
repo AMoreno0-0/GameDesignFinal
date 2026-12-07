@@ -40,7 +40,12 @@ func _ready() -> void:
 		elif start == "town":
 			pos = Vector3(13, 1, -27)
 	elif location == "town":
-		pos = Vector3(-10, 1, 3)
+		if start == "forest":
+			pos = Vector3(-10, 1, 3)
+		elif start == "butcherinterior":
+			pos = Vector3(4.8, 1, 3)
+		elif start == "generalstoreinterior":
+			pos = Vector3(-2.6, 1, 3)
 
 	if is_instance_valid(Player.player):
 		Player.player.global_position = pos
