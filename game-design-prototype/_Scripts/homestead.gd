@@ -74,9 +74,13 @@ func _on_cook_button_down() -> void: #Updated to fit with item_storage.gd
 	#	$Cauldron/CookButton/Label3D.text = "No meat available to cook"
 	#	$Cauldron/CookButton/Label3D.visible = true
 
-func _on_cook_meat_pressed(type:String) -> void:
-	PlayerInventory._delete_item(Meat.new(type, 2, false))
-	PlayerInventory._add_item(Meat.new("cooked", 1, false))
+func _on_cook_meat_pressed(type:String) -> void: #Cooks one piece of a chosen kind
+	var piece = PlayerInventory.remove_one(type) as Meat
+	if piece == null:
+		return #Prevents cooking meat the player does not have 
+	PlayerInventory._add_item(Meat.new("cooked", piece.size, piece.hunted))
+	#PlayerInventory._delete_item(Meat.new(type, 2, false))
+	#PlayerInventory._add_item(Meat.new("cooked", 1, false))
 
 func _on_eat_pressed() -> void:
 	for item in PlayerInventory.inventory:

@@ -105,12 +105,14 @@ func _view_meat(phase:String) -> void:
 	
 	for child in $SpoilTracker.get_children():
 		if child is RichTextLabel:
-			var count: int = 0
-			if TickManager.meat_tracker.has(phase) and TickManager.meat_tracker[phase].has(meat_types[i]):
-				count = TickManager.meat_tracker[phase][meat_types[i]][1]
+			var count: int
+			count = PlayerInventory.count_spoiling_on(meat_types[i], phase) + StorehouseInventory.count_spoiling_on(meat_types[i], phase)
+			#var count: int = 0
+			#if TickManager.meat_tracker.has(phase) and TickManager.meat_tracker[phase].has(meat_types[i]):
+			#	count = TickManager.meat_tracker[phase][meat_types[i]][1]
 			
-			child.text = str(count)
-			i += 1
+			#child.text = str(count)
+			#i += 1
 
 
   

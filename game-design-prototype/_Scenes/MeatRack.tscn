@@ -43,7 +43,16 @@ offset_bottom = 241.0
 text = "Add Meat"
 metadata/_edit_use_anchors_ = true
 
+[node name="Take" type="Button" parent="AddMeat" unique_id=1335869064]
+offset_left = 350.0
+offset_top = 250.0
+offset_right = 439.0
+offset_bottom = 281.0
+text = "Take Meat
+"
+
 [connection signal="pressed" from="OpenButton/Open" to="." method="_on_open_pressed"]
 [connection signal="mouse_entered" from="rack" to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="rack" to="." method="_on_mouse_exited"]
 [connection signal="pressed" from="AddMeat/Add" to="." method="_on_add_pressed"]
+[connection signal="pressed" from="AddMeat/Take" to="." method="_on_take_pressed"]

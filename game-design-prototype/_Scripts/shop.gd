@@ -64,7 +64,6 @@ func _select_slot(index:int) -> void:
 
 func _refresh() -> void:
 	sell_items.clear()
-
 	for key in PlayerInventory.inventory:
 		var entry:Array = PlayerInventory.inventory[key]
 		var item:Item = entry[0]

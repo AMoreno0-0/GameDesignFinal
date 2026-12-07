@@ -39,13 +39,13 @@ func _init() -> void:
 	#inventory[item.name] = [item, curr_count]
 	#inventory_updated.emit(item.name, curr_count)
 
+var gold: int = 10
 func _buy_item(item:Item) -> bool:
-	if item.name == "gold" or item.price <= 0 or inventory["gold"][1] < item.price:
+	if item.price <= 0 or gold < item.price:
 		return false
-
-	inventory["gold"][1] -= item.price
+	gold -= item.price
 	_add_item(item)
-	inventory_updated.emit("gold", inventory["gold"][1])
+	inventory_updated.emit("gold", gold)
 	return true
 #
 func _sell_item(item:Item) -> bool:
