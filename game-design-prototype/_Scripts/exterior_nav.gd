@@ -16,7 +16,7 @@ const werewolf_scene:PackedScene = preload("res://_Scenes/Werewolf.tscn")
 	#var start:String = LocationHandler.start
 	#var location:String = LocationHandler.location
 	#var pos:Vector3
-  
+func _ready() -> void:
 	TickManager.werewolf_night_changed.connect(_on_werewolf_night_changed)
 	add_child(preload("res://_Scripts/day_night_light.gd").new())   # dims the scene at night
 	if TickManager.is_werewolf_night:

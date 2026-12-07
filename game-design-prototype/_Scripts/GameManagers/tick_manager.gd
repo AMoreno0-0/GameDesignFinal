@@ -36,9 +36,9 @@ var minutes := START_HOUR * 60.0
 var _hours_done := START_HOUR               # whole hours already announced
 var _ten_minutes_done := START_HOUR * 6     # 10-minute steps already announced
 
-# Meat spoil timers (still real-time Timers for now; they pause with the game)
-var active_timers:Dictionary = {}
-var meat_location:String
+# Meat spoil timers (changed: moved to item_storage.gd)
+#var active_timers:Dictionary = {}
+#var meat_location:String
 
 # Called by the main menu's Start button.
 func start() -> void:
@@ -127,38 +127,38 @@ func real_seconds_per_day() -> float:
 	var seconds_per_hour := seconds_per_hour_test if test_mode else seconds_per_hour_full
 	return seconds_per_hour * 24.0
 
-# ---- meat spoil timers (unchanged; moving these onto the clock is a later step) ----
+# ---- meat spoil timers (changed: moved to item_storage.gd) ----
 
-func _start_meat_timer(meat:Meat, location:String) -> void:
-	if active_timers.has(meat):
-		return
+#func _start_meat_timer(meat:Meat, location:String) -> void:
+#	if active_timers.has(meat):
+#		return
 
-	meat_location = location
-	var timer:Timer
-	timer = Timer.new()
-	timer.wait_time = meat.freshness
-	timer.one_shot = true
-	timer.timeout.connect(_on_meat_spoil.bind(meat))
-	add_child(timer)
-	active_timers[meat] = timer
-	timer.start()
+#	meat_location = location
+#	var timer:Timer
+#	timer = Timer.new()
+#	timer.wait_time = meat.freshness
+#	timer.one_shot = true
+#	timer.timeout.connect(_on_meat_spoil.bind(meat))
+#	add_child(timer)
+#	active_timers[meat] = timer
+#	timer.start()
 
-func _get_time_left(item:Item) -> float:
-	if active_timers.has(item):
-		return active_timers[item].time_left
-	return 0.0
+#func _get_time_left(item:Item) -> float:
+#	if active_timers.has(item):
+#		return active_timers[item].time_left
+#	return 0.0
 
-func _on_meat_spoil(meat:Meat) -> void:
-	if active_timers.has(meat):
-		if meat_location == "player_inventory":
-			PlayerInventory._delete_item(meat)
-		elif meat_location == "storehouse_inventory":
-			StorehouseInventory._delete_item(meat)
+#func _on_meat_spoil(meat:Meat) -> void:
+#	if active_timers.has(meat):
+#		if meat_location == "player_inventory":
+#			PlayerInventory._delete_item(meat)
+#		elif meat_location == "storehouse_inventory":
+#			StorehouseInventory._delete_item(meat)
 
-		print(meat.name + " meat spoiled!")
-		var timer:Timer = active_timers[meat]
-		active_timers.erase(meat)
-		timer.queue_free()
+#		print(meat.name + " meat spoiled!")
+#		var timer:Timer = active_timers[meat]
+#		active_timers.erase(meat)
+#		timer.queue_free()
 
 #extends Node2D
 
