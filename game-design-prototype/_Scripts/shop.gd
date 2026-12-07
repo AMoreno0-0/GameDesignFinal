@@ -64,12 +64,10 @@ func _select_slot(index:int) -> void:
 
 func _refresh() -> void:
 	sell_items.clear()
-
 	for key in PlayerInventory.inventory:
-		var entry:Array = PlayerInventory.inventory[key]
-		var item:Item = entry[0]
-		if entry[1] > 0 and item.price > 0 and ((curr_shop is ButcherInfo and item is Meat) or (curr_shop is GSInfo and item is Preservative)):
-			sell_items.append(item)
+		for item in PlayerInventory.inventory[key]:
+			if item.price > 0 and ((curr_shop is ButcherInfo and item is Meat) or (curr_shop is GSInfo and item is Preservative)):
+				sell_items.append(item)
 
 	var items:Array[Item] = sell_items if selling else slot_items
 
@@ -92,7 +90,7 @@ func _refresh() -> void:
 			slot.text = "%s: %d gold" % [title, item.price]
 
 	next_button.visible = items.size() > slots.size()
-	status.text = ("Select owned item, then Sell" if selling else "Select merchandise, then Buy") + " | Gold: " + str(PlayerInventory.inventory["gold"][1])
+	status.text = ("Select owned item, then Sell" if selling else "Select merchandise, then Buy") + " | Gold: " + str(PlayerInventory.gold)
 
 func _next_page() -> void:
 	page += 1

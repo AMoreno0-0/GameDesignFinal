@@ -52,37 +52,49 @@ func _on_mouse_exited(object:String) -> void:
 		"table":
 			table_hover = false
 
-func _on_cook_button_down() -> void:
-	for item in PlayerInventory.inventory.values():
-		if item[0] is Meat and item[1] > 0:
-			$Cauldron/CookUI.visible = true
-			break
-			
+func _on_cook_button_down() -> void: #Updated to fit with item_storage.gd
+	if PlayerInventory.has_any(['raw', 'smoked', 'brined', 'salted']):
+		$Cauldron/CookUI.visible = true
 	if $Cauldron/CookUI.visible == false:
 		$Cauldron/CookButton/Label3D.text = "No meat available to cook"
 		$Cauldron/CookButton/Label3D.visible = true
+	
+	
+	#for item in PlayerInventory.inventory.values():
+	#	if item[0] is Meat and item[1] > 0:
+	#		$Cauldron/CookUI.visible = true
+	#		break
+			
+	#if $Cauldron/CookUI.visible == false:
+	#	$Cauldron/CookButton/Label3D.text = "No meat available to cook"
+	#	$Cauldron/CookButton/Label3D.visible = true
 
-func _on_cook_meat_pressed(type:String) -> void:
-	PlayerInventory._delete_item(Meat.new(type, 2, false))
-	PlayerInventory._add_item(Meat.new("cooked", 1, false))
+func _on_cook_meat_pressed(type:String) -> void: #Cooks one piece of a chosen kind
+	var piece = PlayerInventory.remove_one(type) as Meat
+	if piece == null:
+		return #Prevents cooking meat the player does not have 
+	PlayerInventory._add_item(Meat.new("cooked", piece.size, piece.hunted))
+	#PlayerInventory._delete_item(Meat.new(type, 2, false))
+	#PlayerInventory._add_item(Meat.new("cooked", 1, false))
 
 func _on_eat_pressed() -> void:
-	for item in PlayerInventory.inventory:
-		if item == "cooked" and PlayerInventory.inventory[item][1] > 0:
-			if $Table/EatButton/Eat.text == "Eat":
-				$Table/EatButton/Eat.text = "Close"
-				$Table/EatUI.visible = true
-			elif $Table/EatButton/Eat.text == "Close":
-				$Table/EatUI/Eat.visible = false
+	if PlayerInventory.count_items("cooked") > 0:
+		if $Table/EatButton/Eat.text == "Eat":
+			$Table/EatButton/Eat.text = "Close"
+			$Table/EatUI.visible = true
+		elif $Table/EatButton/Eat.text == "Close":
+			$Table/EatUI/Eat.visible = false
 
 func _on_big_pressed() -> void:
 	$Table/EatButton.visible = false
-	PlayerInventory._delete_item(Meat.new("cooked", 2, false))
+	if PlayerInventory.remove_one("cooked") == null:
+		return #Only eat if there is cooked meat to take 
 	HungerManager.eat(1.0)
 
 func _on_small_pressed() -> void:
 	$Table/EatButton.visible = false
-	PlayerInventory._delete_item(Meat.new("cooked", 1, false))
+	if PlayerInventory.remove_one("cooked") == null:
+		return #Only eat if there is cooked meat to take 
 	HungerManager.eat(0.5)
 
 func _on_sleep_pressed() -> void:

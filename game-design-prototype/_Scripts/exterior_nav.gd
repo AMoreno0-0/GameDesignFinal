@@ -3,7 +3,7 @@ const player_scene:PackedScene = preload("res://_Scenes/Player.tscn")
 const werewolf_scene:PackedScene = preload("res://_Scenes/Werewolf.tscn")
 
 # Called when the node enters the scene tree for the first time.
-func _ready() -> void:
+#func _ready() -> void:
   	#TickManager.phase_updated.connect(_werewolf_transform)
 	#if MoonPhaseHandler.phase[MoonPhaseHandler.moon_index] != "full":
 		#Player.player = player_scene.instantiate()
@@ -16,7 +16,7 @@ func _ready() -> void:
 	#var start:String = LocationHandler.start
 	#var location:String = LocationHandler.location
 	#var pos:Vector3
-  
+func _ready() -> void:
 	TickManager.werewolf_night_changed.connect(_on_werewolf_night_changed)
 	add_child(preload("res://_Scripts/day_night_light.gd").new())   # dims the scene at night
 	if TickManager.is_werewolf_night:
